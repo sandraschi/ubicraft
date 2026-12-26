@@ -3,19 +3,21 @@
 
 mod charts;
 mod chat_dock;
+mod help_center;
 mod i18n;
 mod settings_view;
 
 use chat_dock::ChatDockState;
 use clap::Parser;
 use craft_i18n::Lang;
-use eframe::egui;
+use eframe::egui::{self, FontFamily, FontId, TextStyle};
+use help_center::{HelpCenterTab, HelpModalsState, PaletteAction};
 use settings_view::{SettingsSection, SettingsState};
 use ubicraft_core::{
     export_json_brief, export_markdown_brief, global_south_cases, historical_parallels,
     meaning_pillars, objections, rollout_mechanisms, scenario_presets, scifi_equilibria,
-    simulate_transition, status, utopia_comparisons, FundingModel, RolloutRegion, SimulationConfig,
-    TransferMode, ADVISOR_SKILL_MD, HELP_MD,
+    simulate_transition, status, utopia_comparisons, validate_help_md, FundingModel, RolloutRegion,
+    SimulationConfig, TransferMode,
 };
 
 #[derive(Parser, Debug)]
@@ -25,7 +27,7 @@ use ubicraft_core::{
     about = "Speculative 15-year UBI/UHI p(utopia) workbench"
 )]
 struct Cli {
-    /// Boot state, validate datasets and i18n, and exit 0 without opening a window.
+    /// Boot state, validate datasets, HELP.md sections, and i18n, then exit 0.
     #[arg(long)]
     smoke_test: bool,
 }
@@ -40,7 +42,6 @@ enum ActiveView {
     Objections,
     Meaning,
     Settings,
-    Help,
 }
 
 impl ActiveView {
@@ -54,44 +55,38 @@ impl ActiveView {
             Self::Objections => "Objections and Parallels",
             Self::Meaning => "Post-Work Meaning Lab",
             Self::Settings => "Settings",
-            Self::Help => "Help",
         }
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum HelpTab {
-    Overview,
-    BundledSkills,
-    About,
-}
-
 struct UbiCraftApp {
     view: ActiveView,
-    help_tab: HelpTab,
     lang: Lang,
     dark_mode: bool,
+    show_nav_rail: bool,
     zoom_factor: f32,
     show_welcome_on_startup: bool,
     sim_config: SimulationConfig,
     export_preview: Option<String>,
     chat: ChatDockState,
     settings: SettingsState,
+    help: HelpModalsState,
 }
 
 impl Default for UbiCraftApp {
     fn default() -> Self {
         Self {
             view: ActiveView::Welcome,
-            help_tab: HelpTab::Overview,
             lang: i18n::lang_for_code("en"),
             dark_mode: true,
+            show_nav_rail: true,
             zoom_factor: 1.0,
             show_welcome_on_startup: true,
             sim_config: SimulationConfig::default(),
             export_preview: None,
             chat: ChatDockState::default(),
             settings: SettingsState::default(),
+            help: HelpModalsState::default(),
         }
     }
 }
@@ -101,34 +96,333 @@ impl UbiCraftApp {
         i18n::tr(self.lang, id)
     }
 
-    fn apply_theme_zoom_and_shortcuts(&mut self, ctx: &egui::Context) {
-        let (scroll_delta, toggle_chat, open_settings) = ctx.input(|i| {
-            let scroll = if i.modifiers.ctrl {
-                i.smooth_scroll_delta.y
-            } else {
-                0.0
-            };
-            let chat = i.modifiers.ctrl && i.key_pressed(egui::Key::J);
-            let settings = i.modifiers.ctrl && i.key_pressed(egui::Key::Comma);
-            (scroll, chat, settings)
+    fn apply_theme_typography_zoom_and_shortcuts(&mut self, ctx: &egui::Context) {
+        let mut quit_requested = false;
+        ctx.input(|i| {
+            let ctrl = i.modifiers.ctrl || i.modifiers.command;
+            if ctrl && i.smooth_scroll_delta.y.abs() > 0.01 {
+                let factor = if i.smooth_scroll_delta.y > 0.0 {
+                    1.06
+                } else {
+                    0.94
+                };
+                self.zoom_factor = (self.zoom_factor * factor).clamp(0.80, 2.25);
+            }
+            if (ctrl && i.modifiers.shift && i.key_pressed(egui::Key::P))
+                || (ctrl && i.key_pressed(egui::Key::K))
+            {
+                self.help.palette_open = !self.help.palette_open;
+            }
+            if i.key_pressed(egui::Key::F1) || (ctrl && i.key_pressed(egui::Key::Slash)) {
+                self.help.shortcuts_open = !self.help.shortcuts_open;
+            }
+            if ctrl && i.key_pressed(egui::Key::J) {
+                self.chat.open = !self.chat.open;
+            }
+            if ctrl && i.key_pressed(egui::Key::Comma) {
+                self.view = ActiveView::Settings;
+            }
+            if ctrl && i.key_pressed(egui::Key::B) {
+                self.show_nav_rail = !self.show_nav_rail;
+            }
+            if ctrl && i.key_pressed(egui::Key::N) {
+                self.sim_config = SimulationConfig::default();
+                self.export_preview = None;
+                self.view = ActiveView::Simulator;
+            }
+            if ctrl && i.key_pressed(egui::Key::E) {
+                let report = simulate_transition(&self.sim_config);
+                self.export_preview = Some(export_markdown_brief(&report));
+                self.view = ActiveView::Simulator;
+            }
+            if ctrl && i.key_pressed(egui::Key::Equals) {
+                self.zoom_factor = (self.zoom_factor * 1.1).clamp(0.80, 2.25);
+            }
+            if ctrl && i.key_pressed(egui::Key::Minus) {
+                self.zoom_factor = (self.zoom_factor / 1.1).clamp(0.80, 2.25);
+            }
+            if ctrl && i.key_pressed(egui::Key::Num0) {
+                self.zoom_factor = 1.0;
+            }
+            if ctrl && i.key_pressed(egui::Key::Q) {
+                quit_requested = true;
+            }
         });
-        if scroll_delta.abs() > 0.01 {
-            let factor = if scroll_delta > 0.0 { 1.05 } else { 0.95 };
-            self.zoom_factor = (self.zoom_factor * factor).clamp(0.75, 2.0);
-        }
-        if toggle_chat {
-            self.chat.open = !self.chat.open;
-        }
-        if open_settings {
-            self.view = ActiveView::Settings;
-        }
-        ctx.set_pixels_per_point(self.zoom_factor);
 
-        if self.dark_mode {
-            ctx.set_visuals(egui::Visuals::dark());
-        } else {
-            ctx.set_visuals(egui::Visuals::light());
+        if quit_requested {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
+
+        // Preserve OS native HiDPI scaling by using set_zoom_factor (NEVER set_pixels_per_point).
+        ctx.set_zoom_factor(self.zoom_factor);
+
+        let mut visuals = if self.dark_mode {
+            egui::Visuals::dark()
+        } else {
+            egui::Visuals::light()
+        };
+        if !self.dark_mode {
+            // High-contrast dark ink on light paper (never light grey on white)
+            visuals.override_text_color = Some(egui::Color32::from_rgb(20, 24, 32));
+        }
+        ctx.set_visuals(visuals);
+
+        ctx.all_styles_mut(|style| {
+            style.text_styles.insert(
+                TextStyle::Heading,
+                FontId::new(22.0, FontFamily::Proportional),
+            );
+            style
+                .text_styles
+                .insert(TextStyle::Body, FontId::new(16.0, FontFamily::Proportional));
+            style.text_styles.insert(
+                TextStyle::Button,
+                FontId::new(15.0, FontFamily::Proportional),
+            );
+            style.text_styles.insert(
+                TextStyle::Monospace,
+                FontId::new(14.0, FontFamily::Monospace),
+            );
+            style.text_styles.insert(
+                TextStyle::Small,
+                FontId::new(13.0, FontFamily::Proportional),
+            );
+            style.spacing.item_spacing = egui::vec2(10.0, 8.0);
+        });
+    }
+
+    fn apply_palette_action(&mut self, action: PaletteAction) {
+        match action {
+            PaletteAction::OpenView("welcome") => self.view = ActiveView::Welcome,
+            PaletteAction::OpenView("simulator") => self.view = ActiveView::Simulator,
+            PaletteAction::OpenView("utopias") => self.view = ActiveView::Utopias,
+            PaletteAction::OpenView("policies") => self.view = ActiveView::Policies,
+            PaletteAction::OpenView("global_south") => self.view = ActiveView::GlobalSouth,
+            PaletteAction::OpenView("objections") => self.view = ActiveView::Objections,
+            PaletteAction::OpenView("meaning") => self.view = ActiveView::Meaning,
+            PaletteAction::OpenView("settings") => self.view = ActiveView::Settings,
+            PaletteAction::OpenView(_) => {}
+            PaletteAction::ApplyPreset(id) => {
+                if let Some(p) = scenario_presets().into_iter().find(|p| p.id == id) {
+                    self.sim_config = p.config;
+                    self.export_preview = None;
+                    self.view = ActiveView::Simulator;
+                }
+            }
+            PaletteAction::ToggleChat => self.chat.open = !self.chat.open,
+            PaletteAction::ToggleTheme => self.dark_mode = !self.dark_mode,
+            PaletteAction::ToggleNavRail => self.show_nav_rail = !self.show_nav_rail,
+            PaletteAction::ZoomIn => self.zoom_factor = (self.zoom_factor * 1.1).clamp(0.80, 2.25),
+            PaletteAction::ZoomOut => self.zoom_factor = (self.zoom_factor / 1.1).clamp(0.80, 2.25),
+            PaletteAction::ZoomReset => self.zoom_factor = 1.0,
+            PaletteAction::ExportMarkdown => {
+                let report = simulate_transition(&self.sim_config);
+                self.export_preview = Some(export_markdown_brief(&report));
+                self.view = ActiveView::Simulator;
+            }
+            PaletteAction::ExportJson => {
+                let report = simulate_transition(&self.sim_config);
+                self.export_preview = Some(
+                    export_json_brief(&report).unwrap_or_else(|e| format!("Export error: {e}")),
+                );
+                self.view = ActiveView::Simulator;
+            }
+            PaletteAction::OpenHelp(tab) => self.help.open_help_on(tab),
+            PaletteAction::OpenShortcuts => self.help.shortcuts_open = true,
+            PaletteAction::OpenAbout => self.help.about_open = true,
+        }
+    }
+
+    fn render_menu_bar(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let lang = self.lang;
+        egui::MenuBar::new().ui(ui, |ui| {
+            // File
+            ui.menu_button(i18n::tr(lang, "menu.file"), |ui| {
+                if ui.button(i18n::tr(lang, "menu.file.new")).clicked() {
+                    self.sim_config = SimulationConfig::default();
+                    self.export_preview = None;
+                    self.view = ActiveView::Simulator;
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button(i18n::tr(lang, "menu.file.export_md")).clicked() {
+                    let report = simulate_transition(&self.sim_config);
+                    self.export_preview = Some(export_markdown_brief(&report));
+                    self.view = ActiveView::Simulator;
+                    ui.close();
+                }
+                if ui.button(i18n::tr(lang, "menu.file.export_json")).clicked() {
+                    let report = simulate_transition(&self.sim_config);
+                    self.export_preview = Some(
+                        export_json_brief(&report).unwrap_or_else(|e| format!("Export error: {e}")),
+                    );
+                    self.view = ActiveView::Simulator;
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button(i18n::tr(lang, "menu.file.quit")).clicked() {
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                    ui.close();
+                }
+            });
+
+            // Edit
+            ui.menu_button(i18n::tr(lang, "menu.edit"), |ui| {
+                if ui.button(i18n::tr(lang, "menu.edit.llm")).clicked() {
+                    self.settings.section = SettingsSection::Llm;
+                    self.view = ActiveView::Settings;
+                    ui.close();
+                }
+                if ui.button(i18n::tr(lang, "menu.edit.prefs")).clicked() {
+                    self.settings.section = SettingsSection::Appearance;
+                    self.view = ActiveView::Settings;
+                    ui.close();
+                }
+            });
+
+            // View
+            ui.menu_button(i18n::tr(lang, "menu.view"), |ui| {
+                if ui.button(i18n::tr(lang, "menu.view.zoom_in")).clicked() {
+                    self.zoom_factor = (self.zoom_factor * 1.1).clamp(0.80, 2.25);
+                    ui.close();
+                }
+                if ui.button(i18n::tr(lang, "menu.view.zoom_out")).clicked() {
+                    self.zoom_factor = (self.zoom_factor / 1.1).clamp(0.80, 2.25);
+                    ui.close();
+                }
+                if ui.button(i18n::tr(lang, "menu.view.zoom_reset")).clicked() {
+                    self.zoom_factor = 1.0;
+                    ui.close();
+                }
+                ui.separator();
+                if ui
+                    .checkbox(
+                        &mut self.show_nav_rail,
+                        i18n::tr(lang, "menu.view.nav_rail"),
+                    )
+                    .clicked()
+                {
+                    ui.close();
+                }
+                ui.menu_button(i18n::tr(lang, "menu.view.theme"), |ui| {
+                    if ui.button(i18n::tr(lang, "ui.theme.dark")).clicked() {
+                        self.dark_mode = true;
+                        ui.close();
+                    }
+                    if ui.button(i18n::tr(lang, "ui.theme.light")).clicked() {
+                        self.dark_mode = false;
+                        ui.close();
+                    }
+                });
+            });
+
+            // Domain middle menu: Scenarios
+            ui.menu_button(i18n::tr(lang, "menu.scenarios"), |ui| {
+                for preset in scenario_presets() {
+                    if ui
+                        .button(&preset.label)
+                        .on_hover_text(&preset.thesis)
+                        .clicked()
+                    {
+                        self.sim_config = preset.config;
+                        self.export_preview = None;
+                        self.view = ActiveView::Simulator;
+                        ui.close();
+                    }
+                }
+            });
+
+            // Window
+            ui.menu_button(i18n::tr(lang, "menu.window"), |ui| {
+                if ui.button(i18n::tr(lang, "menu.window.reset")).clicked() {
+                    self.show_nav_rail = true;
+                    self.chat.open = true;
+                    self.zoom_factor = 1.0;
+                    ui.close();
+                }
+                if ui
+                    .checkbox(&mut self.chat.open, i18n::tr(lang, "ui.chat.toggle"))
+                    .clicked()
+                {
+                    ui.close();
+                }
+                ui.separator();
+                for (view, key) in [
+                    (ActiveView::Welcome, "ui.nav.welcome"),
+                    (ActiveView::Simulator, "ui.nav.simulator"),
+                    (ActiveView::Utopias, "ui.nav.utopias"),
+                    (ActiveView::Policies, "ui.nav.policies"),
+                    (ActiveView::GlobalSouth, "ui.nav.global_south"),
+                    (ActiveView::Objections, "ui.nav.objections"),
+                    (ActiveView::Meaning, "ui.nav.meaning"),
+                    (ActiveView::Settings, "ui.nav.settings"),
+                ] {
+                    if ui.button(i18n::tr(lang, key)).clicked() {
+                        self.view = view;
+                        ui.close();
+                    }
+                }
+            });
+
+            // Help (Full 11-item Craft Help Suite)
+            ui.menu_button(i18n::tr(lang, "menu.help"), |ui| {
+                if ui.button(i18n::tr(lang, "menu.help.palette")).clicked() {
+                    self.help.palette_open = true;
+                    ui.close();
+                }
+                if ui.button(i18n::tr(lang, "menu.help.shortcuts")).clicked() {
+                    self.help.shortcuts_open = true;
+                    ui.close();
+                }
+                ui.separator();
+                for (key, tab) in [
+                    ("menu.help.getting_started", HelpCenterTab::GetStarted),
+                    ("menu.help.usage", HelpCenterTab::Usage),
+                    ("menu.help.tips", HelpCenterTab::Tips),
+                    ("menu.help.pitfalls", HelpCenterTab::Pitfalls),
+                    ("menu.help.planned", HelpCenterTab::Planned),
+                    ("menu.help.skills", HelpCenterTab::BundledSkills),
+                    ("menu.help.docs", HelpCenterTab::ProjectDocs),
+                ] {
+                    if ui.button(i18n::tr(lang, key)).clicked() {
+                        self.help.open_help_on(tab);
+                        ui.close();
+                    }
+                }
+                ui.separator();
+                if ui.button(i18n::tr(lang, "menu.help.licenses")).clicked() {
+                    self.help.licenses_open = true;
+                    ui.close();
+                }
+                if ui.button(i18n::tr(lang, "menu.help.about")).clicked() {
+                    self.help.about_open = true;
+                    ui.close();
+                }
+            });
+
+            // Right-aligned status + quick toggles
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui.small_button("DE").clicked() {
+                    self.lang = i18n::lang_for_code("de");
+                }
+                if ui.small_button("EN").clicked() {
+                    self.lang = i18n::lang_for_code("en");
+                }
+                let theme_key = if self.dark_mode {
+                    "ui.theme.light"
+                } else {
+                    "ui.theme.dark"
+                };
+                if ui.small_button(i18n::tr(lang, theme_key)).clicked() {
+                    self.dark_mode = !self.dark_mode;
+                }
+                ui.small(format!(
+                    "{} | {:.0}%",
+                    i18n::tr(lang, "ui.badge.safe_rust"),
+                    self.zoom_factor * 100.0
+                ));
+            });
+        });
     }
 
     fn render_welcome(&mut self, ui: &mut egui::Ui) {
@@ -147,8 +441,10 @@ impl UbiCraftApp {
             ));
             ui.separator();
             ui.label(format!(
-                "Policies: {} / Parallels: {}",
-                st.rollout_mechanisms_count, st.historical_parallels_count
+                "Policies: {} / Global South: {} / Parallels: {}",
+                st.rollout_mechanisms_count,
+                st.global_south_cases_count,
+                st.historical_parallels_count
             ));
         });
 
@@ -161,7 +457,7 @@ impl UbiCraftApp {
                 self.view = ActiveView::Utopias;
             }
             if ui.button(i18n::tr(lang, "ui.welcome.card3")).clicked() {
-                self.view = ActiveView::Policies;
+                self.view = ActiveView::GlobalSouth;
             }
         });
 
@@ -177,7 +473,6 @@ impl UbiCraftApp {
         ui.heading(i18n::tr(lang, "ui.sim.heading"));
         ui.add_space(6.0);
 
-        // One-click scenario presets
         ui.horizontal_wrapped(|ui| {
             ui.strong(i18n::tr(lang, "ui.sim.presets"));
             for preset in scenario_presets() {
@@ -405,129 +700,68 @@ impl UbiCraftApp {
             }
         });
     }
-
-    fn render_help(&mut self, ui: &mut egui::Ui) {
-        let lang = self.lang;
-        ui.heading(i18n::tr(lang, "ui.help.heading"));
-        ui.horizontal(|ui| {
-            ui.selectable_value(
-                &mut self.help_tab,
-                HelpTab::Overview,
-                i18n::tr(lang, "ui.help.tab_overview"),
-            );
-            ui.selectable_value(
-                &mut self.help_tab,
-                HelpTab::BundledSkills,
-                i18n::tr(lang, "ui.help.tab_skills"),
-            );
-            ui.selectable_value(
-                &mut self.help_tab,
-                HelpTab::About,
-                i18n::tr(lang, "ui.help.tab_about"),
-            );
-        });
-        ui.separator();
-        egui::ScrollArea::vertical().show(ui, |ui| match self.help_tab {
-            HelpTab::Overview => {
-                ui.label(HELP_MD);
-            }
-            HelpTab::BundledSkills => {
-                ui.monospace(ADVISOR_SKILL_MD);
-            }
-            HelpTab::About => {
-                let st = status();
-                ui.strong(format!("{} v{}", st.app, st.version));
-                ui.label(&st.stance);
-                ui.label("MIT OR Apache-2.0 -- Pure-Rust ArtCraft desktop workbench.");
-            }
-        });
-    }
 }
 
 impl eframe::App for UbiCraftApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
-        self.apply_theme_zoom_and_shortcuts(&ctx);
+        self.apply_theme_typography_zoom_and_shortcuts(&ctx);
 
-        let top_lang = self.lang;
-        egui::Panel::top("top_bar").show(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.strong(i18n::tr(top_lang, "ui.app.title"));
-                ui.separator();
-                let theme_key = if self.dark_mode {
-                    "ui.theme.light"
-                } else {
-                    "ui.theme.dark"
-                };
-                if ui.button(i18n::tr(top_lang, theme_key)).clicked() {
-                    self.dark_mode = !self.dark_mode;
-                }
-                if ui.button(i18n::tr(top_lang, "ui.chat.toggle")).clicked() {
-                    self.chat.open = !self.chat.open;
-                }
-                if ui.button(i18n::tr(top_lang, "ui.nav.settings")).clicked() {
-                    self.view = ActiveView::Settings;
-                }
-                if ui.button("EN").clicked() {
-                    self.lang = i18n::lang_for_code("en");
-                }
-                if ui.button("DE").clicked() {
-                    self.lang = i18n::lang_for_code("de");
-                }
-            });
+        egui::Panel::top("menu_bar").show(ui, |ui| {
+            self.render_menu_bar(ui, &ctx);
         });
 
-        let nav_lang = self.lang;
-        egui::Panel::left("nav_rail")
-            .default_size(205.0)
-            .show(ui, |ui| {
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Welcome,
-                    i18n::tr(nav_lang, "ui.nav.welcome"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Simulator,
-                    i18n::tr(nav_lang, "ui.nav.simulator"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Utopias,
-                    i18n::tr(nav_lang, "ui.nav.utopias"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Policies,
-                    i18n::tr(nav_lang, "ui.nav.policies"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::GlobalSouth,
-                    i18n::tr(nav_lang, "ui.nav.global_south"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Objections,
-                    i18n::tr(nav_lang, "ui.nav.objections"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Meaning,
-                    i18n::tr(nav_lang, "ui.nav.meaning"),
-                );
-                ui.separator();
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Settings,
-                    i18n::tr(nav_lang, "ui.nav.settings"),
-                );
-                ui.selectable_value(
-                    &mut self.view,
-                    ActiveView::Help,
-                    i18n::tr(nav_lang, "ui.nav.help"),
-                );
-            });
+        if self.show_nav_rail {
+            let nav_lang = self.lang;
+            egui::Panel::left("nav_rail")
+                .default_size(220.0)
+                .show(ui, |ui| {
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Welcome,
+                        i18n::tr(nav_lang, "ui.nav.welcome"),
+                    );
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Simulator,
+                        i18n::tr(nav_lang, "ui.nav.simulator"),
+                    );
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Utopias,
+                        i18n::tr(nav_lang, "ui.nav.utopias"),
+                    );
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Policies,
+                        i18n::tr(nav_lang, "ui.nav.policies"),
+                    );
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::GlobalSouth,
+                        i18n::tr(nav_lang, "ui.nav.global_south"),
+                    );
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Objections,
+                        i18n::tr(nav_lang, "ui.nav.objections"),
+                    );
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Meaning,
+                        i18n::tr(nav_lang, "ui.nav.meaning"),
+                    );
+                    ui.separator();
+                    ui.selectable_value(
+                        &mut self.view,
+                        ActiveView::Settings,
+                        i18n::tr(nav_lang, "ui.nav.settings"),
+                    );
+                    if ui.button(i18n::tr(nav_lang, "ui.nav.help")).clicked() {
+                        self.help.open_help_on(HelpCenterTab::GetStarted);
+                    }
+                });
+        }
 
         if self.chat.open {
             let chat_lang = self.lang;
@@ -565,7 +799,6 @@ impl eframe::App for UbiCraftApp {
                 &mut self.lang,
                 &mut reset_requested,
             ),
-            ActiveView::Help => self.render_help(ui),
         });
 
         if reset_requested {
@@ -573,6 +806,14 @@ impl eframe::App for UbiCraftApp {
             self.export_preview = None;
             self.show_welcome_on_startup = true;
             self.chat.clear_messages();
+        }
+
+        let presets_meta: Vec<(String, String)> = scenario_presets()
+            .into_iter()
+            .map(|p| (p.id, p.label))
+            .collect();
+        if let Some(action) = self.help.render_modals(&ctx, self.lang, &presets_meta) {
+            self.apply_palette_action(action);
         }
     }
 }
@@ -583,11 +824,17 @@ fn run_smoke_test() -> Result<(), String> {
     let sim = simulate_transition(&app.sim_config);
     let pillars = meaning_pillars();
     let presets = scenario_presets();
+    if let Err(missing) = validate_help_md() {
+        return Err(format!(
+            "smoke test failed: HELP.md missing mandatory sections: {}",
+            missing.join(", ")
+        ));
+    }
     if sim.years.is_empty()
         || st.pre_ai_utopias_count < 7
         || st.scifi_equilibria_count < 5
         || pillars.len() < 5
-        || presets.len() < 4
+        || presets.len() < 6
     {
         return Err("smoke test failed: incomplete domain datasets".to_string());
     }
@@ -596,7 +843,7 @@ fn run_smoke_test() -> Result<(), String> {
         return Err("smoke test failed: i18n title empty".to_string());
     }
     println!(
-        "ubicraft smoke-test OK: v{} | {} pre-AI utopias | {} sci-fi | {} meaning pillars | {} presets | {}",
+        "ubicraft smoke-test OK: v{} | 7 HELP.md sections | {} pre-AI utopias | {} sci-fi | {} meaning pillars | {} presets | {}",
         st.version,
         st.pre_ai_utopias_count,
         st.scifi_equilibria_count,
@@ -618,7 +865,7 @@ fn main() -> eframe::Result<()> {
     }
 
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([1320.0, 820.0]),
+        viewport: egui::ViewportBuilder::default().with_inner_size([1360.0, 860.0]),
         ..Default::default()
     };
     eframe::run_native(

@@ -24,6 +24,83 @@ pub const ADVISOR_SKILL_MD: &str = include_str!("../../../skills/ubicraft-adviso
 /// Embedded in-app help markdown compiled into the binary.
 pub const HELP_MD: &str = include_str!("../../../HELP.md");
 
+/// Embedded PRD markdown compiled into the binary for Project Files & Docs.
+pub const PRD_MD: &str = include_str!("../../../PRD.md");
+
+/// Embedded README markdown compiled into the binary for Project Files & Docs.
+pub const README_MD: &str = include_str!("../../../README.md");
+
+/// Embedded commands catalog markdown compiled into the binary for Project Files & Docs.
+pub const COMMANDS_MD: &str = include_str!("../../../docs/commands.md");
+
+/// The 7 mandatory `## ` headings required by `CRAFT_MENU_BAR_STANDARD.md` section B.1.
+pub const REQUIRED_HELP_HEADINGS: [&str; 7] = [
+    "Get Started",
+    "Functions",
+    "Usage (GUI, CLI & MCP)",
+    "Tips & Tricks",
+    "Common Pitfalls & Safety",
+    "Planned Extensions",
+    "Other Crafts",
+];
+
+/// A parsed `## ` section from `HELP.md`.
+#[derive(Debug, Clone)]
+pub struct HelpSection {
+    pub title: String,
+    pub body: String,
+}
+
+/// Parse `HELP.md` into `## ` sections in document order.
+#[must_use]
+pub fn parse_help_sections(md: &str) -> Vec<HelpSection> {
+    let mut sections: Vec<HelpSection> = Vec::new();
+    let mut current_title: Option<String> = None;
+    let mut current_body = String::new();
+
+    for line in md.lines() {
+        if let Some(heading) = line.strip_prefix("## ") {
+            if let Some(title) = current_title.take() {
+                sections.push(HelpSection {
+                    title,
+                    body: current_body.trim().to_string(),
+                });
+                current_body.clear();
+            }
+            current_title = Some(heading.trim().to_string());
+        } else if current_title.is_some() {
+            current_body.push_str(line);
+            current_body.push('\n');
+        }
+    }
+    if let Some(title) = current_title {
+        sections.push(HelpSection {
+            title,
+            body: current_body.trim().to_string(),
+        });
+    }
+    sections
+}
+
+/// Verify that `HELP.md` contains all 7 mandatory Craft Help headings with non-empty bodies.
+pub fn validate_help_md() -> Result<(), Vec<String>> {
+    let parsed = parse_help_sections(HELP_MD);
+    let mut missing = Vec::new();
+    for req in REQUIRED_HELP_HEADINGS {
+        let ok = parsed
+            .iter()
+            .any(|s| s.title == req && s.body.trim().len() >= 40);
+        if !ok {
+            missing.push(req.to_string());
+        }
+    }
+    if missing.is_empty() {
+        Ok(())
+    } else {
+        Err(missing)
+    }
+}
+
 /// Summary status payload shared across CLI, MCP, and GUI.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AppStatus {
@@ -53,5 +130,15 @@ pub fn status() -> AppStatus {
         objections_count: objections().len(),
         historical_parallels_count: historical_parallels().len(),
         global_south_cases_count: global_south_cases().len(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn help_md_contains_all_seven_mandatory_craft_headings() {
+        assert_eq!(validate_help_md(), Ok(()));
     }
 }
