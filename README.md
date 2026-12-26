@@ -12,32 +12,30 @@ It models how Universal Basic Income (UBI) and Universal High Income (UHI) can b
 
 | Area | Status | Notes |
 |---|---|---|
-| 15-year UBI/UHI transition simulator (`ubicraft-core`) | Implemented | Wage-replacement vs. top-up inflation, bot deployment curve, funding mix |
-| Utopia & Sci-Fi comparator (`ubicraft-core`) | Implemented | 7 pre-AI utopias + 5 sci-fi post-work equilibria |
+| 15-year UBI/UHI transition simulator (`ubicraft-core`) | Implemented | Wage-replacement vs. top-up inflation, bot deployment curve, 4 scenario presets, Markdown/JSON brief export |
+| Native 15-year trajectory chart (`ubicraft-app`) | Implemented | Multi-series `egui::Painter` chart with UHI=200 threshold line in Light and Dark themes |
+| Utopia, Sci-Fi & Post-Work Meaning Lab (`ubicraft-core`) | Implemented | 7 pre-AI utopias, 5 sci-fi equilibria, 5 post-work meaning pillars |
 | West vs. PRC rollout & objections dossier (`ubicraft-core`) | Implemented | NIT, Alaska/sovereign dividends, `e-CNY`, SOE dividends, historical leisure classes |
-| MCP stdio server (`ubicraft-mcp`) | Implemented | `initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `ubicraft_skill_read` |
-| Bundled advisor skill (`skills/ubicraft-advisor/SKILL.md`) | Implemented | Compiled into binary via `include_str!` |
-| Desktop UI (`ubicraft-app`, egui) | Partial | Welcome 3-3-1, Simulator, Utopias & Sci-Fi, Policy & Objections, `--smoke-test` |
+| MCP stdio server (`ubicraft-mcp`) | Implemented | 8 tools + `resources/list`, `resources/read`, `ubicraft_skill_read` |
+| Bundled advisor skill (`skills/ubicraft-advisor/SKILL.md`) | Implemented | Compiled into binary via `include_str!` and rendered in Help > Bundled Skills |
+| Live LLM discovery, 2-pane Settings & Chat dock (`ubicraft-app`) | Implemented | Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, bounded right dock (`Ctrl+J`), Settings (`Ctrl+,`), MCP Coop card |
 | i18n (`craft-i18n`, `en`/`de`/`en-XA`/`ar-XB`) | Implemented | Stable `@id` catalogs under `i18n/`, verified by `craft-gates` |
-| `craft-biz-ui` 11-palette skins & 7-tab Help Center | Planned | Tier 1 milestone (see [PRD.md](PRD.md) section 4) |
-| Live LLM discovery, Settings page & in-app chat dock | Planned | Tier 1 milestone (see [PRD.md](PRD.md) section 4) |
+| `craft-biz-ui` 11-palette skins & multi-round in-chat tool calls | Planned | Tier 2 milestone (see [PRD.md](PRD.md) section 4) |
 
 ## Quick Start
 
 ```powershell
-# Run all tests
+# Launch desktop app (Windows)
+.\start.ps1
+
+# Launch MCP stdio server
+.\start.ps1 -Mcp
+
+# Run headless smoke test
+.\start.ps1 -Smoke
+
+# Run tests and Craft quality gates
 just test
-
-# Run formatting and clippy
-just lint
-
-# Run headless UI smoke test
-just smoke
-
-# Run MCP stdio server
-just mcp
-
-# Run Craft quality gates
 just gates
 ```
 

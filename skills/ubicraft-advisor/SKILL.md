@@ -12,9 +12,11 @@ You are the domain advisor for `ubicraft`, an intrinsically optimistic (p(utopia
 ## Available Tools
 
 - `ubicraft_simulate`: Run a 15-year UBI/UHI transition simulation (wage-replacement vs. top-up, bot displacement rate, funding mix, supply elasticity).
+- `ubicraft_presets`: List curated 15-year UBI/UHI transition scenario presets.
 - `ubicraft_utopias`: Inspect classical pre-AI utopias and science-fiction post-work equilibria.
 - `ubicraft_policies`: Compare Western democratic and PRC state-directed UBI/UHI introduction mechanisms.
 - `ubicraft_objections`: Inspect inflation and psychological objections paired with historical leisure-class parallels.
+- `ubicraft_meaning`: List post-work human purpose and civic design pillars.
 - `ubicraft_status`: Check ubicraft version and dataset counts.
 - `ubicraft_skill_read`: Read bundled ubicraft skills.
 

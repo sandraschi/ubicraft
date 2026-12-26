@@ -10,5 +10,7 @@ Every command id below corresponds to an `@id` row in `i18n/en.tsv`.
 | `ubicraft.utopias` | CLI / MCP / GUI | List and compare pre-AI utopias and sci-fi post-work equilibria |
 | `ubicraft.policies` | CLI / MCP / GUI | Compare Western and PRC UBI/UHI introduction mechanisms |
 | `ubicraft.objections` | CLI / MCP / GUI | List inflation and psychological objections with historical leisure-class parallels |
+| `ubicraft.meaning` | CLI / MCP / GUI | List post-work human purpose and civic design pillars |
+| `ubicraft.presets` | CLI / MCP / GUI | List curated 15-year UBI/UHI transition scenario presets |
 | `ubicraft.skill_read` | MCP | Read bundled advisor skills (`skills/ubicraft-advisor/SKILL.md`) |
 | `ubicraft.status` | CLI / MCP | Report ubicraft version, dataset counts, and readiness status |

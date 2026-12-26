@@ -3,6 +3,8 @@
 @id	ubicraft.utopias	Compare Utopias and Sci-Fi
 @id	ubicraft.policies	Compare West vs. PRC Rollouts
 @id	ubicraft.objections	Inspect Objections and Parallels
+@id	ubicraft.meaning	Explore Post-Work Meaning Pillars
+@id	ubicraft.presets	List 15-Year Scenario Presets
 @id	ubicraft.skill_read	Read Bundled Advisor Skills
 @id	ubicraft.status	Show ubicraft Status
 @id	ui.app.title	ubicraft -- p(utopia) Workbench
@@ -12,6 +14,8 @@
 @id	ui.nav.utopias	Utopias and Sci-Fi
 @id	ui.nav.policies	West vs. PRC
 @id	ui.nav.objections	Objections and Parallels
+@id	ui.nav.meaning	Post-Work Meaning Lab
+@id	ui.nav.settings	Settings
 @id	ui.nav.help	Help
 @id	ui.theme.light	Light Theme
 @id	ui.theme.dark	Dark Theme
@@ -20,6 +24,7 @@
 @id	ui.welcome.card3	Explore Policy and Objections
 @id	ui.welcome.show_startup	Show welcome on startup
 @id	ui.sim.heading	15-Year UBI and UHI Transition Simulator (2026-2041)
+@id	ui.sim.presets	Presets:
 @id	ui.sim.displacement	Bot and AI Labor Displacement (%)
 @id	ui.sim.bot_cost_drop	Annual Robot Cost Drop (%)
 @id	ui.sim.elasticity	Physical Supply Elasticity (%)
@@ -29,9 +34,46 @@
 @id	ui.sim.funding_vat	Broad VAT
 @id	ui.sim.funding_soe	Sovereign or SOE Dividend
 @id	ui.sim.funding_deficit	Deficit Financed
+@id	ui.sim.export_md	Export Markdown Brief
+@id	ui.sim.export_json	Export JSON Brief
+@id	ui.sim.hide_export	Hide Export
+@id	ui.chart.abundance	Abundance Index
+@id	ui.chart.pp	Purchasing Power
+@id	ui.chart.displacement	Displacement (%)
+@id	ui.chart.inflation	Inflation (x10)
 @id	ui.utopias.heading	Pre-AI Utopias vs. Sci-Fi Post-Work Equilibria
 @id	ui.utopias.pre_ai	Pre-AI Utopias (No Robots Foreseen)
 @id	ui.utopias.scifi	Sci-Fi Post-Work Equilibria
 @id	ui.policies.heading	West vs. PRC Rollout Mechanisms and Musk UHI
 @id	ui.objections.heading	Objections and Historical Leisure-Class Parallels
+@id	ui.meaning.heading	Post-Work Meaning and Civic Design Lab
 @id	ui.help.heading	ubicraft Help
+@id	ui.help.tab_overview	Overview
+@id	ui.help.tab_skills	Bundled Skills
+@id	ui.help.tab_about	About
+@id	ui.chat.toggle	Chat (Ctrl+J)
+@id	ui.chat.title	Advisor Chat
+@id	ui.chat.view_prompt	View Prompt
+@id	ui.chat.clear	Clear
+@id	ui.chat.retry	Retry
+@id	ui.chat.you	You
+@id	ui.chat.advisor	ubicraft Advisor
+@id	ui.chat.thinking	Thinking...
+@id	ui.chat.send	Send
+@id	ui.chat.placeholder	Ask about UBI, UHI, PRC vs. West, or utopias...
+@id	ui.settings.heading	Settings (Ctrl+,)
+@id	ui.settings.appearance	Appearance and Skins
+@id	ui.settings.llm	LLM and Settings
+@id	ui.settings.mcp	Agentic DE Coop (MCP)
+@id	ui.settings.reset	Data and Reset
+@id	ui.settings.zoom	UI Zoom
+@id	ui.settings.clear_demo	Clear Demo Data / Start Fresh
+@id	ui.settings.discovery	Live Local Discovery
+@id	ui.settings.scan	Scan Now
+@id	ui.settings.base_url	Base URL:
+@id	ui.settings.model	Model:
+@id	ui.settings.api_key	API Key (BYOK):
+@id	ui.settings.tools	Enable Advisor Tools
+@id	ui.settings.transcripts	Save JSONL Transcripts
+@id	ui.settings.test_conn	Test Connection
+@id	ui.settings.save	Save Settings

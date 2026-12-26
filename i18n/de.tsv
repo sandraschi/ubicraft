@@ -3,6 +3,8 @@
 @id	ubicraft.utopias	Utopien und Sci-Fi vergleichen
 @id	ubicraft.policies	Westen vs. VR China vergleichen
 @id	ubicraft.objections	Einwände und Parallelen prüfen
+@id	ubicraft.meaning	Post-Arbeits-Sinnpfeiler erkunden
+@id	ubicraft.presets	15-Jahres-Szenario-Vorlagen auflisten
 @id	ubicraft.skill_read	Integrierte Berater-Skills lesen
 @id	ubicraft.status	ubicraft-Status anzeigen
 @id	ui.app.title	ubicraft -- p(utopia)-Werkbank
@@ -12,6 +14,8 @@
 @id	ui.nav.utopias	Utopien und Sci-Fi
 @id	ui.nav.policies	Westen vs. VR China
 @id	ui.nav.objections	Einwände und Parallelen
+@id	ui.nav.meaning	Post-Arbeits-Sinnlabor
+@id	ui.nav.settings	Einstellungen
 @id	ui.nav.help	Hilfe
 @id	ui.theme.light	Helles Thema
 @id	ui.theme.dark	Dunkles Thema
@@ -20,6 +24,7 @@
 @id	ui.welcome.card3	Politik und Einwände erkunden
 @id	ui.welcome.show_startup	Willkommen beim Start zeigen
 @id	ui.sim.heading	15-Jahres-BGE- und UHI-Übergangssimulator (2026-2041)
+@id	ui.sim.presets	Vorlagen:
 @id	ui.sim.displacement	Roboter- und KI-Arbeitsverdrängung (%)
 @id	ui.sim.bot_cost_drop	Jährlicher Roboter-Preisverfall (%)
 @id	ui.sim.elasticity	Physische Angebotselastizität (%)
@@ -29,9 +34,46 @@
 @id	ui.sim.funding_vat	Breite Mehrwertsteuer
 @id	ui.sim.funding_soe	Staatsfonds- oder SOE-Dividende
 @id	ui.sim.funding_deficit	Defizitfinanziert
+@id	ui.sim.export_md	Markdown-Brief exportieren
+@id	ui.sim.export_json	JSON-Brief exportieren
+@id	ui.sim.hide_export	Export ausblenden
+@id	ui.chart.abundance	Überfluss-Index
+@id	ui.chart.pp	Kaufkraft
+@id	ui.chart.displacement	Verdrängung (%)
+@id	ui.chart.inflation	Inflation (x10)
 @id	ui.utopias.heading	Prä-KI-Utopien vs. Sci-Fi-Gleichgewichte
 @id	ui.utopias.pre_ai	Prä-KI-Utopien (ohne Roboter)
 @id	ui.utopias.scifi	Sci-Fi-Post-Arbeits-Gleichgewichte
 @id	ui.policies.heading	Einführungsmechanismen: Westen vs. VR China und Musk-UHI
 @id	ui.objections.heading	Einwände und historische Mußeklassen-Parallelen
+@id	ui.meaning.heading	Post-Arbeits-Sinn- und Bürgerdesign-Labor
 @id	ui.help.heading	ubicraft-Hilfe
+@id	ui.help.tab_overview	Übersicht
+@id	ui.help.tab_skills	Integrierte Skills
+@id	ui.help.tab_about	Über
+@id	ui.chat.toggle	Chat (Strg+J)
+@id	ui.chat.title	Berater-Chat
+@id	ui.chat.view_prompt	Prompt ansehen
+@id	ui.chat.clear	Leeren
+@id	ui.chat.retry	Erneut
+@id	ui.chat.you	Du
+@id	ui.chat.advisor	ubicraft-Berater
+@id	ui.chat.thinking	Denkt nach...
+@id	ui.chat.send	Senden
+@id	ui.chat.placeholder	Frage zu BGE, UHI, VR China vs. Westen oder Utopien...
+@id	ui.settings.heading	Einstellungen (Strg+,)
+@id	ui.settings.appearance	Darstellung und Skins
+@id	ui.settings.llm	LLM und Einstellungen
+@id	ui.settings.mcp	Agentic-DE-Kooperation (MCP)
+@id	ui.settings.reset	Daten und Zurücksetzen
+@id	ui.settings.zoom	UI-Zoom
+@id	ui.settings.clear_demo	Demodaten leeren / Neu starten
+@id	ui.settings.discovery	Lokale Live-Erkennung
+@id	ui.settings.scan	Jetzt scannen
+@id	ui.settings.base_url	Basis-URL:
+@id	ui.settings.model	Modell:
+@id	ui.settings.api_key	API-Schlüssel (BYOK):
+@id	ui.settings.tools	Berater-Tools aktivieren
+@id	ui.settings.transcripts	JSONL-Protokolle speichern
+@id	ui.settings.test_conn	Verbindung testen
+@id	ui.settings.save	Einstellungen speichern
