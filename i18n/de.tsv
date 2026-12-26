@@ -81,3 +81,49 @@
 @id	ui.settings.transcripts	JSONL-Protokolle speichern
 @id	ui.settings.test_conn	Verbindung testen
 @id	ui.settings.save	Einstellungen speichern
+@id	menu.file	Datei
+@id	menu.file.new	Neues Szenario / Zurücksetzen (Strg+N)
+@id	menu.file.export_md	Markdown-Brief exportieren (Strg+E)
+@id	menu.file.export_json	JSON-Brief exportieren
+@id	menu.file.quit	Beenden (Strg+Q)
+@id	menu.edit	Bearbeiten
+@id	menu.edit.llm	LLM- und Chat-Einstellungen...
+@id	menu.edit.prefs	Einstellungen... (Strg+,)
+@id	menu.view	Ansicht
+@id	menu.view.zoom_in	Vergrößern (Strg+=)
+@id	menu.view.zoom_out	Verkleinern (Strg+-)
+@id	menu.view.zoom_reset	Zoom zurücksetzen 100% (Strg+0)
+@id	menu.view.nav_rail	Navigationsleiste zeigen (Strg+B)
+@id	menu.view.theme	Oberflächenthema
+@id	menu.scenarios	Szenarien
+@id	menu.window	Fenster
+@id	menu.window.reset	Fensterlayout zurücksetzen
+@id	menu.help	Hilfe
+@id	menu.help.palette	Befehlspalette... (Strg+Umschalt+P)
+@id	menu.help.shortcuts	Tastenkürzel... (F1)
+@id	menu.help.getting_started	Erste Schritte...
+@id	menu.help.usage	Nutzung (GUI, CLI und MCP)...
+@id	menu.help.tips	Tipps und Tricks...
+@id	menu.help.pitfalls	Fallstricke und Sicherheit...
+@id	menu.help.planned	Geplante Erweiterungen...
+@id	menu.help.skills	Integrierte Skills...
+@id	menu.help.docs	Projektdateien und Doku...
+@id	menu.help.licenses	Lizenzen und Hinweise...
+@id	menu.help.about	Über ubicraft
+@id	ui.badge.safe_rust	Safe Rust (0 unsafe)
+@id	ui.help.center_title	ubicraft Hilfe-Center
+@id	ui.help.copy	Kopieren
+@id	ui.help.tab_get_started	Erste Schritte
+@id	ui.help.tab_functions	Funktionen
+@id	ui.help.tab_usage	Nutzung (GUI, CLI & MCP)
+@id	ui.help.tab_tips	Tipps & Tricks
+@id	ui.help.tab_pitfalls	Fallstricke & Sicherheit
+@id	ui.help.tab_planned	Geplante Erweiterungen
+@id	ui.help.tab_other_crafts	Andere Crafts
+@id	ui.help.tab_docs	Projektdateien & Doku
+@id	ui.help.palette_title	Befehlspalette
+@id	ui.help.palette_hint	Ansicht, Vorlage oder Aktion suchen...
+@id	ui.help.shortcuts_title	Tastenkürzel
+@id	ui.help.filter_hint	Tastenkürzel filtern...
+@id	ui.help.licenses_title	Lizenzen und Hinweise
+@id	ui.help.about_title	Über ubicraft

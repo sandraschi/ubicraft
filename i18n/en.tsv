@@ -81,3 +81,49 @@
 @id	ui.settings.transcripts	Save JSONL Transcripts
 @id	ui.settings.test_conn	Test Connection
 @id	ui.settings.save	Save Settings
+@id	menu.file	File
+@id	menu.file.new	New / Reset Scenario (Ctrl+N)
+@id	menu.file.export_md	Export Markdown Brief (Ctrl+E)
+@id	menu.file.export_json	Export JSON Brief
+@id	menu.file.quit	Quit (Ctrl+Q)
+@id	menu.edit	Edit
+@id	menu.edit.llm	LLM and Chat Settings...
+@id	menu.edit.prefs	Preferences... (Ctrl+,)
+@id	menu.view	View
+@id	menu.view.zoom_in	Zoom In (Ctrl+=)
+@id	menu.view.zoom_out	Zoom Out (Ctrl+-)
+@id	menu.view.zoom_reset	Reset Zoom 100% (Ctrl+0)
+@id	menu.view.nav_rail	Show Navigation Rail (Ctrl+B)
+@id	menu.view.theme	Interface Theme
+@id	menu.scenarios	Scenarios
+@id	menu.window	Window
+@id	menu.window.reset	Reset Panel Layout
+@id	menu.help	Help
+@id	menu.help.palette	Command Palette... (Ctrl+Shift+P)
+@id	menu.help.shortcuts	Keyboard Shortcuts... (F1)
+@id	menu.help.getting_started	Getting Started...
+@id	menu.help.usage	Usage (GUI, CLI and MCP)...
+@id	menu.help.tips	Tips and Tricks...
+@id	menu.help.pitfalls	Common Pitfalls and Safety...
+@id	menu.help.planned	Planned Extensions...
+@id	menu.help.skills	Bundled Skills...
+@id	menu.help.docs	Project Files and Docs...
+@id	menu.help.licenses	Licenses and Notices...
+@id	menu.help.about	About ubicraft
+@id	ui.badge.safe_rust	Safe Rust (0 unsafe)
+@id	ui.help.center_title	ubicraft Help Center
+@id	ui.help.copy	Copy
+@id	ui.help.tab_get_started	Get Started
+@id	ui.help.tab_functions	Functions
+@id	ui.help.tab_usage	Usage (GUI, CLI & MCP)
+@id	ui.help.tab_tips	Tips & Tricks
+@id	ui.help.tab_pitfalls	Pitfalls & Safety
+@id	ui.help.tab_planned	Planned Extensions
+@id	ui.help.tab_other_crafts	Other Crafts
+@id	ui.help.tab_docs	Project Files & Docs
+@id	ui.help.palette_title	Command Palette
+@id	ui.help.palette_hint	Type a view, preset, or action...
+@id	ui.help.shortcuts_title	Keyboard Shortcuts
+@id	ui.help.filter_hint	Filter shortcuts...
+@id	ui.help.licenses_title	Licenses and Notices
+@id	ui.help.about_title	About ubicraft

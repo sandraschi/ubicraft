@@ -19,6 +19,7 @@ It models how Universal Basic Income (UBI) and Universal High Income (UHI) can b
 | MCP stdio server (`ubicraft-mcp`) | Implemented | 9 tools + `resources/list`, `resources/read`, `ubicraft_skill_read` |
 | Bundled advisor skill (`skills/ubicraft-advisor/SKILL.md`) | Implemented | Compiled into binary via `include_str!` and rendered in Help > Bundled Skills |
 | Live LLM discovery, 2-pane Settings & Chat dock (`ubicraft-app`) | Implemented | Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, bounded right dock (`Ctrl+J`), Settings (`Ctrl+,`), MCP Coop card |
+| Craft Menu Bar, Command Palette & 9-tab Help Center (`ubicraft-app`) | Implemented | `File`/`Edit`/`View`/`Scenarios`/`Window`/`Help` (11 items), `Ctrl+Shift+P` Command Palette, `F1` Shortcuts, 7-section `HELP.md` + Skills + Project Docs, HiDPI `set_zoom_factor` + 16px body font |
 | i18n (`craft-i18n`, `en`/`de`/`en-XA`/`ar-XB`) | Implemented | Stable `@id` catalogs under `i18n/`, verified by `craft-gates` |
 | `craft-biz-ui` 11-palette skins & multi-round in-chat tool calls | Planned | Tier 2 milestone (see [PRD.md](PRD.md) section 4) |
 
