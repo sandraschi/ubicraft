@@ -1,0 +1,9 @@
+[app]
+name = "ubicraft"
+crate_ui = "ubicraft-app"
+locales_offered = ["en", "de"]
+coverage_floor = 80
+
+[skip]
+coverage = "cargo-llvm-cov not installed on host"
+assets = "no binary visual assets shipped in v0.1 scaffold"
