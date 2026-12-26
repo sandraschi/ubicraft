@@ -5,6 +5,7 @@
 @id	ubicraft.objections	Inspect Objections and Parallels
 @id	ubicraft.meaning	Explore Post-Work Meaning Pillars
 @id	ubicraft.presets	List 15-Year Scenario Presets
+@id	ubicraft.global_south	Analyze Global South (India and Nigeria)
 @id	ubicraft.skill_read	Read Bundled Advisor Skills
 @id	ubicraft.status	Show ubicraft Status
 @id	ui.app.title	ubicraft -- p(utopia) Workbench
@@ -13,6 +14,7 @@
 @id	ui.nav.simulator	15-Year Simulator
 @id	ui.nav.utopias	Utopias and Sci-Fi
 @id	ui.nav.policies	West vs. PRC
+@id	ui.nav.global_south	Global South
 @id	ui.nav.objections	Objections and Parallels
 @id	ui.nav.meaning	Post-Work Meaning Lab
 @id	ui.nav.settings	Settings
@@ -45,6 +47,8 @@
 @id	ui.utopias.pre_ai	Pre-AI Utopias (No Robots Foreseen)
 @id	ui.utopias.scifi	Sci-Fi Post-Work Equilibria
 @id	ui.policies.heading	West vs. PRC Rollout Mechanisms and Musk UHI
+@id	ui.gs.heading	Global South: Uplifted or Left to Sink? (India and Nigeria)
+@id	ui.gs.subtitle	Extreme rural and urban-informal poverty, low baseline p(hope), and the PRC solar/battery/electronics leapfrog factor.
 @id	ui.objections.heading	Objections and Historical Leisure-Class Parallels
 @id	ui.meaning.heading	Post-Work Meaning and Civic Design Lab
 @id	ui.help.heading	ubicraft Help

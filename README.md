@@ -12,11 +12,11 @@ It models how Universal Basic Income (UBI) and Universal High Income (UHI) can b
 
 | Area | Status | Notes |
 |---|---|---|
-| 15-year UBI/UHI transition simulator (`ubicraft-core`) | Implemented | Wage-replacement vs. top-up inflation, bot deployment curve, 4 scenario presets, Markdown/JSON brief export |
+| 15-year UBI/UHI transition simulator (`ubicraft-core`) | Implemented | Wage-replacement vs. top-up inflation, bot deployment curve, 6 scenario presets (incl. Global South Leapfrog vs. Sink), Markdown/JSON brief export |
 | Native 15-year trajectory chart (`ubicraft-app`) | Implemented | Multi-series `egui::Painter` chart with UHI=200 threshold line in Light and Dark themes |
 | Utopia, Sci-Fi & Post-Work Meaning Lab (`ubicraft-core`) | Implemented | 7 pre-AI utopias, 5 sci-fi equilibria, 5 post-work meaning pillars |
-| West vs. PRC rollout & objections dossier (`ubicraft-core`) | Implemented | NIT, Alaska/sovereign dividends, `e-CNY`, SOE dividends, historical leisure classes |
-| MCP stdio server (`ubicraft-mcp`) | Implemented | 8 tools + `resources/list`, `resources/read`, `ubicraft_skill_read` |
+| West vs. PRC rollout, Global South & objections (`ubicraft-core`) | Implemented | NIT, Alaska/sovereign dividends, `e-CNY`, India/Nigeria uplift-vs-sink with PRC solar/batteries/DPI, historical leisure classes |
+| MCP stdio server (`ubicraft-mcp`) | Implemented | 9 tools + `resources/list`, `resources/read`, `ubicraft_skill_read` |
 | Bundled advisor skill (`skills/ubicraft-advisor/SKILL.md`) | Implemented | Compiled into binary via `include_str!` and rendered in Help > Bundled Skills |
 | Live LLM discovery, 2-pane Settings & Chat dock (`ubicraft-app`) | Implemented | Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, bounded right dock (`Ctrl+J`), Settings (`Ctrl+,`), MCP Coop card |
 | i18n (`craft-i18n`, `en`/`de`/`en-XA`/`ar-XB`) | Implemented | Stable `@id` catalogs under `i18n/`, verified by `craft-gates` |

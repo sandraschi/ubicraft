@@ -5,6 +5,7 @@
 @id	ubicraft.objections	Einwände und Parallelen prüfen
 @id	ubicraft.meaning	Post-Arbeits-Sinnpfeiler erkunden
 @id	ubicraft.presets	15-Jahres-Szenario-Vorlagen auflisten
+@id	ubicraft.global_south	Globalen Süden analysieren (Indien und Nigeria)
 @id	ubicraft.skill_read	Integrierte Berater-Skills lesen
 @id	ubicraft.status	ubicraft-Status anzeigen
 @id	ui.app.title	ubicraft -- p(utopia)-Werkbank
@@ -13,6 +14,7 @@
 @id	ui.nav.simulator	15-Jahres-Simulator
 @id	ui.nav.utopias	Utopien und Sci-Fi
 @id	ui.nav.policies	Westen vs. VR China
+@id	ui.nav.global_south	Globaler Süden
 @id	ui.nav.objections	Einwände und Parallelen
 @id	ui.nav.meaning	Post-Arbeits-Sinnlabor
 @id	ui.nav.settings	Einstellungen
@@ -45,6 +47,8 @@
 @id	ui.utopias.pre_ai	Prä-KI-Utopien (ohne Roboter)
 @id	ui.utopias.scifi	Sci-Fi-Post-Arbeits-Gleichgewichte
 @id	ui.policies.heading	Einführungsmechanismen: Westen vs. VR China und Musk-UHI
+@id	ui.gs.heading	Globaler Süden: Aufstieg oder Absturz? (Indien und Nigeria)
+@id	ui.gs.subtitle	Extreme ländliche und städtische Armut, niedriges p(hope) und der Faktor günstiger VR-China-Solar-, Batterie- und Elektroniktechnik.
 @id	ui.objections.heading	Einwände und historische Mußeklassen-Parallelen
 @id	ui.meaning.heading	Post-Arbeits-Sinn- und Bürgerdesign-Labor
 @id	ui.help.heading	ubicraft-Hilfe

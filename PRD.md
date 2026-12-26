@@ -56,6 +56,11 @@ Most public AI discourse is trapped in **p(doom)** -- modeling extinction, colla
 - **Western democracies:** Legislative coalitions, tax-and-transfer (NIT, VAT, capital/automation taxes), sovereign wealth funds, central-bank independence, and randomized pilots (Finland, Stockton SEED, Germany's *Mein Grundeinkommen*). Slower politically, higher debate transparency.
 - **People's Republic of China (PRC):** State-directed / command-adjacent levers -- State-Owned Enterprise (SOE) dividends, *dibao* minimum-livelihood expansion, municipal consumption vouchers, and programmable **digital yuan (`e-CNY`)** transfers (expiring or sector-targeted demand stimulus). Faster administrative deployment, historically tempered by official caution against "welfarism."
 
+### 3.4b The Global South Fork: Uplifted or Left to Sink? (India & Nigeria)
+A p(utopia) model that only covers the West and PRC is incomplete. For billions living in extreme rural or urban-informal poverty (e.g., **India** and **Nigeria**), baseline **p(hope)** is low and the next 15 years present a sharp bifurcation:
+- **Left to sink (premature deindustrialization risk):** Cheap AI and robotics in rich nations and China erode the traditional manufacturing and BPO/call-center export ladder (Dani Rodrik) before poor economies build domestic tax bases or grids.
+- **Uplift via cheap PRC hardware + DPI leapfrog:** Plummeting prices of **PRC-manufactured solar PV, LFP batteries, power electronics, electric 2/3-wheelers, and rugged sub-$1k agricultural/water/sanitation micro-bots** bypass 40-year centralized grid buildouts. Paired with **India Stack** (Aadhaar + UPI + Jan Dhan DBT) and **Nigeria's mobile-money rails** (OPay, PalmPay, Moniepoint) plus open-weight offline AI medical/education phones, hardware deflation can deliver direct physical abundance even where formal payroll tax systems barely exist.
+
 ### 3.5 Comparison of Utopias: Why Pre-AI Utopias Offer Weak Parallels (Computed View #2)
 Every major pre-AI utopia assumed **human physical toil was an immutable law of nature** and tried to moralize, conscript, or ration it. None foresaw ubiquitous AI and cheap robots of all sizes:
 
