@@ -1,0 +1,37 @@
+@id	language.name	Deutsch
+@id	ubicraft.simulate	15-Jahres-UBI/UHI-Simulator starten
+@id	ubicraft.utopias	Utopien und Sci-Fi vergleichen
+@id	ubicraft.policies	Westen vs. VR China vergleichen
+@id	ubicraft.objections	Einwände und Parallelen prüfen
+@id	ubicraft.skill_read	Integrierte Berater-Skills lesen
+@id	ubicraft.status	ubicraft-Status anzeigen
+@id	ui.app.title	ubicraft -- p(utopia)-Werkbank
+@id	ui.app.tagline	Spekulative 15-Jahres-Werkbank für Roboter-Überfluss, BGE/UHI und Post-Arbeitswelt.
+@id	ui.nav.welcome	Willkommen
+@id	ui.nav.simulator	15-Jahres-Simulator
+@id	ui.nav.utopias	Utopien und Sci-Fi
+@id	ui.nav.policies	Westen vs. VR China
+@id	ui.nav.objections	Einwände und Parallelen
+@id	ui.nav.help	Hilfe
+@id	ui.theme.light	Helles Thema
+@id	ui.theme.dark	Dunkles Thema
+@id	ui.welcome.card1	15-Jahres-Simulator starten
+@id	ui.welcome.card2	Utopien und Sci-Fi vergleichen
+@id	ui.welcome.card3	Politik und Einwände erkunden
+@id	ui.welcome.show_startup	Willkommen beim Start zeigen
+@id	ui.sim.heading	15-Jahres-BGE- und UHI-Übergangssimulator (2026-2041)
+@id	ui.sim.displacement	Roboter- und KI-Arbeitsverdrängung (%)
+@id	ui.sim.bot_cost_drop	Jährlicher Roboter-Preisverfall (%)
+@id	ui.sim.elasticity	Physische Angebotselastizität (%)
+@id	ui.sim.mode_replace	Lohnersatz
+@id	ui.sim.mode_topup	Lohnzuschlag
+@id	ui.sim.funding_robot	Roboter- und Rechensteuer
+@id	ui.sim.funding_vat	Breite Mehrwertsteuer
+@id	ui.sim.funding_soe	Staatsfonds- oder SOE-Dividende
+@id	ui.sim.funding_deficit	Defizitfinanziert
+@id	ui.utopias.heading	Prä-KI-Utopien vs. Sci-Fi-Gleichgewichte
+@id	ui.utopias.pre_ai	Prä-KI-Utopien (ohne Roboter)
+@id	ui.utopias.scifi	Sci-Fi-Post-Arbeits-Gleichgewichte
+@id	ui.policies.heading	Einführungsmechanismen: Westen vs. VR China und Musk-UHI
+@id	ui.objections.heading	Einwände und historische Mußeklassen-Parallelen
+@id	ui.help.heading	ubicraft-Hilfe

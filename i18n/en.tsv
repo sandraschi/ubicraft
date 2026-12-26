@@ -1,0 +1,37 @@
+@id	language.name	English
+@id	ubicraft.simulate	Run 15-Year UBI/UHI Simulator
+@id	ubicraft.utopias	Compare Utopias and Sci-Fi
+@id	ubicraft.policies	Compare West vs. PRC Rollouts
+@id	ubicraft.objections	Inspect Objections and Parallels
+@id	ubicraft.skill_read	Read Bundled Advisor Skills
+@id	ubicraft.status	Show ubicraft Status
+@id	ui.app.title	ubicraft -- p(utopia) Workbench
+@id	ui.app.tagline	Speculative 15-year workbench for robot abundance, UBI/UHI, and post-work life.
+@id	ui.nav.welcome	Welcome
+@id	ui.nav.simulator	15-Year Simulator
+@id	ui.nav.utopias	Utopias and Sci-Fi
+@id	ui.nav.policies	West vs. PRC
+@id	ui.nav.objections	Objections and Parallels
+@id	ui.nav.help	Help
+@id	ui.theme.light	Light Theme
+@id	ui.theme.dark	Dark Theme
+@id	ui.welcome.card1	Run 15-Year Simulator
+@id	ui.welcome.card2	Compare Utopias and Sci-Fi
+@id	ui.welcome.card3	Explore Policy and Objections
+@id	ui.welcome.show_startup	Show welcome on startup
+@id	ui.sim.heading	15-Year UBI and UHI Transition Simulator (2026-2041)
+@id	ui.sim.displacement	Bot and AI Labor Displacement (%)
+@id	ui.sim.bot_cost_drop	Annual Robot Cost Drop (%)
+@id	ui.sim.elasticity	Physical Supply Elasticity (%)
+@id	ui.sim.mode_replace	Wage Replacement
+@id	ui.sim.mode_topup	Wage Top-Up
+@id	ui.sim.funding_robot	Robot and Compute Tax
+@id	ui.sim.funding_vat	Broad VAT
+@id	ui.sim.funding_soe	Sovereign or SOE Dividend
+@id	ui.sim.funding_deficit	Deficit Financed
+@id	ui.utopias.heading	Pre-AI Utopias vs. Sci-Fi Post-Work Equilibria
+@id	ui.utopias.pre_ai	Pre-AI Utopias (No Robots Foreseen)
+@id	ui.utopias.scifi	Sci-Fi Post-Work Equilibria
+@id	ui.policies.heading	West vs. PRC Rollout Mechanisms and Musk UHI
+@id	ui.objections.heading	Objections and Historical Leisure-Class Parallels
+@id	ui.help.heading	ubicraft Help
