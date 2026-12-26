@@ -12,10 +12,10 @@ use craft_i18n::Lang;
 use eframe::egui;
 use settings_view::{SettingsSection, SettingsState};
 use ubicraft_core::{
-    export_json_brief, export_markdown_brief, historical_parallels, meaning_pillars, objections,
-    rollout_mechanisms, scenario_presets, scifi_equilibria, simulate_transition, status,
-    utopia_comparisons, FundingModel, RolloutRegion, SimulationConfig, TransferMode,
-    ADVISOR_SKILL_MD, HELP_MD,
+    export_json_brief, export_markdown_brief, global_south_cases, historical_parallels,
+    meaning_pillars, objections, rollout_mechanisms, scenario_presets, scifi_equilibria,
+    simulate_transition, status, utopia_comparisons, FundingModel, RolloutRegion, SimulationConfig,
+    TransferMode, ADVISOR_SKILL_MD, HELP_MD,
 };
 
 #[derive(Parser, Debug)]
@@ -36,6 +36,7 @@ enum ActiveView {
     Simulator,
     Utopias,
     Policies,
+    GlobalSouth,
     Objections,
     Meaning,
     Settings,
@@ -49,6 +50,7 @@ impl ActiveView {
             Self::Simulator => "15-Year Simulator",
             Self::Utopias => "Utopias and Sci-Fi",
             Self::Policies => "West vs. PRC",
+            Self::GlobalSouth => "Global South (India & Nigeria)",
             Self::Objections => "Objections and Parallels",
             Self::Meaning => "Post-Work Meaning Lab",
             Self::Settings => "Settings",
@@ -342,6 +344,30 @@ impl UbiCraftApp {
         });
     }
 
+    fn render_global_south(&self, ui: &mut egui::Ui) {
+        ui.heading(self.t("ui.gs.heading"));
+        ui.label(self.t("ui.gs.subtitle"));
+        ui.add_space(8.0);
+        egui::ScrollArea::vertical().show(ui, |ui| {
+            for case in global_south_cases() {
+                ui.group(|ui| {
+                    ui.strong(&case.country);
+                    ui.label(format!("Context: {}", case.poverty_context));
+                    ui.label(format!("Sink risk: {}", case.sink_risk));
+                    ui.label(format!(
+                        "PRC hardware factor: {}",
+                        case.prc_hardware_leapfrog
+                    ));
+                    ui.label(format!(
+                        "Transfer & DPI rails: {}",
+                        case.transfer_and_dpi_rails
+                    ));
+                    ui.label(format!("Uplift path: {}", case.uplift_path));
+                });
+            }
+        });
+    }
+
     fn render_objections(&self, ui: &mut egui::Ui) {
         ui.heading(self.t("ui.objections.heading"));
         ui.add_space(8.0);
@@ -477,6 +503,11 @@ impl eframe::App for UbiCraftApp {
                 );
                 ui.selectable_value(
                     &mut self.view,
+                    ActiveView::GlobalSouth,
+                    i18n::tr(nav_lang, "ui.nav.global_south"),
+                );
+                ui.selectable_value(
+                    &mut self.view,
                     ActiveView::Objections,
                     i18n::tr(nav_lang, "ui.nav.objections"),
                 );
@@ -523,6 +554,7 @@ impl eframe::App for UbiCraftApp {
             ActiveView::Simulator => self.render_simulator(ui),
             ActiveView::Utopias => self.render_utopias(ui),
             ActiveView::Policies => self.render_policies(ui),
+            ActiveView::GlobalSouth => self.render_global_south(ui),
             ActiveView::Objections => self.render_objections(ui),
             ActiveView::Meaning => self.render_meaning(ui),
             ActiveView::Settings => self.settings.render(

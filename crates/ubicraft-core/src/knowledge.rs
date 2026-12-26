@@ -298,6 +298,41 @@ pub fn meaning_pillars() -> Vec<MeaningPillar> {
     ]
 }
 
+/// Global South transition case study examining extreme rural/urban poverty,
+/// low baseline p(hope), PRC solar/battery/electronics deflation, and the uplift-vs-sink fork.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GlobalSouthCase {
+    pub country: String,
+    pub poverty_context: String,
+    pub sink_risk: String,
+    pub prc_hardware_leapfrog: String,
+    pub transfer_and_dpi_rails: String,
+    pub uplift_path: String,
+}
+
+/// Global South case studies (India and Nigeria) -- the decisive test of p(utopia).
+#[must_use]
+pub fn global_south_cases() -> Vec<GlobalSouthCase> {
+    vec![
+        GlobalSouthCase {
+            country: "India (Rural Villages & Urban Informal Settlements)".to_string(),
+            poverty_context: "Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.".to_string(),
+            sink_risk: "Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.".to_string(),
+            prc_hardware_leapfrog: "Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.".to_string(),
+            transfer_and_dpi_rails: "India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.".to_string(),
+            uplift_path: "Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.".to_string(),
+        },
+        GlobalSouthCase {
+            country: "Nigeria (Lagos Informal Megacity & Northern Rural Belt)".to_string(),
+            poverty_context: "Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).".to_string(),
+            sink_risk: "Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.".to_string(),
+            prc_hardware_leapfrog: "Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.".to_string(),
+            transfer_and_dpi_rails: "Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.".to_string(),
+            uplift_path: "Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.".to_string(),
+        },
+    ]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -350,5 +385,16 @@ mod tests {
         assert!(items
             .iter()
             .all(|p| !p.arena.is_empty() && !p.guard_against.is_empty()));
+    }
+
+    #[test]
+    fn global_south_cases_cover_india_and_nigeria_with_prc_solar_factor() {
+        let cases = global_south_cases();
+        assert_eq!(cases.len(), 2);
+        assert!(cases.iter().any(|c| c.country.contains("India")));
+        assert!(cases.iter().any(|c| c.country.contains("Nigeria")));
+        assert!(cases
+            .iter()
+            .all(|c| c.prc_hardware_leapfrog.contains("PRC solar")));
     }
 }

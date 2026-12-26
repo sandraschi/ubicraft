@@ -257,6 +257,32 @@ pub fn scenario_presets() -> Vec<ScenarioPreset> {
                 ..SimulationConfig::default()
             },
         },
+        ScenarioPreset {
+            id: "global_south_leapfrog".to_string(),
+            label: "Global South Leapfrog (India/Nigeria)".to_string(),
+            thesis: "Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).".to_string(),
+            config: SimulationConfig {
+                target_displacement_pct: 60.0,
+                annual_bot_cost_drop_pct: 24.0,
+                physical_supply_elasticity: 0.72,
+                transfer_mode: TransferMode::WageReplacement,
+                funding_model: FundingModel::SovereignOrSoeDividend,
+                ..SimulationConfig::default()
+            },
+        },
+        ScenarioPreset {
+            id: "global_south_sink".to_string(),
+            label: "Global South Left Behind (Sink Risk)".to_string(),
+            thesis: "Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.".to_string(),
+            config: SimulationConfig {
+                target_displacement_pct: 35.0,
+                annual_bot_cost_drop_pct: 6.0,
+                physical_supply_elasticity: 0.25,
+                transfer_mode: TransferMode::WageTopUp,
+                funding_model: FundingModel::DeficitFinanced,
+                ..SimulationConfig::default()
+            },
+        },
     ]
 }
 
@@ -362,7 +388,7 @@ mod tests {
     #[test]
     fn presets_and_brief_exports_are_valid() {
         let presets = scenario_presets();
-        assert_eq!(presets.len(), 4);
+        assert_eq!(presets.len(), 6);
         let uhi = presets
             .iter()
             .find(|p| p.id == "musk_uhi")
@@ -375,5 +401,16 @@ mod tests {
             let json_res = export_json_brief(&report);
             assert!(json_res.is_ok());
         }
+        let leapfrog = presets
+            .iter()
+            .find(|p| p.id == "global_south_leapfrog")
+            .map(|p| simulate_transition(&p.config));
+        let sink = presets
+            .iter()
+            .find(|p| p.id == "global_south_sink")
+            .map(|p| simulate_transition(&p.config));
+        assert!(leapfrog
+            .zip(sink)
+            .is_some_and(|(l, s)| l.final_purchasing_power_index > s.final_purchasing_power_index));
     }
 }

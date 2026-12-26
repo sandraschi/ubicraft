@@ -7,9 +7,9 @@
 use serde_json::{json, Value};
 use std::io::{self, BufRead, Write};
 use ubicraft_core::{
-    historical_parallels, meaning_pillars, objections, rollout_mechanisms, scenario_presets,
-    scifi_equilibria, simulate_transition, status, utopia_comparisons, FundingModel,
-    SimulationConfig, TransferMode, ADVISOR_SKILL_MD,
+    global_south_cases, historical_parallels, meaning_pillars, objections, rollout_mechanisms,
+    scenario_presets, scifi_equilibria, simulate_transition, status, utopia_comparisons,
+    FundingModel, SimulationConfig, TransferMode, ADVISOR_SKILL_MD,
 };
 
 const SKILL_URI: &str = "skill://ubicraft-advisor/SKILL.md";
@@ -54,6 +54,11 @@ fn tools_list() -> Value {
             {
                 "name": "ubicraft_presets",
                 "description": "List curated 15-year UBI/UHI transition scenario presets.",
+                "inputSchema": { "type": "object", "properties": {} }
+            },
+            {
+                "name": "ubicraft_global_south",
+                "description": "Analyze Global South uplift-vs-sink dynamics (India and Nigeria) including PRC solar, batteries, electronics, and DPI/mobile-money rails.",
                 "inputSchema": { "type": "object", "properties": {} }
             },
             {
@@ -124,6 +129,9 @@ fn call_tool(name: &str, args: &Value) -> Result<Value, String> {
         })),
         "ubicraft_presets" => Ok(json!({
             "presets": scenario_presets()
+        })),
+        "ubicraft_global_south" => Ok(json!({
+            "global_south_cases": global_south_cases()
         })),
         "ubicraft_status" => serde_json::to_value(status()).map_err(|e| e.to_string()),
         "ubicraft_skill_read" => {
@@ -361,5 +369,19 @@ mod tests {
         assert!(resp["result"]["content"][0]["text"]
             .as_str()
             .is_some_and(|s| s.contains("deficit_financed")));
+    }
+
+    #[test]
+    fn tools_call_global_south_returns_india_and_nigeria() {
+        let resp = handle_request(&json!({
+            "jsonrpc": "2.0",
+            "id": 7,
+            "method": "tools/call",
+            "params": { "name": "ubicraft_global_south", "arguments": {} }
+        }));
+        let body = resp["result"]["content"][0]["text"].as_str().unwrap_or("");
+        assert!(body.contains("India"));
+        assert!(body.contains("Nigeria"));
+        assert!(body.contains("PRC solar"));
     }
 }

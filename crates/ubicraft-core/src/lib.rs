@@ -9,9 +9,9 @@ pub mod llm;
 pub mod simulator;
 
 pub use knowledge::{
-    historical_parallels, meaning_pillars, objections, rollout_mechanisms, scifi_equilibria,
-    utopia_comparisons, HistoricalParallel, MeaningPillar, ObjectionEntry, RolloutMechanism,
-    RolloutRegion, SciFiEquilibrium, UtopiaComparison,
+    global_south_cases, historical_parallels, meaning_pillars, objections, rollout_mechanisms,
+    scifi_equilibria, utopia_comparisons, GlobalSouthCase, HistoricalParallel, MeaningPillar,
+    ObjectionEntry, RolloutMechanism, RolloutRegion, SciFiEquilibrium, UtopiaComparison,
 };
 pub use simulator::{
     export_json_brief, export_markdown_brief, scenario_presets, simulate_transition, FundingModel,
@@ -36,6 +36,7 @@ pub struct AppStatus {
     pub rollout_mechanisms_count: usize,
     pub objections_count: usize,
     pub historical_parallels_count: usize,
+    pub global_south_cases_count: usize,
 }
 
 /// Build the live status summary.
@@ -51,5 +52,6 @@ pub fn status() -> AppStatus {
         rollout_mechanisms_count: rollout_mechanisms().len(),
         objections_count: objections().len(),
         historical_parallels_count: historical_parallels().len(),
+        global_south_cases_count: global_south_cases().len(),
     }
 }
