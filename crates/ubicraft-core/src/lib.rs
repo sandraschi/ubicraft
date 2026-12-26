@@ -5,16 +5,17 @@
 //! paired with historical leisure-class parallels, and pre-AI vs. sci-fi utopias.
 
 pub mod knowledge;
+pub mod llm;
 pub mod simulator;
 
 pub use knowledge::{
-    historical_parallels, objections, rollout_mechanisms, scifi_equilibria, utopia_comparisons,
-    HistoricalParallel, ObjectionEntry, RolloutMechanism, RolloutRegion, SciFiEquilibrium,
-    UtopiaComparison,
+    historical_parallels, meaning_pillars, objections, rollout_mechanisms, scifi_equilibria,
+    utopia_comparisons, HistoricalParallel, MeaningPillar, ObjectionEntry, RolloutMechanism,
+    RolloutRegion, SciFiEquilibrium, UtopiaComparison,
 };
 pub use simulator::{
-    simulate_transition, FundingModel, SimulationConfig, SimulationReport, TransferMode,
-    YearProjection,
+    export_json_brief, export_markdown_brief, scenario_presets, simulate_transition, FundingModel,
+    ScenarioPreset, SimulationConfig, SimulationReport, TransferMode, YearProjection,
 };
 
 /// Bundled advisor skill markdown compiled into the binary.

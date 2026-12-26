@@ -199,6 +199,104 @@ pub fn simulate_transition(raw: &SimulationConfig) -> SimulationReport {
     }
 }
 
+/// Named scenario preset for one-click exploration.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ScenarioPreset {
+    pub id: String,
+    pub label: String,
+    pub thesis: String,
+    pub config: SimulationConfig,
+}
+
+/// Curated 15-year (2026-2041) scenario presets.
+#[must_use]
+pub fn scenario_presets() -> Vec<ScenarioPreset> {
+    vec![
+        ScenarioPreset {
+            id: "stealth_nit_west".to_string(),
+            label: "Stealth NIT (West)".to_string(),
+            thesis: "Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.".to_string(),
+            config: SimulationConfig::default(),
+        },
+        ScenarioPreset {
+            id: "musk_uhi".to_string(),
+            label: "Musk UHI Abundance".to_string(),
+            thesis: "Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).".to_string(),
+            config: SimulationConfig {
+                target_displacement_pct: 85.0,
+                annual_bot_cost_drop_pct: 25.0,
+                physical_supply_elasticity: 0.85,
+                transfer_mode: TransferMode::WageReplacement,
+                funding_model: FundingModel::RobotComputeTax,
+                ..SimulationConfig::default()
+            },
+        },
+        ScenarioPreset {
+            id: "prc_ecny_soe".to_string(),
+            label: "PRC SOE + e-CNY".to_string(),
+            thesis: "State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.".to_string(),
+            config: SimulationConfig {
+                target_displacement_pct: 75.0,
+                annual_bot_cost_drop_pct: 20.0,
+                physical_supply_elasticity: 0.80,
+                transfer_mode: TransferMode::WageReplacement,
+                funding_model: FundingModel::SovereignOrSoeDividend,
+                ..SimulationConfig::default()
+            },
+        },
+        ScenarioPreset {
+            id: "deficit_topup_trap".to_string(),
+            label: "Deficit Top-Up Trap".to_string(),
+            thesis: "Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.".to_string(),
+            config: SimulationConfig {
+                target_displacement_pct: 45.0,
+                annual_bot_cost_drop_pct: 12.0,
+                physical_supply_elasticity: 0.40,
+                transfer_mode: TransferMode::WageTopUp,
+                funding_model: FundingModel::DeficitFinanced,
+                ..SimulationConfig::default()
+            },
+        },
+    ]
+}
+
+/// Export a simulation report as a clean ASCII Markdown policy brief.
+#[must_use]
+pub fn export_markdown_brief(report: &SimulationReport) -> String {
+    let mut out = String::new();
+    out.push_str("# ubicraft Policy Brief (Speculative 15-Year p(utopia) Model)\n\n");
+    out.push_str(&format!("**Summary:** {}\n\n", report.summary));
+    out.push_str(&format!(
+        "- **Transfer mode:** `{:?}`\n- **Funding model:** `{:?}`\n- **Peak inflation pressure:** {:.2}%\n- **Final abundance index:** {:.1}\n- **Final purchasing power index:** {:.1}\n- **Reaches UHI (>= 200):** {}\n\n",
+        report.config.transfer_mode,
+        report.config.funding_model,
+        report.peak_inflation_pct,
+        report.final_abundance_index,
+        report.final_purchasing_power_index,
+        if report.reaches_uhi { "yes" } else { "no" }
+    ));
+    out.push_str("| Year | Displacement (%) | Bot Cost | Abundance | Inflation (%) | Purchasing Power | Regime |\n");
+    out.push_str("|---|---:|---:|---:|---:|---:|---|\n");
+    for row in &report.years {
+        out.push_str(&format!(
+            "| {} | {:.1} | {:.1} | {:.1} | {:.2} | {:.1} | {} |\n",
+            row.year,
+            row.displacement_pct,
+            row.bot_cost_index,
+            row.abundance_index,
+            row.inflation_pressure_pct,
+            row.purchasing_power_index,
+            row.regime
+        ));
+    }
+    out
+}
+
+/// Export a simulation report as pretty-printed JSON.
+pub fn export_json_brief(report: &SimulationReport) -> Result<String, String> {
+    serde_json::to_string_pretty(report).map_err(|e| e.to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -259,5 +357,23 @@ mod tests {
         });
         assert_eq!(report.years.len(), 31);
         assert!(report.final_purchasing_power_index >= 50.0);
+    }
+
+    #[test]
+    fn presets_and_brief_exports_are_valid() {
+        let presets = scenario_presets();
+        assert_eq!(presets.len(), 4);
+        let uhi = presets
+            .iter()
+            .find(|p| p.id == "musk_uhi")
+            .map(|p| simulate_transition(&p.config));
+        assert!(uhi.as_ref().is_some_and(|r| r.reaches_uhi));
+        if let Some(report) = uhi {
+            let md = export_markdown_brief(&report);
+            assert!(md.contains("# ubicraft Policy Brief"));
+            assert!(md.contains("| 2041 |"));
+            let json_res = export_json_brief(&report);
+            assert!(json_res.is_ok());
+        }
     }
 }

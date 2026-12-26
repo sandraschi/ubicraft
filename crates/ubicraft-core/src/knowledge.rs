@@ -252,6 +252,52 @@ pub fn historical_parallels() -> Vec<HistoricalParallel> {
     ]
 }
 
+/// A post-work human purpose and civic design pillar ("what will we do all day?").
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MeaningPillar {
+    pub arena: String,
+    pub activities: String,
+    pub status_signal: String,
+    pub guard_against: String,
+}
+
+/// Concrete post-work meaning arenas for a p(utopia) society.
+#[must_use]
+pub fn meaning_pillars() -> Vec<MeaningPillar> {
+    vec![
+        MeaningPillar {
+            arena: "Mastery, Craft & Hospitality".to_string(),
+            activities: "Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).".to_string(),
+            status_signal: "Peer respect for skill, taste, and human authenticity rather than hourly billings.".to_string(),
+            guard_against: "Passive consumption where every experience is pre-packaged by corporate autopilots.".to_string(),
+        },
+        MeaningPillar {
+            arena: "Citizen Science, Open Research & Exploration".to_string(),
+            activities: "Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.".to_string(),
+            status_signal: "Discoveries, datasets, and mentorship shared in open knowledge commons.".to_string(),
+            guard_against: "Outsourcing all curiosity to AIs while humans forget how to ask questions.".to_string(),
+        },
+        MeaningPillar {
+            arena: "Civic Stewardship & Human Care".to_string(),
+            activities: "Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.".to_string(),
+            status_signal: "Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).".to_string(),
+            guard_against: "Atomized isolation in automated pods (The Machine Stops failure mode).".to_string(),
+        },
+        MeaningPillar {
+            arena: "Embodied Vitality, Sport & Adventure".to_string(),
+            activities: "Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.".to_string(),
+            status_signal: "Health, resilience, teamwork, and physical mastery.".to_string(),
+            guard_against: "Hover-chair physical atrophy (the WALL-E Axiom failure mode).".to_string(),
+        },
+        MeaningPillar {
+            arena: "Art, Salons, Games & Cultural Patronage".to_string(),
+            activities: "Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.".to_string(),
+            status_signal: "Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).".to_string(),
+            guard_against: "Existential boredom and cynical detachment once material scarcity ends.".to_string(),
+        },
+    ]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -295,5 +341,14 @@ mod tests {
         assert!(items.iter().any(|p| p.group.contains("Versailles")));
         assert!(items.iter().any(|p| p.group.contains("Gilded Age")));
         assert!(items.iter().any(|p| p.group.contains("Ladies Who Lunch")));
+    }
+
+    #[test]
+    fn meaning_pillars_cover_five_post_work_arenas() {
+        let items = meaning_pillars();
+        assert_eq!(items.len(), 5);
+        assert!(items
+            .iter()
+            .all(|p| !p.arena.is_empty() && !p.guard_against.is_empty()));
     }
 }

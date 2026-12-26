@@ -7,8 +7,9 @@
 use serde_json::{json, Value};
 use std::io::{self, BufRead, Write};
 use ubicraft_core::{
-    historical_parallels, objections, rollout_mechanisms, scifi_equilibria, simulate_transition,
-    status, utopia_comparisons, FundingModel, SimulationConfig, TransferMode, ADVISOR_SKILL_MD,
+    historical_parallels, meaning_pillars, objections, rollout_mechanisms, scenario_presets,
+    scifi_equilibria, simulate_transition, status, utopia_comparisons, FundingModel,
+    SimulationConfig, TransferMode, ADVISOR_SKILL_MD,
 };
 
 const SKILL_URI: &str = "skill://ubicraft-advisor/SKILL.md";
@@ -43,6 +44,16 @@ fn tools_list() -> Value {
             {
                 "name": "ubicraft_objections",
                 "description": "Inspect inflation and psychological objections paired with historical leisure-class parallels.",
+                "inputSchema": { "type": "object", "properties": {} }
+            },
+            {
+                "name": "ubicraft_meaning",
+                "description": "List post-work human purpose and civic design pillars (what we do once paid work fades).",
+                "inputSchema": { "type": "object", "properties": {} }
+            },
+            {
+                "name": "ubicraft_presets",
+                "description": "List curated 15-year UBI/UHI transition scenario presets.",
                 "inputSchema": { "type": "object", "properties": {} }
             },
             {
@@ -107,6 +118,12 @@ fn call_tool(name: &str, args: &Value) -> Result<Value, String> {
         "ubicraft_objections" => Ok(json!({
             "objections": objections(),
             "historical_parallels": historical_parallels()
+        })),
+        "ubicraft_meaning" => Ok(json!({
+            "meaning_pillars": meaning_pillars()
+        })),
+        "ubicraft_presets" => Ok(json!({
+            "presets": scenario_presets()
         })),
         "ubicraft_status" => serde_json::to_value(status()).map_err(|e| e.to_string()),
         "ubicraft_skill_read" => {
@@ -302,5 +319,47 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn tools_call_returns_meaning_and_presets() {
+        let m = handle_request(&json!({
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": { "name": "ubicraft_meaning", "arguments": {} }
+        }));
+        assert!(m["result"]["content"][0]["text"]
+            .as_str()
+            .is_some_and(|s| s.contains("Mastery, Craft")));
+
+        let p = handle_request(&json!({
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": { "name": "ubicraft_presets", "arguments": {} }
+        }));
+        assert!(p["result"]["content"][0]["text"]
+            .as_str()
+            .is_some_and(|s| s.contains("musk_uhi")));
+    }
+
+    #[test]
+    fn tools_call_simulate_respects_topup_argument() {
+        let resp = handle_request(&json!({
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "tools/call",
+            "params": {
+                "name": "ubicraft_simulate",
+                "arguments": {
+                    "transfer_mode": "wage_top_up",
+                    "funding_model": "deficit_financed"
+                }
+            }
+        }));
+        assert!(resp["result"]["content"][0]["text"]
+            .as_str()
+            .is_some_and(|s| s.contains("deficit_financed")));
     }
 }
