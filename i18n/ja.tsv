@@ -127,3 +127,282 @@
 @id	ui.help.filter_hint	ショートカットを絞り込み...
 @id	ui.help.licenses_title	ライセンスと通知
 @id	ui.help.about_title	ubicraft について
+	UHI = 200	UHI = 200
+	No model configured. Click Settings to select a local or cloud model.	モデルが設定されていません。「設定」をクリックしてローカルモデルまたはクラウドモデルを選択してください。
+	{provider}: (unset)	{provider}: (未設定)
+	Cloud privacy notice: chat sends app data to {provider}.	クラウドプライバシー通知: チャットはアプリデータを {provider} に送信します。
+	~{tokens} tok / 16k	約 {tokens} トークン / 16k
+	p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.	`p(utopia)` アドバイザーの準備が整いました。賃金代替型と上乗せ型のインフレ比較、欧米と中国の導入経路、マスク氏のUHI構想、あるいはAI以前のユートピア論が安価なロボティクスを見落とした理由について質問してください。
+	This app's HELP.md has no {heading} section yet.	このアプリの HELP.md にはまだ {heading} セクションがありません。
+	View: Welcome	表示: ウェルカム画面
+	View: 15-Year Simulator	表示: 15年シミュレータ
+	View: Utopias and Sci-Fi	表示: ユートピアとSF
+	View: West vs. PRC Rollouts	表示: 欧米と中国の導入経路
+	View: Global South (India & Nigeria)	表示: グローバルサウス（インドとナイジェリア）
+	View: Objections and Parallels	表示: 反論と歴史的事例
+	View: Post-Work Meaning Lab	表示: 労働後社会の意味ラボ
+	Edit: Settings & LLM Discovery (Ctrl+,)	編集: 設定とLLM検出 (Ctrl+,)
+	Window: Toggle Advisor Chat (Ctrl+J)	ウィンドウ: アドバイザーチャットの切替 (Ctrl+J)
+	View: Toggle Navigation Rail (Ctrl+B)	表示: ナビゲーションレールの切替 (Ctrl+B)
+	View: Toggle Dark / Light Theme	表示: ダーク / ライトテーマの切替
+	View: Zoom In (Ctrl+=)	表示: 拡大 (Ctrl+=)
+	View: Zoom Out (Ctrl+-)	表示: 縮小 (Ctrl+-)
+	View: Reset Zoom 100% (Ctrl+0)	表示: ズームを100%にリセット (Ctrl+0)
+	File: Export Markdown Policy Brief (Ctrl+E)	ファイル: Markdown政策ブリーフをエクスポート (Ctrl+E)
+	File: Export JSON Policy Brief	ファイル: JSON政策ブリーフをエクスポート
+	Help: Getting Started	ヘルプ: はじめに
+	Help: Bundled Skills	ヘルプ: 同梱スキル
+	Help: Keyboard Shortcuts (F1)	ヘルプ: キーボードショートカット (F1)
+	Help: About ubicraft	ヘルプ: `ubicraft` について
+	Scenario Preset: {label}	シナリオプリセット: {label}
+	ubicraft -- MIT OR Apache-2.0	ubicraft -- MIT または Apache-2.0
+	Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.	安全性保証: ワークスペースの全クレートで `#![forbid(unsafe_code)]` を適用し、clippy により `unwrap_used`、`expect_used`、`panic`、`todo`、`unimplemented`、`unreachable` を禁止しています。
+	Key Open-Source Dependencies	主なオープンソース依存関係
+	100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.	100%セーフRust（`unsafe` ゼロ）-- 2026-2041年の安価な多サイズロボティクスおよびUBI/UHI移行期を扱う純粋Rust製ArtCraftデスクトップワークベンチ。
+	Export error: {err}	エクスポートエラー: {err}
+	15y Simulator: {years}y horizon	15年シミュレータ: {years}年期間
+	Utopias: {pre_ai} pre-AI / {scifi} sci-fi	ユートピア: AI以前 {pre_ai}件 / SF {scifi}件
+	Policies: {policies} / Global South: {gs} / Parallels: {parallels}	政策: {policies}件 / グローバルサウス: {gs}件 / 歴史事例: {parallels}件
+	enters Musk UHI abundance regime	マスク型UHI豊穣レジームに突入
+	stabilizes in UBI transition regime	UBI移行レジームで安定
+	Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).	{horizon}年間（{start}-{end}）で安価なロボットのコスト指数は {cost}、労働代替率は {disp}% に達し、最大インフレ率は {infl}%、最終購買力は {pp} となります（{regime_verdict}）。
+	disp	代替率
+	bot cost	ロボット価格
+	abundance	豊かさ
+	infl	インフレ
+	pp	購買力
+	Context: {val}	背景: {val}
+	Sink risk: {val}	停滞リスク: {val}
+	PRC hardware factor: {val}	中国ハードウェア要因: {val}
+	Transfer & DPI rails: {val}	給付・DPI基盤: {val}
+	Uplift path: {val}	底上げ経路: {val}
+	Connection OK ({ms} ms).	接続正常（{ms} ms）。
+	Connection failed: {err}	接続失敗: {err}
+	Run ubicraft tools and the bundled ubicraft-advisor skill directly inside Antigravity, Claude, or Cursor without any separate LLM API key.	別途LLM APIキーを用意することなく、Antigravity、Claude、Cursor 内から `ubicraft` ツールと同梱の `ubicraft-advisor` スキルを直接実行できます。
+	Restore default 15-year simulation sliders, clear chat history, and re-enable the Welcome screen.	15年シミュレーションのスライダーを初期値に戻し、チャット履歴を消去してウェルカム画面を再表示します。
+	Demo state reset to defaults.	デモ状態を初期値にリセットしました。
+	ONLINE	オンライン
+	offline	オフライン
+	Ollama: {ollama} | LM Studio: {lmstudio} | Discovered models: {count}	Ollama: {ollama} | LM Studio: {lmstudio} | 検出モデル数: {count}
+	SET	設定済
+	unset	未設定
+	LLM settings saved.	LLM設定を保存しました。
+	Save failed: {err}	保存に失敗しました: {err}
+	General	全般
+	Open Command Palette	コマンドパレットを開く
+	Open Keyboard Shortcuts	キーボードショートカットを開く
+	Open Settings & LLM Discovery	設定とLLM検出を開く
+	Quit ubicraft	`ubicraft` を終了
+	Window	ウィンドウ
+	Toggle Advisor Chat Sidebar	アドバイザーチャットサイドバーを切替
+	Show / Hide Left Navigation Rail	左ナビゲーションレールの表示 / 非表示
+	View	表示
+	Zoom In / Out	拡大 / 縮小
+	Zoom In / Zoom Out	拡大 / 縮小
+	Reset Zoom (100%)	ズームをリセット (100%)
+	File	ファイル
+	Reset Scenario to Defaults	シナリオを初期値にリセット
+	Export Markdown Policy Brief	Markdown政策ブリーフをエクスポート
+	[WEST]	[欧米]
+	[PRC]	[中国]
+	[UHI]	[UHI]
+	Pre-Transition	移行前
+	Stealth UBI	ステルスUBI
+	Full UBI	完全UBI
+	UHI Abundance	UHI豊穣期
+	speculative, intrinsically optimistic: p(utopia)	思弁的かつ本質的に楽観的: `p(utopia)`
+	The Republic	国家
+	Plato	プラトン
+	~375 BCE	紀元前375年頃
+	Rigid caste division with artisans and enslaved labor supporting philosopher-kings.	哲人王を支える職人階級と奴隷労働による厳格な身分分業。
+	Frees a tiny elite only by binding a permanent human underclass to physical toil.	ごく少数のエリートを解放する代わりに、恒久的な下層階級の人々を肉体労働に縛り付けている。
+	Utopia	ユートピア
+	Thomas More	トマス・モア
+	1516	1516年
+	Mandatory 6-hour universal manual workday and austere consumption.	全員に課される1日6時間の肉体労働義務と質素な消費生活。
+	Assumes material scarcity is permanent; redistributes drudgery rather than automating it.	物質的欠乏が永続すると前提しており、苦役を自動化するのではなく再配分しているにすぎない。
+	Phalansteries	ファランステール
+	Charles Fourier	シャルル・フーリエ
+	1829	1829年
+	Gamified rotating human chores matched to personal passions.	個人の情熱に合わせてローテーションし、ゲーム化した人間による雑務分担。
+	Still relies on humans doing every dirty and repetitive task, merely rotated faster.	汚れ仕事や単純作業のすべてを依然として人間に頼っており、交代を速めただけである。
+	Looking Backward	顧みれば
+	Edward Bellamy	エドワード・ベラミー
+	1888	1888年
+	National 'Industrial Army' conscription from ages 21 to 45.	21歳から45歳までの国民に対する国家「産業軍」への徴兵制。
+	Centralizes human labor under state command instead of replacing it with cheap bots.	安価なロボットで代替するのではなく、国家の指揮下に人間の労働を集中させている。
+	News from Nowhere	ユートピアだより
+	William Morris	ウィリアム・モリス
+	1890	1890年
+	Pastoral artisanal hand-craft rejecting heavy industry.	重工業を拒絶し、牧歌的な職人による手工業を重んじる社会。
+	Turns away from industrial productivity rather than harnessing robotic abundance.	ロボティクスによる豊かさを活用するのではなく、産業生産性から背を向けている。
+	A Modern Utopia	近代ユートピア
+	H.G. Wells	H・G・ウェルズ
+	1905	1905年
+	Early industrial mechanization overseen by a voluntary 'Samurai' administrative elite.	自発的な「サムライ」行政エリートが監督する初期の産業機械化。
+	Glimpses machinery easing toil but assumes neither autonomous AI nor universal domestic/industrial bots.	機械が苦役を和らげる姿は垣間見ているものの、自律AIも家庭・産業全般に普及するロボットも想定していない。
+	Walden Two	ウォールデン・トゥー
+	B.F. Skinner	B・F・スキナー
+	1948	1948年
+	Behavioral conditioning to sustain a 4-hour communal workday.	1日4時間の共同労働を維持するための行動条件付け。
+	Optimizes human psychological compliance to keep working instead of deploying capable robots.	有能なロボットを配備する代わりに、人間が働き続けるよう心理的順応を最適化している。
+	Star Trek	スタートレック
+	Gene Roddenberry	ジーン・ロッデンベリー
+	Matter replicators plus abundant fusion/antimatter energy.	物質レプリケーターと潤沢な核融合・反物質エネルギー。
+	Reputation and mastery economy: exploration, science, diplomacy, and craft (e.g., Sisko's restaurant).	評判と熟達の経済: 探検、科学、外交、そして職人技（例: シスコのレストラン）。
+	Relies on high civic ethos and idealized institutions that rarely show the messy transition decade.	高い市民倫理と理想化された制度に依存しており、混沌とした移行期の10年間はほとんど描かれない。
+	Design prestige and mastery ladders that reward curiosity, care, and craft once survival is guaranteed.	生存が保証された後に、好奇心、ケア、職人技に報いる威信と熟達の階梯を設計すること。
+	The Culture	ザ・カルチャー
+	Iain M. Banks	イアン・M・バンクス
+	Benevolent superintelligent Minds managing all production, logistics, and defense.	すべての生産、物流、防衛を管理する慈悲深い超知能「マインド」。
+	Radical autonomy: art, games, hedonism, exploration, or Contact / Special Circumstances for consequence.	徹底的な自律性: 芸術、ゲーム、快楽、探検、あるいは重大な関与を求める者は「接触（Contact）」や「特情（Special Circumstances）」へ参加する。
+	Existential boredom and the temptation to meddle in less-advanced societies to feel consequential.	実存的な倦怠感と、自らの存在意義を実感するために低発達社会へ干渉したくなる誘惑。
+	Keep meaningful agency, games, and real creative stakes open to humans even when bots outperform us.	ロボットが人間を上回った後も、意味のある主体性、ゲーム、真の創造的な挑戦の場を人間に開かれたまま保つこと。
+	WALL-E	ウォーリー
+	Pixar (Andrew Stanton)	ピクサー（アンドリュー・スタントン）
+	Corporate-managed hyper-automation aboard the Axiom.	宇宙船アクシオム艦内における企業管理型の超自動化。
+	Passive consumption mediated by screens and hover-chairs.	スクリーンとホバーチェアを介した受動的な消費。
+	Physical atrophy, infantilization, and surrender of civic agency to autopilot.	身体の萎縮、幼児化、そして自動操縦への市民的主体性の明け渡し。
+	Abundance without physical vitality, education, and democratic governance decays into gilded helplessness.	身体的活力、教育、民主的統治を欠いた豊かさは、金箔を貼った無力状態へと退廃する。
+	The Machine Stops	機械は止まる
+	E.M. Forster (1909)	E・M・フォースター（1909年）
+	Subterranean automated infrastructure delivering all physical and social needs to isolated cells.	孤立した個室へあらゆる物質的・社会的ニーズを届ける地下自動インフラ。
+	Second-hand lectures and remote communication without direct physical experience.	直接的な身体体験を伴わない、受け売りの講義と遠隔コミュニケーション。
+	Total loss of maintenance competence and systemic fragility when the infrastructure degrades.	保守能力の完全な喪失と、インフラ劣化時に露呈するシステム全体の脆弱性。
+	Preserve human literacy, repair culture, and embodied real-world community alongside automation.	自動化と並行して、人間のリテラシー、修理文化、そして現実世界で身体を伴うコミュニティを維持すること。
+	Last and First Men	最後にして最初の人類
+	Olaf Stapledon (1930)	オラフ・ステープルドン（1930年）
+	Successive technological peaks across deep civilizational time.	深遠な文明史の時間軸において繰り返される技術的頂点。
+	Alternating eras of leisure, aesthetic refinement, crisis, and deliberate biological/social redesign.	余暇、美的洗練、危機、そして意図的な生物学的・社会的再設計が交互に訪れる時代。
+	Comfort plateaus repeatedly breed stagnation or resource blind spots over long horizons.	長期的な時間軸では、快適さの停滞期が繰り返し停滞や資源の盲点を生み出す。
+	Treat p(utopia) as an ongoing dynamic project, never a finished static paradise.	`p(utopia)` を完成された静的な楽園ではなく、継続的で動的なプロジェクトとして扱うこと。
+	Negative Income Tax (NIT) & Expanded Demogrants	負の所得税（NIT）と普遍的給付の拡大
+	Expand child allowances and earned-income credits into an automatic tax-system floor that tapers smoothly as wages shrink.	児童手当や勤労所得税額控除を拡充し、賃金の減少に応じて滑らかに給付額を調整する自動的な税制上の最低所得保障へと発展させる。
+	Fits existing Western tax infrastructure; avoids welfare cliffs; politically easier to phase in incrementally.	欧米の既存税制インフラに適合し、「福祉の崖」を回避でき、段階的導入の政治的合意を得やすい。
+	Slow legislative coalitions; contested fiscal trade-offs across parties.	立法連合の形成が遅く、政党間で財源配分のトレードオフが争点化しやすい。
+	Sovereign Wealth, Resource & Compute Dividends	政府系ファンド・資源・計算資源配当
+	Model on the Alaska Permanent Fund: channel robot/compute rents and carbon fees into a universal citizen dividend that rises with automation.	アラスカ恒久基金をモデルとし、ロボットや計算資源の地代および炭素税を、自動化に応じて増加する普遍的市民配当へと還元する。
+	Frames payouts as shared ownership of productivity rather than charity; high public legitimacy.	給付を慈善事業ではなく生産性の共有所有権として位置づけるため、社会的正当性が高い。
+	Requires ring-fenced revenue streams and multi-year capital accumulation.	用途限定された歳入源の確保と複数年にわたる資本蓄積が必要となる。
+	SOE Dividends, Dibao Expansion & Programmable e-CNY	国有企業配当・低保（Dibao）拡大・プログラマブルe-CNY
+	Combine State-Owned Enterprise (SOE) automation profits, expanded dibao floors, municipal consumption vouchers, and programmable digital yuan (e-CNY) transfers.	国有企業（SOE）の自動化収益、最低生活保障（低保）の拡充、自治体の消費バウチャー、プログラマブルなデジタル人民元（e-CNY）給付を組み合わせる。
+	Rapid administrative deployment without Western legislative gridlock; programmable vouchers can target excess-capacity sectors to contain inflation.	欧米型の議会停滞なしに行政主導で迅速に展開でき、過剰生産能力部門に絞ったプログラマブルバウチャーでインフレを抑制できる。
+	Official PRC policy has historically resisted unconditional 'welfarism'; programmable money raises autonomy and privacy trade-offs.	中国の公式方針は歴史的に無条件の「福祉主義」に慎重であり、プログラマブル通貨には自律性やプライバシーとのトレードオフが伴う。
+	Elon Musk's Universal High Income (UHI)	イーロン・マスク氏の普遍的高所得（UHI）
+	As cheap, capable robots of all sizes drive marginal production costs near zero, a modest dividend buys an abundant high-living-standard basket.	あらゆるサイズの安価で有能なロボットが限界生産コストをほぼゼロに押し下げることで、控えめな配当でも豊かな高水準の生活財バスケットを購入できるようになる。
+	Captures the deflationary power of mass robotics -- real purchasing power rises even faster than nominal payouts.	大規模ロボティクスのデフレ効果を取り込み、名目給付額よりも速いペースで実質購買力が上昇する。
+	Positional and physical-atom bottlenecks (prime housing, land, grid energy) do not hit zero marginal cost automatically; meaning crisis remains.	立地的・物理的ボトルネック（一等地の住宅、土地、電力網エネルギー）は自動的に限界費用ゼロにはならず、生きがいの危機も残る。
+	Inflationary Effects	インフレへの影響
+	Handing everyone cash will trigger runaway inflation and wipe out the transfer.	全員に現金を配れば暴走的なインフレを引き起こし、給付の価値が吹き飛んでしまう。
+	If UBI replaces displaced wages (funded by automated capital/compute rents rather than deficit top-ups), total demand does not surge -- and cheap robotics is strongly deflationary on manufactured goods.	UBIが赤字国債による上乗せではなく自動化資本・計算資源の地代を財源として代替された賃金を置き換える場合、総需要は急増せず、安価なロボティクスは工業製品に強いデフレ圧力をもたらす。
+	Deficit-financed top-ups during full employment or inelastic supply bottlenecks (urban housing, energy, healthcare) can still push localized prices up.	完全雇用下での赤字財源による上乗せや、供給弾力性の低いボトルネック（都市住宅、エネルギー、医療）では局地的な物価上昇を招きうる。
+	Joe Schmoe Without a Hamster Wheel	回し車を失った一般市民の行方
+	Ordinary people will collapse into apathy, addiction, or despair without mandatory wage employment.	強制的な賃金労働がなくなれば、普通の人々は無気力、依存症、絶望に陥ってしまう。
+	Wage labor is historically recent; aristocrats, rentiers, retirees, and civic volunteers built rich status and social lives without a paycheck, and robots free time for craft, care, science, and community.	賃金労働は歴史的にごく新しい現象であり、貴族、金利生活者、退職者、市民ボランティアは給与なしでも豊かな地位と社会生活を築いてきた。ロボットは工芸、ケア、科学、地域活動のための時間を解放する。
+	Historical leisure classes enjoyed elite status; society still needs accessible civic, creative, and physical arenas so universal leisure yields agency rather than WALL-E passivity.	歴史上の有閑階級はエリート的地位を享受していたため、普遍的余暇が『ウォーリー』型の受動性ではなく主体性を生むよう、誰もが参加できる市民的・創造的・身体的な場が必要となる。
+	Non-Working Aristocracy of Versailles	ヴェルサイユの不労貴族
+	17th-18th Century France	17-18世紀のフランス
+	Court diplomacy, patronage of music and theater, architecture, salons, etiquette, and intellectual competition.	宮廷外交、音楽・演劇の後援、建築、サロン、礼儀作法、そして知的競争。
+	Proves non-working humans invent intense status games and culture; caveat: funded by feudal extraction rather than robots.	働かない人間であっても濃密な地位競争と文化を生み出すことを証明している。ただし財源がロボットではなく封建的搾取であった点には留意が必要。
+	Idle Rich Minority of the Gilded Age	金ぴか時代の有閑富裕層
+	Late 19th - Early 20th Century	19世紀後半 - 20世紀初頭
+	Analyzed by Thorstein Veblen: conspicuous leisure, art collecting, sport, clubs, travel, and large-scale philanthropy.	ソースティン・ヴェブレンが分析した誇示的余暇、美術品収集、スポーツ、社交クラブ、旅行、大規模な慈善事業。
+	Remained quite content without wage toil; caveat: exclusivity itself was part of their status signaling.	賃金労働なしでも十分に満たされていたが、排他性そのものがステータス誇示の一部であった点に注意が必要。
+	Midwestern 'Ladies Who Lunch' & Civic Volunteers	米国中西部の「ランチ会婦人」と市民ボランティア
+	Mid-20th Century USA	20世紀中頃の米国
+	Mock and real charitable work, hospital/museum boards, civic clubs, neighborhood organizing, and social hosting.	形式的・実質的な慈善活動、病院や美術館の理事、市民クラブ、地域組織化、社交の主催。
+	Demonstrates that unpaid civic and social rituals provide daily structure and community standing outside the labor market.	無償の市民的・社会的儀礼が、労働市場の外でも日々の生活リズムと地域社会での地位を提供することを示している。
+	Mastery, Craft & Hospitality	熟達・職人技・おもてなし
+	Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).	料理、木工、音楽、園芸、修復、オーダーメイド設計（『スタートレック』のシスコのレストラン型モデル）。
+	Peer respect for skill, taste, and human authenticity rather than hourly billings.	時給単価ではなく、技能、審美眼、人間的な本物さに対する仲間からの敬意。
+	Passive consumption where every experience is pre-packaged by corporate autopilots.	あらゆる体験が企業の自動操縦によって既製品化される受動的消費。
+	Citizen Science, Open Research & Exploration	シチズンサイエンス・オープンリサーチ・探検
+	Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.	野外生物学、天文学、地域生態学、オープンソース工学、宇宙および海洋探査。
+	Discoveries, datasets, and mentorship shared in open knowledge commons.	オープンな知識コモンズで共有される発見、データセット、メンターシップ。
+	Outsourcing all curiosity to AIs while humans forget how to ask questions.	好奇心のすべてをAIに外注し、人間が問いの立て方を忘れてしまうこと。
+	Civic Stewardship & Human Care	市民的スチュワードシップと人間的ケア
+	Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.	若者のメンタリング、高齢者の寄り添い支援、町内会、地域民主主義、動物福祉。
+	Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).	信頼、互酬性、そして共有空間の目に見える保全管理（市民ボランティアの伝統の現代化）。
+	Atomized isolation in automated pods (The Machine Stops failure mode).	自動化ポッド内での原子化された孤立（『機械は止まる』型の失敗モード）。
+	Embodied Vitality, Sport & Adventure	身体的活力・スポーツ・冒険
+	Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.	持久系スポーツ、武道、登山、ダンス、原生自然の探検、身体を使う競技。
+	Health, resilience, teamwork, and physical mastery.	健康、レジリエンス、チームワーク、そして身体的な熟達。
+	Hover-chair physical atrophy (the WALL-E Axiom failure mode).	ホバーチェア生活による身体萎縮（『ウォーリー』アクシオム号型の失敗モード）。
+	Art, Salons, Games & Cultural Patronage	芸術・サロン・ゲーム・文化後援
+	Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.	双方向ストーリーテリング、演劇、競技的戦略ゲーム、建築、サロン、哲学討論。
+	Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).	独創性、ユーモア、美的大胆さ、文化的貢献（封建的搾取のない『ザ・カルチャー』およびヴェルサイユ型モデル）。
+	Existential boredom and cynical detachment once material scarcity ends.	物質的欠乏が終わった後に訪れる実存的倦怠と冷笑的な無関心。
+	India (Rural Villages & Urban Informal Settlements)	インド（農村部および都市のインフォーマル居住区）
+	Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.	初期 `p(hope)` が低く、従来の製造業やBPOによる成長の梯子がAIによる破壊的変化に直面している、数億人規模の小規模農家と都市インフォーマル労働者。
+	Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.	早すぎる脱工業化（ダニ・ロドリック）と、コールセンター・コーディング・バックオフィスBPO輸出のAI自動化が重なり、正規雇用の伸びを圧迫しつつ都市スラムを税財源のセーフティネットから取り残す恐れがある。
+	Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.	超安価な中国製太陽光パネル、LFPバッテリーパック、パワーエレクトロニクス、電動二輪・三輪車、そして1,000ドル未満の太陽光充電式農業マイクロロボット（除草、灌漑、コールドチェーン保管）が、オフグリッド環境でのエネルギー・水・食料廃棄コストを劇的に削減する。
+	India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.	India Stack（生体認証IDのAadhaar + 手数料無料即時決済UPI + Jan Dhan銀行口座）は、すでに極めて少ない漏洩率で大規模な直接給付移転（DBT）を実現しており、普遍的市民配当のための既成インフラとなっている。
+	Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.	安価な中国製太陽光・蓄電池マイクログリッド、オープンウェイトのオフラインAI医療・教育スマホ、小型で堅牢な農業・衛生ロボット、そしてデジタル・計算資源・天然資源の地代を原資としたUPI経由の市民配当を組み合わせる。
+	Nigeria (Lagos Informal Megacity & Northern Rural Belt)	ナイジェリア（ラゴスのインフォーマル巨大都市および北部農村地帯）
+	Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).	急激な若年人口増加、深刻な電力網の不安定さ（ディーゼル発電機への過度な依存）、高インフレ、そして制度的 `p(hope)` が低い農村部および都市スラムの深い貧困。
+	Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.	狭い非石油税収基盤、公的債務圧力、通貨の不安定性、従来の工業輸出の梯子の欠如により、富裕国や中国の中核地域がUHIへ移行する一方で資本不足国が取り残される二極化した地球を招くリスクがある。
+	Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.	安価な中国製太陽光パネル、LFPインバータ、中国製電子機器はすでに高価なディーゼル発電機を置き換える草の根の太陽光リープフロッグを起こしており、浄水・農業・小規模建設向けの堅牢で低コストな太陽光マイクロロボットも同じ輸入経路で普及しうる。
+	Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.	モバイルマネーとフィンテック（OPay、PalmPay、Moniepoint、NIN）の爆発的普及により、脆弱な既存の銀行インフラを迂回して携帯電話から市民へ直接現金給付を届けることが可能になっている。
+	Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.	用途限定されたエネルギー・鉱物およびグローバル計算資源コモンズの配当をモバイルマネーで給付し、無関税の中国製太陽光・蓄電池・マイクロロボット輸入と、現地語対応のオープンウェイトAI家庭教師・医療トリアージを組み合わせる。
+	Stealth NIT (West)	ステルスNIT（欧米）
+	Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.	負の所得税とロボット・計算資源税を通じて、代替された賃金を置き換える欧米型の段階的導入。
+	Musk UHI Abundance	マスク型UHI豊穣
+	Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).	安価な多サイズロボットの急速な価格崩壊により、実質的な豊かさが200（普遍的高所得）を超える。
+	PRC SOE + e-CNY	中国SOE + e-CNY
+	State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.	国有企業の自動化配当と、プログラマブルなe-CNY消費バウチャーの組み合わせ。
+	Deficit Top-Up Trap	赤字上乗せの罠
+	Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.	警戒ベースライン: 供給弾力性の低い住宅・エネルギー市場に対し、赤字財源の現金を賃金に上乗せして積み上げる。
+	Global South Leapfrog (India/Nigeria)	グローバルサウス・リープフロッグ（インド/ナイジェリア）
+	Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).	初期 `p(hope)` が低くても、安価な中国製太陽光・LFP蓄電池・マイクロロボットとDPI/モバイルマネー配当が農村と都市インフォーマル貧困層を引き上げる。
+	Global South Left Behind (Sink Risk)	グローバルサウス取り残し（停滞リスク）
+	Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.	地域の太陽光・ロボットへのアクセスや給付基盤を欠いたまま早すぎる脱工業化とBPO侵食が進行し、高いボトルネックと弱い底上げに陥る。
+	ubicraft Help	ubicraft ヘルプ
+	Get Started	はじめに
+	`ubicraft` is a speculative, intrinsically optimistic (`p(utopia)`) workbench for the 15-year transition (2026-2041) to cheap, capable robots of all sizes and Universal Basic / High Income (UBI/UHI). Follow these five steps on your first launch:	`ubicraft` は、あらゆるサイズの安価で有能なロボットおよびユニバーサル・ベーシック / ハイインカム（UBI/UHI）への15年間の移行期（2026-2041年）を対象とした、思弁的かつ本質的に楽観的な（`p(utopia)`）ワークベンチです。初回起動時は次の5つのステップに沿って進めてください:
+	1. Review the Welcome screen (demo baseline): On startup you see three live readiness pills (15-year simulator, 7 pre-AI utopias / 5 sci-fi equilibria, and policy/Global South dossiers) loaded with the default demo scenario (`Stealth NIT (West)`).	1. ウェルカム画面（デモ基準値）を確認する: 起動すると、既定のデモシナリオ（`ステルスNIT（欧米）`）が読み込まれた3つのライブ準備状況ピル（15年シミュレータ、AI以前ユートピア7件 / SF均衡5件、政策・グローバルサウス資料）が表示されます。
+	2. Open the 15-Year Simulator: Click Run 15-Year Simulator (or `Window -> 15-Year Simulator`). Notice the multi-series trajectory chart with the gold `UHI = 200` abundance line.	2. 15年シミュレータを開く: 「15年シミュレータを実行」（または `ウィンドウ -> 15年シミュレータ`）をクリックします。金色の `UHI = 200` 豊穣ラインが入った複数系列の推移チャートに注目してください。
+	3. Compare two contrasting presets: Open the Scenarios menu and click Musk UHI Abundance, then click Deficit Top-Up Trap or Global South Leapfrog (India/Nigeria). Watch how wage-replacement funding keeps inflation near zero while deficit top-ups spike inflation.	3. 対照的な2つのプリセットを比較する: 「シナリオ」メニューから「マスク型UHI豊穣」をクリックし、続けて「赤字上乗せの罠」や「グローバルサウス・リープフロッグ（インド/ナイジェリア）」を選択します。賃金代替型財源がインフレをほぼゼロに抑える一方、赤字上乗せ型がインフレを急騰させる様子を観察してください。
+	4. Inspect the dossiers and chat advisor: Switch to Global South, Utopias and Sci-Fi, or Post-Work Meaning Lab, and press `Ctrl+J` to toggle the right-docked Advisor Chat. Click the provider pill to open `Edit -> Preferences (Ctrl+,)` and scan local Ollama / LM Studio models.	4. 資料集とチャットアドバイザーを確認する: 「グローバルサウス」「ユートピアとSF」「労働後社会の意味ラボ」に切り替え、`Ctrl+J` を押して右ドックのアドバイザーチャットを開閉します。プロバイダピルをクリックして `編集 -> 環境設定 (Ctrl+,)` を開き、ローカルの Ollama / LM Studio モデルをスキャンしてください。
+	5. Export a Policy Brief: In the Simulator view (or `File -> Export Markdown Brief`, `Ctrl+E`), generate a Markdown or JSON policy brief summarizing the 2026-2041 trajectory.	5. 政策ブリーフをエクスポートする: シミュレータ画面（または `ファイル -> Markdownブリーフをエクスポート`、`Ctrl+E`）から、2026-2041年の推移をまとめたMarkdownまたはJSON形式の政策ブリーフを生成します。
+	Functions	主な機能
+	15-Year UBI/UHI Transition Simulator (`Window -> 15-Year Simulator`, MCP `ubicraft_simulate`): Models S-curve bot labor displacement, annual robot cost drops, physical supply elasticity (housing, energy, healthcare), wage-replacement vs. wage top-up transfers, and 4 funding models.	15年UBI/UHI移行シミュレータ（`ウィンドウ -> 15年シミュレータ`、MCP `ubicraft_simulate`）: S字カーブのロボット労働代替、ロボット価格の年次下落、物理的供給弾力性（住宅・エネルギー・医療）、賃金代替型対上乗せ型給付、および4つの財源モデルをシミュレーションします。
+	Scenario Presets (`Scenarios` menu, MCP `ubicraft_presets`): Six one-click baselines: *Stealth NIT (West)*, *Musk UHI Abundance*, *PRC SOE + e-CNY*, *Deficit Top-Up Trap*, *Global South Leapfrog (India/Nigeria)*, and *Global South Left Behind (Sink Risk)*.	シナリオプリセット（`シナリオ` メニュー、MCP `ubicraft_presets`）: ワンクリックで読み込める6つの基準シナリオ: *ステルスNIT（欧米）*、*マスク型UHI豊穣*、*中国SOE + e-CNY*、*赤字上乗せの罠*、*グローバルサウス・リープフロッグ（インド/ナイジェリア）*、*グローバルサウス取り残し（停滞リスク）*。
+	Utopias & Sci-Fi Comparator (`Window -> Utopias and Sci-Fi`, MCP `ubicraft_utopias`): Contrasts 7 pre-AI utopias (Plato, More, Fourier, Bellamy, Morris, Wells, Skinner -- none foresaw cheap robots) against 5 sci-fi post-work equilibria (*Star Trek*, *The Culture*, *WALL-E*, *The Machine Stops*, *Last and First Men*).	ユートピア & SF比較ビュー（`ウィンドウ -> ユートピアとSF`、MCP `ubicraft_utopias`）: AI以前の7つのユートピア論（プラトン、モア、フーリエ、ベラミー、モリス、ウェルズ、スキナー -- いずれも安価なロボットを予見していなかった）と、5つのSF労働後均衡（*スタートレック*、*ザ・カルチャー*、*ウォーリー*、*機械は止まる*、*最後にして最初の人類*）を対比します。
+	West vs. PRC Rollout Atlas (`Window -> West vs. PRC`, MCP `ubicraft_policies`): Compares Western democratic NIT / sovereign-dividend paths with PRC SOE dividends, *dibao* expansion, and programmable `e-CNY`, plus Elon Musk's UHI thesis.	欧米対中国の導入経路アトラス（`ウィンドウ -> 欧米と中国の導入経路`、MCP `ubicraft_policies`）: 欧米民主主義圏のNIT・政府系ファンド配当経路と、中国の国有企業配当・*低保（dibao）*拡充・プログラマブル `e-CNY`、さらにイーロン・マスク氏のUHI論を比較します。
+	Global South Fork (`Window -> Global South`, MCP `ubicraft_global_south`): Examines India and Nigeria (extreme rural and urban-informal poverty, low baseline `p(hope)`) weighing premature deindustrialization against cheap PRC solar PV, LFP batteries, micro-bots, and DPI/mobile-money rails.	グローバルサウス分岐分析（`ウィンドウ -> グローバルサウス`、MCP `ubicraft_global_south`）: インドとナイジェリア（極端な農村・都市インフォーマル貧困、低い初期 `p(hope)`）を対象に、早すぎる脱工業化と安価な中国製太陽光PV・LFP蓄電池・マイクロロボット・DPI/モバイルマネー基盤の綱引きを検証します。
+	Objections & Leisure-Class Parallels (`Window -> Objections and Parallels`, MCP `ubicraft_objections`): Pairs inflation and "hamster wheel" objections with Versailles, Gilded Age rentiers (Veblen), and Midwestern civic volunteers.	反論と有閑階級の歴史事例（`ウィンドウ -> 反論と歴史的事例`、MCP `ubicraft_objections`）: インフレ論や「回し車喪失」の反論を、ヴェルサイユ宮廷、金ぴか時代の金利生活者（ヴェブレン）、米国中西部の市民ボランティアと対比します。
+	Post-Work Meaning Lab (`Window -> Post-Work Meaning Lab`, MCP `ubicraft_meaning`): Five concrete arenas for human status and vitality once paid work fades.	労働後社会の意味ラボ（`ウィンドウ -> 労働後社会の意味ラボ`、MCP `ubicraft_meaning`）: 有償労働が退いた後に人間の地位と活力を支える5つの具体的な活動領域。
+	Advisor Chat & Settings (`Ctrl+J` / `Ctrl+,`): Local-first Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, and bundled `ubicraft-advisor` skill preprompt.	アドバイザーチャットと設定（`Ctrl+J` / `Ctrl+,`）: ローカル優先の Ollama / LM Studio 検出、Gemini / OpenAI互換 / Anthropic のBYOK対応、および同梱の `ubicraft-advisor` スキル事前プロンプト。
+	Usage (GUI, CLI & MCP)	使い方（GUI、CLI、MCP）
+	In the window	ウィンドウ操作
+	1. Use the top menu bar (`File`, `Edit`, `View`, `Scenarios`, `Window`, `Help`) or press `Ctrl+Shift+P` (`Ctrl+K`) to open the Command Palette and jump to any view or preset.	1. 上部メニューバー（`ファイル`、`編集`、`表示`、`シナリオ`、`ウィンドウ`、`ヘルプ`）を使うか、`Ctrl+Shift+P`（`Ctrl+K`）でコマンドパレットを開き、任意のビューやプリセットへ移動します。
+	2. Adjust zoom at any time with `Ctrl+Mouse Wheel`, `View -> Zoom In (Ctrl+=)`, `View -> Zoom Out (Ctrl+-)`, or `View -> Reset Zoom 100% (Ctrl+0)`.	2. いつでも `Ctrl+マウスホイール`、`表示 -> 拡大 (Ctrl+=)`、`表示 -> 縮小 (Ctrl+-)`、`表示 -> ズームを100%にリセット (Ctrl+0)` で表示倍率を調整できます。
+	3. Toggle Light/Dark mode via `View -> Interface Theme` or `Edit -> Preferences (Ctrl+,) -> Appearance and Skins`.	3. `表示 -> インターフェーステーマ` または `編集 -> 環境設定 (Ctrl+,) -> 外観とスキン` からライト/ダークモードを切り替えられます。
+	On the command line	コマンドライン
+	Expected smoke-test output:	想定されるスモークテスト出力:
+	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...`	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...` （スモークテスト正常完了）
+	For agents (MCP)	エージェント向け（MCP）
+	Start the JSON-RPC 2.0 stdio server via `.\start.ps1 -Mcp` (or `cargo run -p ubicraft-mcp`) and send:	`.\start.ps1 -Mcp`（または `cargo run -p ubicraft-mcp`）で JSON-RPC 2.0 stdio サーバーを起動し、以下を送信します:
+	The server responds with structured JSON containing the India and Nigeria case studies, and also serves `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read`, and `ubicraft_skill_read`.	サーバーはインドとナイジェリアの事例研究を含む構造化JSONを返し、`resources/list`、`resources/read`、および `ubicraft_skill_read` を通じて `skill://ubicraft-advisor/SKILL.md` も提供します。
+	Tips & Tricks	ヒントとコツ
+	1. Press `Ctrl+Shift+P` or `Ctrl+K` to open the Command Palette and execute any scenario preset, view switch, theme change, or help tab without touching the mouse.	1. `Ctrl+Shift+P` または `Ctrl+K` でコマンドパレットを開き、マウスに触れずにシナリオプリセット、ビュー切替、テーマ変更、ヘルプタブを実行できます。
+	2. Press `F1` or `Ctrl+/` to open the filterable Keyboard Shortcuts reference at any time.	2. `F1` または `Ctrl+/` を押すと、いつでも絞り込み検索可能なキーボードショートカット一覧を開けます。
+	3. Compare inflation cleanly: Switch between *Stealth NIT (West)* and *Deficit Top-Up Trap* while watching the red `Inflation (x10)` curve to see why wage-replacement UBI behaves differently from stacked top-ups.	3. インフレの違いを明瞭に比較する: 赤色の `Inflation (x10)` 曲線を見ながら *ステルスNIT（欧米）* と *赤字上乗せの罠* を切り替え、賃金代替型UBIが上乗せ型と異なる挙動を示す理由を確認してください。
+	4. Use `View Prompt` in the Advisor Chat dock before sending a question to inspect the exact bundled skill and live simulator metrics sent to your model.	4. 質問を送信する前にアドバイザーチャットドックの `プロンプトを表示` を使うと、モデルへ送信される同梱スキルとライブシミュレータ指標の正確な内容を確認できます。
+	5. Run with zero API keys via Agentic DE Coop: Open `Edit -> Preferences -> Agentic DE Coop (MCP)` to wire `ubicraft-mcp` directly into Antigravity, Claude, or Cursor.	5. Agentic DE Coop でAPIキー不要実行する: `編集 -> 環境設定 -> Agentic DE Coop (MCP)` を開き、`ubicraft-mcp` を Antigravity、Claude、Cursor に直接接続します。
+	6. Hide the left navigation rail (`Ctrl+B`) when presenting the 15-year chart on smaller screens; every view stays reachable from the `Window` menu.	6. 小さな画面で15年チャートを提示する際は左ナビゲーションレールを非表示（`Ctrl+B`）にできます。すべてのビューは `ウィンドウ` メニューから引き続き開けます。
+	Common Pitfalls & Safety	注意点と安全性
+	Speculative model, not financial or legal advice: Every 2026-2041 trajectory in `ubicraft` is an educational macroeconomic thought experiment. Do not use simulator outputs for investment, tax, or policy compliance decisions.	思弁的モデルであり財務・法的助言ではありません: `ubicraft` 内のすべての2026-2041年推移は教育的なマクロ経済思考実験です。シミュレータの出力を投資、税務、または政策コンプライアンス上の判断に使用しないでください。
+	Physical supply bottlenecks still matter: Even when robot-funded wage-replacement UBI adds zero demand-pull inflation, low physical supply elasticity in urban housing, grid energy, or healthcare can still drive localized price spikes. Lower the Physical Supply Elasticity slider to stress-test this.	物理的供給ボトルネックは依然として重要です: ロボット財源による賃金代替型UBIがディマンドプル・インフレをゼロに抑えても、都市住宅、電力網エネルギー、医療における低い物理的供給弾力性は局地的な価格高騰を引き起こし得ます。ストレステストするには物理的供給弾力性スライダーを下げてみてください。
+	Cloud LLM data privacy: Local Ollama and LM Studio chats never leave your machine. Switching to a cloud provider (Gemini, OpenAI-Compat, Anthropic) displays an amber privacy banner because your prompt and simulator summary are sent to that provider. API keys are never written to chat transcripts.	クラウドLLMのデータプライバシー: ローカルの Ollama と LM Studio のチャットが端末外に出ることはありません。クラウドプロバイダ（Gemini、OpenAI互換、Anthropic）に切り替えると、プロンプトとシミュレータ要約がそのプロバイダに送信されるためアンバー色のプライバシーバナーが表示されます。APIキーがチャット履歴に書き込まれることは決してありません。
+	Unreviewed machine translations: The German (`de`) catalog is currently marked `machine, unreviewed` in `docs/i18n.md` until human review is completed.	未レビューの機械翻訳: ドイツ語（`de`）カタログは、人間によるレビューが完了するまで現在 `docs/i18n.md` で `machine, unreviewed` とマークされています。
+	Planned Extensions	今後の拡張予定
+	Tracked in [PRD.md](PRD.md) section 5 and [docs/gaps.md](docs/gaps.md):	[PRD.md](PRD.md) セクション5および [docs/gaps.md](docs/gaps.md) にて管理中:
+	Tier 2 (Planned): Multi-round native tool calling inside the in-app Advisor Chat with explicit write confirmation cards.	Tier 2（計画中）: アプリ内アドバイザーチャットにおける明示的な書き込み確認カード付きマルチラウンド・ネイティブツール呼び出し。
+	Tier 2 (Planned): Full 11-palette `craft-biz-ui` skin integration once fleet sibling dependency pinning (S15) is finalized.	Tier 2（計画中）: フリート姉妹依存関係の固定（S15）が完了した後の、`craft-biz-ui` 全11パレットスキン統合。
+	Tier 2 (Planned): Sensitivity heatmaps (2D displacement vs. elasticity grid) and >= 50 workspace tests for release candidate sign-off.	Tier 2（計画中）: 感度ヒートマップ（労働代替率対弾力性の2次元グリッド）およびリリース候補承認に向けた50件以上のワークスペーステスト。
+	Other Crafts	その他のCraftアプリ
+	`ubicraft` is a standalone pure-Rust ArtCraft workbench and does not depend on sibling repos at build time so fresh-clone CI stays green. Complementary crafts in the fleet:	`ubicraft` は独立した純粋Rust製ArtCraftワークベンチであり、新規クローン時のCIを常に成功させるためビルド時に姉妹リポジトリへ依存しません。フリート内の補完的なCraftアプリ:
+	`buchcraft` / `moneycraft`: Practical present-day accounting and personal finance (whereas `ubicraft` models the speculative 15-year post-work transition).	`buchcraft` / `moneycraft`: 現代の実務的な会計および個人資産管理（一方 `ubicraft` は思弁的な15年間の労働後移行期をモデル化します）。
+	`devcraft`: Fleet orchestration and repo status across `*craft*` apps via MCP.	`devcraft`: MCP経由による `*craft*` アプリ群全体のフリートオーケストレーションおよびリポジトリ状態管理。
+	`kittycraft` / `puppycraft` / `travelcraft`: Sibling domain-advisor crafts sharing the `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM discovery and skill-preprompt architecture.	`kittycraft` / `puppycraft` / `travelcraft`: `CRAFT_SKILLS_AND_CHAT_STANDARD` に基づくLLM検出およびスキル事前プロンプト設計を共有する姉妹ドメインアドバイザーアプリ群。

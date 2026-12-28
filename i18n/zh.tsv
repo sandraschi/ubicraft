@@ -127,3 +127,282 @@
 @id	ui.help.filter_hint	筛选快捷键...
 @id	ui.help.licenses_title	许可证与声明
 @id	ui.help.about_title	关于 ubicraft
+	UHI = 200	UHI 丰裕线 = 200
+	No model configured. Click Settings to select a local or cloud model.	未配置模型。点击“设置”以选择本地或云端模型。
+	{provider}: (unset)	{provider}: (未设置)
+	Cloud privacy notice: chat sends app data to {provider}.	云端隐私提示: 对话会将应用数据发送至 {provider}。
+	~{tokens} tok / 16k	约 {tokens} 词元 / 16k
+	p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.	p(utopia) 顾问已就绪。可询问工资替代型与补贴叠加型通胀对比、西方与中国推进路径、马斯克全民高收入 (UHI)，或为何前 AI 时代的乌托邦忽视了廉价机器人。
+	This app's HELP.md has no {heading} section yet.	本应用的 HELP.md 尚无 {heading} 章节。
+	View: Welcome	视图: 欢迎页
+	View: 15-Year Simulator	视图: 15 年模拟器
+	View: Utopias and Sci-Fi	视图: 乌托邦与科幻设想
+	View: West vs. PRC Rollouts	视图: 西方与中国推进路径
+	View: Global South (India & Nigeria)	视图: 全球南方 (印度与尼日利亚)
+	View: Objections and Parallels	视图: 质疑与历史参照
+	View: Post-Work Meaning Lab	视图: 后工作时代意义实验室
+	Edit: Settings & LLM Discovery (Ctrl+,)	编辑: 设置与大模型发现 (Ctrl+,)
+	Window: Toggle Advisor Chat (Ctrl+J)	窗口: 切换顾问对话侧栏 (Ctrl+J)
+	View: Toggle Navigation Rail (Ctrl+B)	视图: 切换左侧导航栏 (Ctrl+B)
+	View: Toggle Dark / Light Theme	视图: 切换深色 / 浅色主题
+	View: Zoom In (Ctrl+=)	视图: 放大 (Ctrl+=)
+	View: Zoom Out (Ctrl+-)	视图: 缩小 (Ctrl+-)
+	View: Reset Zoom 100% (Ctrl+0)	视图: 重置缩放 100% (Ctrl+0)
+	File: Export Markdown Policy Brief (Ctrl+E)	文件: 导出 Markdown 政策简报 (Ctrl+E)
+	File: Export JSON Policy Brief	文件: 导出 JSON 政策简报
+	Help: Getting Started	帮助: 快速入门
+	Help: Bundled Skills	帮助: 内置技能
+	Help: Keyboard Shortcuts (F1)	帮助: 键盘快捷键 (F1)
+	Help: About ubicraft	帮助: 关于 ubicraft
+	Scenario Preset: {label}	情景预设: {label}
+	ubicraft -- MIT OR Apache-2.0	ubicraft -- MIT 或 Apache-2.0 许可证
+	Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.	安全保证: 全工作区 crate 均启用 #![forbid(unsafe_code)]，且 clippy 禁止使用 unwrap_used、expect_used、panic、todo、unimplemented 与 unreachable。
+	Key Open-Source Dependencies	核心开源依赖
+	100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.	100% 安全 Rust (零 unsafe 代码) -- 纯 Rust 构建的 ArtCraft 桌面工作台，用于推演 2026-2041 年向廉价多尺寸机器人与全民基本收入/全民高收入 (UBI/UHI) 的转型路径。
+	Export error: {err}	导出错误: {err}
+	15y Simulator: {years}y horizon	15 年模拟器: {years} 年推演周期
+	Utopias: {pre_ai} pre-AI / {scifi} sci-fi	乌托邦对比: {pre_ai} 个前 AI 设想 / {scifi} 个科幻稳态
+	Policies: {policies} / Global South: {gs} / Parallels: {parallels}	政策路径: {policies} / 全球南方: {gs} / 历史参照: {parallels}
+	enters Musk UHI abundance regime	进入马斯克全民高收入 (UHI) 丰裕区间
+	stabilizes in UBI transition regime	稳定在全民基本收入 (UBI) 转型区间
+	Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).	在 {horizon} 年间 ({start}-{end})，廉价机器人成本指数降至 {cost}，劳动力替代率达 {disp}%；峰值通胀率 {infl}%，最终实际购买力指数 {pp} ({regime_verdict})。
+	disp	替代率
+	bot cost	机器人成本
+	abundance	丰裕度
+	infl	通胀
+	pp	购买力
+	Context: {val}	背景概况: {val}
+	Sink risk: {val}	掉队风险: {val}
+	PRC hardware factor: {val}	中国硬件要素: {val}
+	Transfer & DPI rails: {val}	资金直达与数字公共基础设施 (DPI): {val}
+	Uplift path: {val}	跃升路径: {val}
+	Connection OK ({ms} ms).	连接正常 ({ms} ms)。
+	Connection failed: {err}	连接失败: {err}
+	Run ubicraft tools and the bundled ubicraft-advisor skill directly inside Antigravity, Claude, or Cursor without any separate LLM API key.	直接在 Antigravity、Claude 或 Cursor 中运行 ubicraft 工具及内置 ubicraft-advisor 技能，无需单独配置大模型 API 密钥。
+	Restore default 15-year simulation sliders, clear chat history, and re-enable the Welcome screen.	恢复默认 15 年模拟滑块参数、清空对话历史并重新启用欢迎界面。
+	Demo state reset to defaults.	演示状态已重置为默认值。
+	ONLINE	在线
+	offline	离线
+	Ollama: {ollama} | LM Studio: {lmstudio} | Discovered models: {count}	Ollama: {ollama} | LM Studio: {lmstudio} | 已发现模型数: {count}
+	SET	已设置
+	unset	未设置
+	LLM settings saved.	大模型设置已保存。
+	Save failed: {err}	保存失败: {err}
+	General	通用
+	Open Command Palette	打开命令面板
+	Open Keyboard Shortcuts	打开键盘快捷键
+	Open Settings & LLM Discovery	打开设置与大模型发现
+	Quit ubicraft	退出 ubicraft
+	Window	窗口
+	Toggle Advisor Chat Sidebar	切换顾问对话侧边栏
+	Show / Hide Left Navigation Rail	显示 / 隐藏左侧导航栏
+	View	视图
+	Zoom In / Out	放大 / 缩小
+	Zoom In / Zoom Out	放大 / 缩小
+	Reset Zoom (100%)	重置缩放 (100%)
+	File	文件
+	Reset Scenario to Defaults	重置情景为默认设置
+	Export Markdown Policy Brief	导出 Markdown 政策简报
+	[WEST]	[西方]
+	[PRC]	[中国]
+	[UHI]	[全民高收入]
+	Pre-Transition	转型前期
+	Stealth UBI	隐性 UBI
+	Full UBI	全面 UBI
+	UHI Abundance	UHI 丰裕阶段
+	speculative, intrinsically optimistic: p(utopia)	思辨性、本质乐观的推演: p(utopia)
+	The Republic	《理想国》 (The Republic)
+	Plato	柏拉图
+	~375 BCE	约公元前 375 年
+	Rigid caste division with artisans and enslaved labor supporting philosopher-kings.	严格的等级分化，由工匠与奴隶劳动供养哲学王阶层。
+	Frees a tiny elite only by binding a permanent human underclass to physical toil.	仅通过将永久性人类底层束缚于繁重体力劳动，来换取极少数精英的自由。
+	Utopia	《乌托邦》 (Utopia)
+	Thomas More	托马斯·莫尔
+	1516	1516 年
+	Mandatory 6-hour universal manual workday and austere consumption.	全民强制每日 6 小时体力劳动与节俭克制的消费模式。
+	Assumes material scarcity is permanent; redistributes drudgery rather than automating it.	假定物质匮乏是永恒的；只是重新分配苦役，而非用自动化消除苦役。
+	Phalansteries	《法朗吉》 (Phalansteries)
+	Charles Fourier	夏尔·傅立叶
+	1829	1829 年
+	Gamified rotating human chores matched to personal passions.	将人类杂务游戏化、轮换化，并与个人兴趣热情相匹配。
+	Still relies on humans doing every dirty and repetitive task, merely rotated faster.	仍依赖人类亲力亲为完成所有肮脏与重复性工作，只是轮换得更快而已。
+	Looking Backward	《百年回顾》 (Looking Backward)
+	Edward Bellamy	爱德华·贝拉米
+	1888	1888 年
+	National 'Industrial Army' conscription from ages 21 to 45.	实行 21 至 45 岁全国“产业大军”征召劳动制度。
+	Centralizes human labor under state command instead of replacing it with cheap bots.	在国家指挥下集中调度人力劳动，而非用廉价机器人取而代之。
+	News from Nowhere	《乌有乡消息》 (News from Nowhere)
+	William Morris	威廉·莫里斯
+	1890	1890 年
+	Pastoral artisanal hand-craft rejecting heavy industry.	排斥重工业的田园牧歌式手工艺社会。
+	Turns away from industrial productivity rather than harnessing robotic abundance.	背离工业生产力，而非驾驭机器人带来的物质丰裕。
+	A Modern Utopia	《现代乌托邦》 (A Modern Utopia)
+	H.G. Wells	H.G. 威尔斯
+	1905	1905 年
+	Early industrial mechanization overseen by a voluntary 'Samurai' administrative elite.	由志愿性质的“武士 (Samurai)”管理精英监管的早期工业机械化社会。
+	Glimpses machinery easing toil but assumes neither autonomous AI nor universal domestic/industrial bots.	虽窥见机器减轻劳苦的潜力，但既未预见自主 AI，也未设想普及的家用与工业机器人。
+	Walden Two	《瓦尔登湖第二》 (Walden Two)
+	B.F. Skinner	B.F. 斯金纳
+	1948	1948 年
+	Behavioral conditioning to sustain a 4-hour communal workday.	通过行为主义条件反射训练维持每日 4 小时的公社劳动。
+	Optimizes human psychological compliance to keep working instead of deploying capable robots.	优化人类心理顺从度以维系劳动，而非部署高能力机器人替代劳动。
+	Star Trek	《星际迷航》 (Star Trek)
+	Gene Roddenberry	吉恩·罗登贝瑞
+	Matter replicators plus abundant fusion/antimatter energy.	物质复制机加上充沛的核聚变与反物质能源。
+	Reputation and mastery economy: exploration, science, diplomacy, and craft (e.g., Sisko's restaurant).	声誉与技艺精通经济: 探索、科学、外交与匠心手艺 (如西斯科餐厅)。
+	Relies on high civic ethos and idealized institutions that rarely show the messy transition decade.	高度依赖高尚公民道德与理想化制度，极少展现混乱动荡的转型十年。
+	Design prestige and mastery ladders that reward curiosity, care, and craft once survival is guaranteed.	在基本生存得到保障后，设计能激励好奇心、关怀与匠心的声望与技艺阶梯。
+	The Culture	《文明》系列 (The Culture)
+	Iain M. Banks	伊恩·M·班克斯
+	Benevolent superintelligent Minds managing all production, logistics, and defense.	仁慈的超智能“心智 (Minds)”掌管全部生产、物流与防务。
+	Radical autonomy: art, games, hedonism, exploration, or Contact / Special Circumstances for consequence.	彻底的个人自主权: 艺术、游戏、享乐、探索，或加入“接触部 / 特殊事务部”追求重大影响力。
+	Existential boredom and the temptation to meddle in less-advanced societies to feel consequential.	存在主义倦怠，以及为寻找重要感而忍不住干涉低阶文明的冲动。
+	Keep meaningful agency, games, and real creative stakes open to humans even when bots outperform us.	即便机器人在能力上全面超越人类，也要为人类保留有意义的主体性、博弈空间与真实的创造赌注。
+	WALL-E	《机器人总动员》 (WALL-E)
+	Pixar (Andrew Stanton)	皮克斯 (安德鲁·斯坦顿)
+	Corporate-managed hyper-automation aboard the Axiom.	“公理号”飞船上由企业托管的超级自动化体系。
+	Passive consumption mediated by screens and hover-chairs.	完全被屏幕与悬浮躺椅中介化的被动消费生活。
+	Physical atrophy, infantilization, and surrender of civic agency to autopilot.	身体机能退化、心智幼稚化，以及将公民自主权拱手让给自动驾驶系统。
+	Abundance without physical vitality, education, and democratic governance decays into gilded helplessness.	缺乏体魄活力、教育滋养与民主治理的物质丰裕，最终会腐化为镀金的无助境地。
+	The Machine Stops	《机器停转》 (The Machine Stops)
+	E.M. Forster (1909)	E.M. 福斯特 (1909)
+	Subterranean automated infrastructure delivering all physical and social needs to isolated cells.	地下自动化基础设施向彼此孤立的蜂巢房间输送一切物质与社交所需。
+	Second-hand lectures and remote communication without direct physical experience.	充斥着二手讲座与远程通讯，丧失了直接的具身现实体验。
+	Total loss of maintenance competence and systemic fragility when the infrastructure degrades.	人类完全丧失系统维护能力，一旦基础设施老化便暴露出系统性脆弱。
+	Preserve human literacy, repair culture, and embodied real-world community alongside automation.	在推进自动化的同时，保留人类的技术素养、维修文化与真实世界的具身社群。
+	Last and First Men	《最后与最初的人类》 (Last and First Men)
+	Olaf Stapledon (1930)	奥拉夫·斯塔普尔顿 (1930)
+	Successive technological peaks across deep civilizational time.	跨越宏大文明时间尺度的接续技术高峰。
+	Alternating eras of leisure, aesthetic refinement, crisis, and deliberate biological/social redesign.	闲暇、审美精进、危机以及有意识的生物与社会重构交替演进。
+	Comfort plateaus repeatedly breed stagnation or resource blind spots over long horizons.	在漫长周期中，舒适高原期会反复滋生停滞或资源盲区。
+	Treat p(utopia) as an ongoing dynamic project, never a finished static paradise.	将 p(utopia) 视为持续演进的动态工程，而非一劳永逸的静态天堂。
+	Negative Income Tax (NIT) & Expanded Demogrants	负所得税 (NIT) 与扩大的普惠人口补助
+	Expand child allowances and earned-income credits into an automatic tax-system floor that tapers smoothly as wages shrink.	将儿童津贴与劳动所得税抵免扩展为税收体系内的自动托底机制，随工资萎缩平滑退坡衔接。
+	Fits existing Western tax infrastructure; avoids welfare cliffs; politically easier to phase in incrementally.	契合西方现有税收基础设施；避免福利悬崖效应；政治上更易于渐进式落地。
+	Slow legislative coalitions; contested fiscal trade-offs across parties.	立法联盟推进缓慢；跨党派财政权衡争议剧烈。
+	Sovereign Wealth, Resource & Compute Dividends	主权财富、资源与算力红利分红
+	Model on the Alaska Permanent Fund: channel robot/compute rents and carbon fees into a universal citizen dividend that rises with automation.	效仿阿拉斯加永久基金: 将机器人/算力租金与碳费注入全民公民红利池，随自动化程度提升而水涨船高。
+	Frames payouts as shared ownership of productivity rather than charity; high public legitimacy.	将发放资金界定为对生产力共有产权的收益分配，而非慈善救济；具备极高的公众合法性。
+	Requires ring-fenced revenue streams and multi-year capital accumulation.	需要建立专款专用的隔离收入池以及多年的资本积累。
+	SOE Dividends, Dibao Expansion & Programmable e-CNY	国企自动化红利、低保扩围与可编程数字人民币 (e-CNY)
+	Combine State-Owned Enterprise (SOE) automation profits, expanded dibao floors, municipal consumption vouchers, and programmable digital yuan (e-CNY) transfers.	结合国有企业自动化利润上缴、低保托底扩围、地方消费券以及可编程数字人民币 (e-CNY) 定向划拨。
+	Rapid administrative deployment without Western legislative gridlock; programmable vouchers can target excess-capacity sectors to contain inflation.	行政部署迅速，不受西方议会立法僵局掣肘；可编程消费券可精准导向产能过剩行业以平抑通胀。
+	Official PRC policy has historically resisted unconditional 'welfarism'; programmable money raises autonomy and privacy trade-offs.	中国官方政策历来警惕无条件“福利主义”；可编程货币亦涉及个人自主权与隐私权衡。
+	Elon Musk's Universal High Income (UHI)	埃隆·马斯克的全民高收入 (UHI) 构想
+	As cheap, capable robots of all sizes drive marginal production costs near zero, a modest dividend buys an abundant high-living-standard basket.	当各种尺寸的廉价高能机器人将边际生产成本压低至趋近于零时，适度的货币分红即可购买丰裕的高水准生活物资篮。
+	Captures the deflationary power of mass robotics -- real purchasing power rises even faster than nominal payouts.	充分捕捉大规模机器人的通缩威力 -- 实际购买力的增速甚至远超名义发放金额。
+	Positional and physical-atom bottlenecks (prime housing, land, grid energy) do not hit zero marginal cost automatically; meaning crisis remains.	位置性稀缺与物理原子瓶颈 (核心地段住房、土地、电网能源) 不会自动降至零边际成本；意义危机依然存在。
+	Inflationary Effects	通胀效应质疑
+	Handing everyone cash will trigger runaway inflation and wipe out the transfer.	向所有人直接发钱会引发恶性通胀，彻底吞噬转移支付的购买力。
+	If UBI replaces displaced wages (funded by automated capital/compute rents rather than deficit top-ups), total demand does not surge -- and cheap robotics is strongly deflationary on manufactured goods.	如果 UBI 替代的是被机器人挤出的工资 (资金源自自动化资本/算力租金而非赤字叠加发钞)，总需求并不会暴涨 -- 且廉价机器人对工业制成品具有强烈的通缩效应。
+	Deficit-financed top-ups during full employment or inelastic supply bottlenecks (urban housing, energy, healthcare) can still push localized prices up.	在充分就业期采用赤字融资叠加发钱，或遭遇缺乏弹性的供给瓶颈 (城市住房、能源、医疗)，仍可能推高局部物价。
+	Joe Schmoe Without a Hamster Wheel	失去“仓鼠滚轮”后的普通人
+	Ordinary people will collapse into apathy, addiction, or despair without mandatory wage employment.	若没有强制性的雇佣劳动，普通人会陷入冷漠、成瘾或绝望。
+	Wage labor is historically recent; aristocrats, rentiers, retirees, and civic volunteers built rich status and social lives without a paycheck, and robots free time for craft, care, science, and community.	雇佣劳动在人类史上出现很晚；贵族、食利阶层、退休人士与公民志愿者在没有薪水的情况下同样构建了丰富的社会地位与生活，而机器人将把时间解放出来用于手艺、关怀、科学探索与社区建设。
+	Historical leisure classes enjoyed elite status; society still needs accessible civic, creative, and physical arenas so universal leisure yields agency rather than WALL-E passivity.	历史上的有闲阶层享有精英身份；现代社会仍需构建普惠的公民、创意与体育舞台，使全民闲暇导向自主能动性，而非《WALL-E》式的被动沉沦。
+	Non-Working Aristocracy of Versailles	凡尔赛宫的非劳动贵族阶层
+	17th-18th Century France	17-18 世纪法国
+	Court diplomacy, patronage of music and theater, architecture, salons, etiquette, and intellectual competition.	宫廷外交、资助音乐与戏剧、建筑艺术、沙龙文化、礼仪规范与思想交锋。
+	Proves non-working humans invent intense status games and culture; caveat: funded by feudal extraction rather than robots.	证明无需劳动的人类会发明出高度活跃的声望博弈与文化形态；前提提醒: 其资金源自封建盘剥而非机器人生产。
+	Idle Rich Minority of the Gilded Age	镀金时代的有闲富豪少数群体
+	Late 19th - Early 20th Century	19 世纪末至 20 世纪初
+	Analyzed by Thorstein Veblen: conspicuous leisure, art collecting, sport, clubs, travel, and large-scale philanthropy.	凡勃伦 (Thorstein Veblen) 剖析的对象: 炫耀性闲暇、艺术收藏、体育运动、俱乐部社交、旅行及大规模慈善事业。
+	Remained quite content without wage toil; caveat: exclusivity itself was part of their status signaling.	在没有工资劳役的情况下相当自足惬意；前提提醒: 排他性本身即是其身份信号的组成部分。
+	Midwestern 'Ladies Who Lunch' & Civic Volunteers	美国中西部“午餐女士”与公民志愿者群体
+	Mid-20th Century USA	20 世纪中叶美国
+	Mock and real charitable work, hospital/museum boards, civic clubs, neighborhood organizing, and social hosting.	半社交半实质的慈善事务、医院/博物馆董事会、公民俱乐部、邻里社区组织与社交东道主活动。
+	Demonstrates that unpaid civic and social rituals provide daily structure and community standing outside the labor market.	表明劳动力市场之外的无偿公民与社交仪式，同样能提供日常秩序感与社区威望。
+	Mastery, Craft & Hospitality	技艺精通、手作匠心与款待之道
+	Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).	烹饪、木工、音乐、园艺、古物修复、定制设计 (即《星际迷航》西斯科餐厅模式)。
+	Peer respect for skill, taste, and human authenticity rather than hourly billings.	赢得同行对技艺、审美与人类真挚情感的尊重，而非按小时计费的报酬。
+	Passive consumption where every experience is pre-packaged by corporate autopilots.	沦为被动消费，一切体验都由企业自动驾驶系统预先打包喂给。
+	Citizen Science, Open Research & Exploration	公民科学、开放研究与未知探索
+	Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.	野外生物学、天文学、地方生态观测、开源工程、太空与深海探索。
+	Discoveries, datasets, and mentorship shared in open knowledge commons.	在开放知识公地中共建与共享科学发现、数据集及导师传承。
+	Outsourcing all curiosity to AIs while humans forget how to ask questions.	将所有好奇心外包给 AI，而人类自己却忘记了如何提出问题。
+	Civic Stewardship & Human Care	公民共治与人际关怀
+	Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.	青年指导、长者陪伴、邻里议事会、基层民主实践与动物福利。
+	Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).	在公共空间中建立信任、互惠与看得见的守护精神 (公民志愿者传统的现代化升级)。
+	Atomized isolation in automated pods (The Machine Stops failure mode).	在自动化隔间中彻底原子化孤立 (《机器停转》式失败模式)。
+	Embodied Vitality, Sport & Adventure	具身活力、体育竞技与户外探险
+	Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.	耐力运动、武术格斗、登山、舞蹈、荒野远征与体能博弈。
+	Health, resilience, teamwork, and physical mastery.	强健体魄、心理韧性、团队协作与身体掌控力。
+	Hover-chair physical atrophy (the WALL-E Axiom failure mode).	悬浮椅上的身体机能退化 (《WALL-E》公理号式失败模式)。
+	Art, Salons, Games & Cultural Patronage	艺术创作、思想沙龙、博弈游戏与文化赞助
+	Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.	互动叙事、戏剧舞台、竞技策略博弈、建筑设计、沙龙雅集与哲学辩论。
+	Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).	原创力、幽默感、审美胆识与文化贡献 (融合《文明》与凡尔赛的精神，却剥离了封建盘剥)。
+	Existential boredom and cynical detachment once material scarcity ends.	物质匮乏终结后陷入存在主义倦怠与犬儒式的疏离。
+	India (Rural Villages & Urban Informal Settlements)	印度 (农村村落与城市非正规聚居区)
+	Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.	数亿小农与城市非正规部门劳动者初始 p(hope) 较低，且传统制造业与业务流程外包 (BPO) 晋升阶梯正面临 AI 冲击。
+	Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.	过早去工业化 (Dani Rodrik 提出) 叠加呼叫中心、编程与后台 BPO 出口的 AI 自动化，可能挤压正规就业增长，使城市贫民窟陷入缺乏税收支撑安全网的境地。
+	Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.	极度廉价的中国光伏组件、磷酸铁锂 (LFP) 电池组、电力电子器件、电动两三轮车，以及低于 1000 美元的太阳能农用微型机器人 (除草、灌溉、冷链储藏)，大幅压低了离网能源、用水与粮食损耗成本。
+	India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.	印度数字底座 India Stack (Aadhaar 生物识别身份 + UPI 零手续费即时支付 + Jan Dhan 银行账户) 已实现超大规模且极低损耗的直接福利转账 (DBT) -- 为全民分红提供了现成管道。
+	Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.	将廉价中国光伏/储能微电网、开源权重离线 AI 医疗/教育手机、耐用的小型农用/环卫机器人，以及由数字/算力/资源租金支撑的 UPI 公民分红相结合。
+	Nigeria (Lagos Informal Megacity & Northern Rural Belt)	尼日利亚 (拉各斯非正规超大城市与北部农村地带)
+	Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).	青年人口快速增长、电网极度不可靠 (严重依赖柴油发电机)、高通胀，以及农村与城市贫民窟的深度贫困和较低的制度性 p(hope)。
+	Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.	狭窄的非石油税基、主权债务压力、货币不稳定以及缺乏传统工业出口阶梯，可能造成“双层地球”分化: 富裕及中国枢纽步入 UHI，而资本匮乏国家被抛在后面。
+	Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.	廉价的中国光伏板、磷酸铁锂逆变器及电子产品已在当地引发取代昂贵柴油发电机的草根光伏跨越式发展；用于净水、农业与微型建造的耐用低成本太阳能微型机器人也可沿同一进口渠道快速普及。
+	Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.	移动支付与金融科技 (OPay、PalmPay、Moniepoint、NIN) 的爆发式普及，使得资金能绕过薄弱的传统银行体系，直接通过手机向公民发放现金。
+	Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.	通过移动支付发放专款专用的能源/矿产与全球算力公地红利，并配合免关税的中国光伏/电池/微型机器人进口以及开源权重的本地语言 AI 导师与健康分诊工具。
+	Stealth NIT (West)	隐性负所得税 (西方路径)
+	Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.	西方通过负所得税 (NIT) 与机器人/算力税逐步引入，以替代被挤出的工资收入。
+	Musk UHI Abundance	马斯克全民高收入 (UHI) 丰裕路径
+	Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).	廉价多尺寸机器人的成本迅速崩塌，将实际丰裕度推升至 200 以上 (全民高收入)。
+	PRC SOE + e-CNY	中国国企红利 + 数字人民币 (e-CNY)
+	State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.	国有企业自动化红利与可编程数字人民币 (e-CNY) 消费券相结合。
+	Deficit Top-Up Trap	赤字叠加发钱陷阱
+	Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.	警示性基准情景: 在既有工资之上叠加赤字融资现金，冲击缺乏弹性的住房与能源供给。
+	Global South Leapfrog (India/Nigeria)	全球南方跨越式发展 (印度/尼日利亚)
+	Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).	尽管初始 p(hope) 较低，廉价的中国光伏、磷酸铁锂电池、微型机器人与 DPI/移动支付红利仍能托起农村与城市非正规贫困人口。
+	Global South Left Behind (Sink Risk)	全球南方掉队情景 (下沉风险)
+	Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.	过早去工业化与 BPO 业务萎缩，同时缺乏本地光伏/机器人供给或资金直达渠道: 供给瓶颈高企且跃升乏力。
+	ubicraft Help	ubicraft 帮助
+	Get Started	快速入门
+	`ubicraft` is a speculative, intrinsically optimistic (`p(utopia)`) workbench for the 15-year transition (2026-2041) to cheap, capable robots of all sizes and Universal Basic / High Income (UBI/UHI). Follow these five steps on your first launch:	`ubicraft` 是一个面向 2026-2041 年 15 年转型期的思辨性、本质乐观 (`p(utopia)`) 的工作台，聚焦向各类尺寸的廉价高能机器人及全民基本/高收入 (UBI/UHI) 的演进。首次启动可按以下五步探索:
+	1. Review the Welcome screen (demo baseline): On startup you see three live readiness pills (15-year simulator, 7 pre-AI utopias / 5 sci-fi equilibria, and policy/Global South dossiers) loaded with the default demo scenario (`Stealth NIT (West)`).	1. 查看欢迎页 (演示基准): 启动后会看到三个实时就绪徽章 (15 年模拟器、7 个前 AI 乌托邦 / 5 个科幻稳态，以及政策/全球南方档案)，默认已加载演示情景 (`Stealth NIT (West)`)。
+	2. Open the 15-Year Simulator: Click Run 15-Year Simulator (or `Window -> 15-Year Simulator`). Notice the multi-series trajectory chart with the gold `UHI = 200` abundance line.	2. 打开 15 年模拟器: 点击“运行 15 年模拟器”(或 `窗口 -> 15 年模拟器`)。留意多序列演进曲线图中金色的 `UHI = 200` 丰裕参考线。
+	3. Compare two contrasting presets: Open the Scenarios menu and click Musk UHI Abundance, then click Deficit Top-Up Trap or Global South Leapfrog (India/Nigeria). Watch how wage-replacement funding keeps inflation near zero while deficit top-ups spike inflation.	3. 对比两组反差预设: 打开“情景 (Scenarios)”菜单，点击“马斯克 UHI 丰裕路径”，再点击“赤字叠加发钱陷阱”或“全球南方跨越式发展 (印度/尼日利亚)”。观察工资替代型融资如何将通胀维持在接近零的水平，而赤字叠加发钱如何引发通胀飙升。
+	4. Inspect the dossiers and chat advisor: Switch to Global South, Utopias and Sci-Fi, or Post-Work Meaning Lab, and press `Ctrl+J` to toggle the right-docked Advisor Chat. Click the provider pill to open `Edit -> Preferences (Ctrl+,)` and scan local Ollama / LM Studio models.	4. 查阅专题档案并与顾问对话: 切换至“全球南方”、“乌托邦与科幻设想”或“后工作时代意义实验室”，按 `Ctrl+J` 开关右侧顾问对话栏。点击模型提供商徽章打开 `编辑 -> 偏好设置 (Ctrl+,)` 以扫描本地 Ollama / LM Studio 模型。
+	5. Export a Policy Brief: In the Simulator view (or `File -> Export Markdown Brief`, `Ctrl+E`), generate a Markdown or JSON policy brief summarizing the 2026-2041 trajectory.	5. 导出政策简报: 在模拟器视图中 (或通过 `文件 -> 导出 Markdown 简报`，`Ctrl+E`)，生成总结 2026-2041 年演进轨迹的 Markdown 或 JSON 政策简报。
+	Functions	核心功能
+	15-Year UBI/UHI Transition Simulator (`Window -> 15-Year Simulator`, MCP `ubicraft_simulate`): Models S-curve bot labor displacement, annual robot cost drops, physical supply elasticity (housing, energy, healthcare), wage-replacement vs. wage top-up transfers, and 4 funding models.	15 年 UBI/UHI 转型模拟器 (`窗口 -> 15 年模拟器`，MCP 工具 `ubicraft_simulate`): 建模机器人劳动力替代 S 曲线、年度机器人成本降幅、物理供给弹性 (住房、能源、医疗)、工资替代与工资叠加转移支付，以及 4 种融资模式。
+	Scenario Presets (`Scenarios` menu, MCP `ubicraft_presets`): Six one-click baselines: *Stealth NIT (West)*, *Musk UHI Abundance*, *PRC SOE + e-CNY*, *Deficit Top-Up Trap*, *Global South Leapfrog (India/Nigeria)*, and *Global South Left Behind (Sink Risk)*.	情景预设 (`情景` 菜单，MCP 工具 `ubicraft_presets`): 提供六组一键基准预设: *隐性负所得税 (西方路径)*、*马斯克 UHI 丰裕路径*、*中国国企红利 + e-CNY*、*赤字叠加发钱陷阱*、*全球南方跨越式发展 (印度/尼日利亚)* 以及 *全球南方掉队情景 (下沉风险)*。
+	Utopias & Sci-Fi Comparator (`Window -> Utopias and Sci-Fi`, MCP `ubicraft_utopias`): Contrasts 7 pre-AI utopias (Plato, More, Fourier, Bellamy, Morris, Wells, Skinner -- none foresaw cheap robots) against 5 sci-fi post-work equilibria (*Star Trek*, *The Culture*, *WALL-E*, *The Machine Stops*, *Last and First Men*).	乌托邦与科幻对比器 (`窗口 -> 乌托邦与科幻设想`，MCP 工具 `ubicraft_utopias`): 将 7 个前 AI 时代乌托邦 (柏拉图、莫尔、傅立叶、贝拉米、莫里斯、威尔斯、斯金纳 -- 均未预见廉价机器人) 与 5 种科幻后工作时代稳态 (*星际迷航*、*文明*、*WALL-E*、*机器停转*、*最后与最初的人类*) 进行对照。
+	West vs. PRC Rollout Atlas (`Window -> West vs. PRC`, MCP `ubicraft_policies`): Compares Western democratic NIT / sovereign-dividend paths with PRC SOE dividends, *dibao* expansion, and programmable `e-CNY`, plus Elon Musk's UHI thesis.	西方与中国推进路径图谱 (`窗口 -> 西方与中国推进路径`，MCP 工具 `ubicraft_policies`): 对比西方民主政体的 NIT / 主权红利路径与中国的国企红利、*低保* 扩围及可编程 `e-CNY` 方案，以及埃隆·马斯克的 UHI 论点。
+	Global South Fork (`Window -> Global South`, MCP `ubicraft_global_south`): Examines India and Nigeria (extreme rural and urban-informal poverty, low baseline `p(hope)`) weighing premature deindustrialization against cheap PRC solar PV, LFP batteries, micro-bots, and DPI/mobile-money rails.	全球南方分叉点 (`窗口 -> 全球南方`，MCP 工具 `ubicraft_global_south`): 剖析印度与尼日利亚 (极端农村与城市非正规贫困、低初始 `p(hope)`)，权衡过早去工业化风险与中国廉价光伏、LFP 电池、微型机器人及 DPI/移动支付基础设施之间的博弈。
+	Objections & Leisure-Class Parallels (`Window -> Objections and Parallels`, MCP `ubicraft_objections`): Pairs inflation and "hamster wheel" objections with Versailles, Gilded Age rentiers (Veblen), and Midwestern civic volunteers.	质疑与有闲阶层历史参照 (`窗口 -> 质疑与历史参照`，MCP 工具 `ubicraft_objections`): 将通胀质疑与“仓鼠滚轮”焦虑，同凡尔赛宫贵族、镀金时代食利阶层 (凡勃伦) 及美国中西部公民志愿者进行对照解析。
+	Post-Work Meaning Lab (`Window -> Post-Work Meaning Lab`, MCP `ubicraft_meaning`): Five concrete arenas for human status and vitality once paid work fades.	后工作时代意义实验室 (`窗口 -> 后工作时代意义实验室`，MCP 工具 `ubicraft_meaning`): 探讨有偿劳动淡出后，维系人类社会地位与生命活力的五大具体领域。
+	Advisor Chat & Settings (`Ctrl+J` / `Ctrl+,`): Local-first Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, and bundled `ubicraft-advisor` skill preprompt.	顾问对话与设置 (`Ctrl+J` / `Ctrl+,`): 本地优先的 Ollama/LM Studio 模型发现、Gemini/OpenAI 兼容/Anthropic 自带密钥 (BYOK) 接入，以及内置 `ubicraft-advisor` 技能前置提示词。
+	Usage (GUI, CLI & MCP)	使用方式 (GUI、CLI 与 MCP)
+	In the window	桌面窗口内操作
+	1. Use the top menu bar (`File`, `Edit`, `View`, `Scenarios`, `Window`, `Help`) or press `Ctrl+Shift+P` (`Ctrl+K`) to open the Command Palette and jump to any view or preset.	1. 使用顶部菜单栏 (`文件`、`编辑`、`视图`、`情景`、`窗口`、`帮助`)，或按 `Ctrl+Shift+P` (`Ctrl+K`) 打开命令面板，快速跳转至任意视图或预设。
+	2. Adjust zoom at any time with `Ctrl+Mouse Wheel`, `View -> Zoom In (Ctrl+=)`, `View -> Zoom Out (Ctrl+-)`, or `View -> Reset Zoom 100% (Ctrl+0)`.	2. 可随时使用 `Ctrl+鼠标滚轮`、`视图 -> 放大 (Ctrl+=)`、`视图 -> 缩小 (Ctrl+-)` 或 `视图 -> 重置缩放 100% (Ctrl+0)` 调整界面缩放。
+	3. Toggle Light/Dark mode via `View -> Interface Theme` or `Edit -> Preferences (Ctrl+,) -> Appearance and Skins`.	3. 可通过 `视图 -> 界面主题` 或 `编辑 -> 偏好设置 (Ctrl+,) -> 外观与皮肤` 切换浅色/深色模式。
+	On the command line	命令行用法
+	Expected smoke-test output:	预期冒烟测试输出:
+	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...`	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...` (冒烟测试正常输出)
+	For agents (MCP)	智能体集成 (MCP)
+	Start the JSON-RPC 2.0 stdio server via `.\start.ps1 -Mcp` (or `cargo run -p ubicraft-mcp`) and send:	通过 `.\start.ps1 -Mcp` (或 `cargo run -p ubicraft-mcp`) 启动 JSON-RPC 2.0 stdio 服务器并发送:
+	The server responds with structured JSON containing the India and Nigeria case studies, and also serves `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read`, and `ubicraft_skill_read`.	服务器将返回包含印度与尼日利亚案例研究的结构化 JSON，同时通过 `resources/list`、`resources/read` 与 `ubicraft_skill_read` 提供 `skill://ubicraft-advisor/SKILL.md`。
+	Tips & Tricks	使用技巧
+	1. Press `Ctrl+Shift+P` or `Ctrl+K` to open the Command Palette and execute any scenario preset, view switch, theme change, or help tab without touching the mouse.	1. 按 `Ctrl+Shift+P` 或 `Ctrl+K` 打开命令面板，无需鼠标即可执行任意情景预设、视图切换、主题更改或帮助标签页跳转。
+	2. Press `F1` or `Ctrl+/` to open the filterable Keyboard Shortcuts reference at any time.	2. 随时按 `F1` 或 `Ctrl+/` 打开支持检索的键盘快捷键参考。
+	3. Compare inflation cleanly: Switch between *Stealth NIT (West)* and *Deficit Top-Up Trap* while watching the red `Inflation (x10)` curve to see why wage-replacement UBI behaves differently from stacked top-ups.	3. 直观对比通胀走势: 在 *隐性负所得税 (西方路径)* 与 *赤字叠加发钱陷阱* 之间切换，观察红色的 `Inflation (x10)` 曲线，理解工资替代型 UBI 与叠加补贴型发钱的本质差异。
+	4. Use `View Prompt` in the Advisor Chat dock before sending a question to inspect the exact bundled skill and live simulator metrics sent to your model.	4. 在顾问对话栏发送问题前，可点击 `View Prompt` 查看发送给大模型的完整内置技能指令与实时模拟器指标。
+	5. Run with zero API keys via Agentic DE Coop: Open `Edit -> Preferences -> Agentic DE Coop (MCP)` to wire `ubicraft-mcp` directly into Antigravity, Claude, or Cursor.	5. 通过智能体开发环境协同 (Agentic DE Coop) 实现零密钥运行: 打开 `编辑 -> 偏好设置 -> Agentic DE Coop (MCP)`，将 `ubicraft-mcp` 直接接入 Antigravity、Claude 或 Cursor。
+	6. Hide the left navigation rail (`Ctrl+B`) when presenting the 15-year chart on smaller screens; every view stays reachable from the `Window` menu.	6. 在小屏幕展示 15 年图表时可隐藏左侧导航栏 (`Ctrl+B`)；所有视图仍可通过 `窗口` 菜单访问。
+	Common Pitfalls & Safety	常见误区与安全提示
+	Speculative model, not financial or legal advice: Every 2026-2041 trajectory in `ubicraft` is an educational macroeconomic thought experiment. Do not use simulator outputs for investment, tax, or policy compliance decisions.	思辨性模型，不构成财务或法律建议: `ubicraft` 中所有 2026-2041 年演进轨迹均为宏观经济教学思想实验。切勿将模拟器输出用于投资、税务或政策合规决策。
+	Physical supply bottlenecks still matter: Even when robot-funded wage-replacement UBI adds zero demand-pull inflation, low physical supply elasticity in urban housing, grid energy, or healthcare can still drive localized price spikes. Lower the Physical Supply Elasticity slider to stress-test this.	物理供给瓶颈依然关键: 即使由机器人融资的工资替代型 UBI 不产生需求拉动型通胀，城市住房、电网能源或医疗领域若物理供给弹性不足，仍可能推高局部物价。可调低“物理供给弹性”滑块进行压力测试。
+	Cloud LLM data privacy: Local Ollama and LM Studio chats never leave your machine. Switching to a cloud provider (Gemini, OpenAI-Compat, Anthropic) displays an amber privacy banner because your prompt and simulator summary are sent to that provider. API keys are never written to chat transcripts.	云端大模型数据隐私: 本地 Ollama 与 LM Studio 对话数据绝不会离开您的设备。切换至云端提供商 (Gemini、OpenAI 兼容、Anthropic) 时会显示琥珀色隐私横幅，提示您的提问与模拟器摘要将发送至对应服务商。API 密钥绝不会写入聊天记录。
+	Unreviewed machine translations: The German (`de`) catalog is currently marked `machine, unreviewed` in `docs/i18n.md` until human review is completed.	未审校的机器翻译说明: 德语 (`de`) 词条目录目前在 `docs/i18n.md` 中标注为 `machine, unreviewed`，直至完成人工审校。
+	Planned Extensions	后续规划扩展
+	Tracked in [PRD.md](PRD.md) section 5 and [docs/gaps.md](docs/gaps.md):	详见 [PRD.md](PRD.md) 第 5 节及 [docs/gaps.md](docs/gaps.md) 的跟踪记录:
+	Tier 2 (Planned): Multi-round native tool calling inside the in-app Advisor Chat with explicit write confirmation cards.	第二阶段 (规划中): 应用内顾问对话支持多轮原生工具调用，并配备显式写入确认卡片。
+	Tier 2 (Planned): Full 11-palette `craft-biz-ui` skin integration once fleet sibling dependency pinning (S15) is finalized.	第二阶段 (规划中): 待车队兄弟仓库依赖锁定 (S15) 完成后，全面集成 11 套配色的 `craft-biz-ui` 皮肤体系。
+	Tier 2 (Planned): Sensitivity heatmaps (2D displacement vs. elasticity grid) and >= 50 workspace tests for release candidate sign-off.	第二阶段 (规划中): 敏感性热力图 (替代率 vs. 弹性二维网格) 以及不少于 50 项工作区测试，用于发布候选版签核。
+	Other Crafts	其他 Craft 系列应用
+	`ubicraft` is a standalone pure-Rust ArtCraft workbench and does not depend on sibling repos at build time so fresh-clone CI stays green. Complementary crafts in the fleet:	`ubicraft` 是独立的纯 Rust ArtCraft 桌面工作台，构建时不依赖兄弟仓库，以确保全新克隆的 CI 始终通过。车队中的互补应用包括:
+	`buchcraft` / `moneycraft`: Practical present-day accounting and personal finance (whereas `ubicraft` models the speculative 15-year post-work transition).	`buchcraft` / `moneycraft`: 面向当下的实用记账与个人财务管理 (而 `ubicraft` 专注于推演 15 年后工作时代的思辨性转型)。
+	`devcraft`: Fleet orchestration and repo status across `*craft*` apps via MCP.	`devcraft`: 通过 MCP 对所有 `*craft*` 应用进行车队编排与仓库状态管理。
+	`kittycraft` / `puppycraft` / `travelcraft`: Sibling domain-advisor crafts sharing the `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM discovery and skill-preprompt architecture.	`kittycraft` / `puppycraft` / `travelcraft`: 同系列垂直领域顾问应用，共享 `CRAFT_SKILLS_AND_CHAT_STANDARD` 大模型发现与技能前置提示词架构。

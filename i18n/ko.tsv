@@ -127,3 +127,282 @@
 @id	ui.help.filter_hint	단축키 필터...
 @id	ui.help.licenses_title	라이선스 및 고지
 @id	ui.help.about_title	ubicraft 정보
+	UHI = 200	UHI = 200
+	No model configured. Click Settings to select a local or cloud model.	설정된 모델이 없습니다. 설정을 클릭해 로컬 또는 클라우드 모델을 선택하세요.
+	{provider}: (unset)	{provider}: (미설정)
+	Cloud privacy notice: chat sends app data to {provider}.	클라우드 개인정보 안내: 채팅 시 앱 데이터가 {provider}(으)로 전송됩니다.
+	~{tokens} tok / 16k	~{tokens} 토큰 / 16k
+	p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.	p(utopia) 어드바이저가 준비되었습니다. 임금 대체형 대 추가 지급형 인플레이션, 서구 대 중국 도입 경로, 머스크의 UHI, 또는 AI 이전 유토피아 사상가들이 저가 로봇공학을 놓친 이유에 대해 질문해 보세요.
+	This app's HELP.md has no {heading} section yet.	이 앱의 HELP.md에는 아직 {heading} 섹션이 없습니다.
+	View: Welcome	보기: 시작 화면
+	View: 15-Year Simulator	보기: 15년 시뮬레이터
+	View: Utopias and Sci-Fi	보기: 유토피아와 SF
+	View: West vs. PRC Rollouts	보기: 서구 대 중국 도입 경로
+	View: Global South (India & Nigeria)	보기: 글로벌 사우스 (인도 및 나이지리아)
+	View: Objections and Parallels	보기: 반론과 역사적 유사 사례
+	View: Post-Work Meaning Lab	보기: 탈노동 의미 연구실
+	Edit: Settings & LLM Discovery (Ctrl+,)	편집: 설정 및 LLM 검색 (Ctrl+,)
+	Window: Toggle Advisor Chat (Ctrl+J)	창: 어드바이저 채팅 전환 (Ctrl+J)
+	View: Toggle Navigation Rail (Ctrl+B)	보기: 탐색 레일 전환 (Ctrl+B)
+	View: Toggle Dark / Light Theme	보기: 다크 / 라이트 테마 전환
+	View: Zoom In (Ctrl+=)	보기: 확대 (Ctrl+=)
+	View: Zoom Out (Ctrl+-)	보기: 축소 (Ctrl+-)
+	View: Reset Zoom 100% (Ctrl+0)	보기: 확대/축소 100% 초기화 (Ctrl+0)
+	File: Export Markdown Policy Brief (Ctrl+E)	파일: 마크다운 정책 브리프 내보내기 (Ctrl+E)
+	File: Export JSON Policy Brief	파일: JSON 정책 브리프 내보내기
+	Help: Getting Started	도움말: 시작하기
+	Help: Bundled Skills	도움말: 번들 스킬
+	Help: Keyboard Shortcuts (F1)	도움말: 키보드 단축키 (F1)
+	Help: About ubicraft	도움말: ubicraft 정보
+	Scenario Preset: {label}	시나리오 프리셋: {label}
+	ubicraft -- MIT OR Apache-2.0	ubicraft -- MIT 또는 Apache-2.0 라이선스
+	Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.	안전성 보장: 모든 워크스페이스 크레이트에서 `#![forbid(unsafe_code)]`를 적용하며, clippy가 unwrap_used, expect_used, panic, todo, unimplemented, unreachable 사용을 금지합니다.
+	Key Open-Source Dependencies	주요 오픈소스 의존성
+	100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.	100% Safe Rust (unsafe 0건) -- 2026-2041년 저가 다중 크기 로봇공학 및 UBI/UHI 전환기를 다루는 순수 Rust 기반 ArtCraft 데스크톱 워크벤치입니다.
+	Export error: {err}	내보내기 오류: {err}
+	15y Simulator: {years}y horizon	15년 시뮬레이터: {years}년 전망
+	Utopias: {pre_ai} pre-AI / {scifi} sci-fi	유토피아: AI 이전 {pre_ai}건 / SF {scifi}건
+	Policies: {policies} / Global South: {gs} / Parallels: {parallels}	정책: {policies}건 / 글로벌 사우스: {gs}건 / 역사적 유사 사례: {parallels}건
+	enters Musk UHI abundance regime	머스크식 UHI 풍요 체제 진입
+	stabilizes in UBI transition regime	UBI 전환 체제에서 안정화
+	Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).	{horizon}년간({start}-{end}) 저가 로봇은 비용 지수 {cost}와 노동 대체율 {disp}%에 도달하며, 최고 인플레이션 {infl}%, 최종 구매력 {pp}를 기록합니다 ({regime_verdict}).
+	disp	대체율
+	bot cost	로봇 비용
+	abundance	풍요도
+	infl	인플레
+	pp	구매력
+	Context: {val}	맥락: {val}
+	Sink risk: {val}	하락 위험: {val}
+	PRC hardware factor: {val}	중국 하드웨어 요인: {val}
+	Transfer & DPI rails: {val}	이전 지출 및 DPI 인프라: {val}
+	Uplift path: {val}	상향 도약 경로: {val}
+	Connection OK ({ms} ms).	연결 정상 ({ms} ms).
+	Connection failed: {err}	연결 실패: {err}
+	Run ubicraft tools and the bundled ubicraft-advisor skill directly inside Antigravity, Claude, or Cursor without any separate LLM API key.	별도의 LLM API 키 없이 Antigravity, Claude 또는 Cursor 내부에서 `ubicraft` 도구와 번들된 `ubicraft-advisor` 스킬을 바로 실행할 수 있습니다.
+	Restore default 15-year simulation sliders, clear chat history, and re-enable the Welcome screen.	15년 시뮬레이션 슬라이더를 기본값으로 복원하고, 채팅 기록을 지우며, 시작 화면을 다시 활성화합니다.
+	Demo state reset to defaults.	데모 상태가 기본값으로 초기화되었습니다.
+	ONLINE	온라인
+	offline	오프라인
+	Ollama: {ollama} | LM Studio: {lmstudio} | Discovered models: {count}	Ollama: {ollama} | LM Studio: {lmstudio} | 검색된 모델: {count}개
+	SET	설정됨
+	unset	미설정
+	LLM settings saved.	LLM 설정이 저장되었습니다.
+	Save failed: {err}	저장 실패: {err}
+	General	일반
+	Open Command Palette	명령 팔레트 열기
+	Open Keyboard Shortcuts	키보드 단축키 열기
+	Open Settings & LLM Discovery	설정 및 LLM 검색 열기
+	Quit ubicraft	ubicraft 종료
+	Window	창
+	Toggle Advisor Chat Sidebar	어드바이저 채팅 사이드바 전환
+	Show / Hide Left Navigation Rail	왼쪽 탐색 레일 표시 / 숨기기
+	View	보기
+	Zoom In / Out	확대 / 축소
+	Zoom In / Zoom Out	확대 / 축소
+	Reset Zoom (100%)	확대/축소 초기화 (100%)
+	File	파일
+	Reset Scenario to Defaults	시나리오를 기본값으로 초기화
+	Export Markdown Policy Brief	마크다운 정책 브리프 내보내기
+	[WEST]	[서구]
+	[PRC]	[중국]
+	[UHI]	[UHI]
+	Pre-Transition	전환 이전
+	Stealth UBI	점진적 UBI
+	Full UBI	완전 UBI
+	UHI Abundance	UHI 풍요
+	speculative, intrinsically optimistic: p(utopia)	사변적이고 본질적으로 낙관적인 모델: p(utopia)
+	The Republic	국가 (The Republic)
+	Plato	플라톤
+	~375 BCE	기원전 375년경
+	Rigid caste division with artisans and enslaved labor supporting philosopher-kings.	장인과 노예 노동이 철인왕을 부양하는 엄격한 계급 분할 사회입니다.
+	Frees a tiny elite only by binding a permanent human underclass to physical toil.	영구적인 하층민을 육체노동에 묶어둠으로써 극소수 엘리트에게만 자유를 부여합니다.
+	Utopia	유토피아
+	Thomas More	토마스 모어
+	1516	1516년
+	Mandatory 6-hour universal manual workday and austere consumption.	전 국민 대상 하루 6시간 의무 육체노동과 검소한 소비를 규정합니다.
+	Assumes material scarcity is permanent; redistributes drudgery rather than automating it.	물질적 희소성이 영구적이라고 가정하며, 고된 노동을 자동화하는 대신 재분배하는 데 그칩니다.
+	Phalansteries	팔랑스테르
+	Charles Fourier	샤를 푸리에
+	1829	1829년
+	Gamified rotating human chores matched to personal passions.	개인의 열정에 맞춰 순환 배치하고 게임화한 인간 노동을 제안합니다.
+	Still relies on humans doing every dirty and repetitive task, merely rotated faster.	모든 궂고 반복적인 일을 더 빠르게 순환시킬 뿐 여전히 인간 노동에 의존합니다.
+	Looking Backward	뒤를 돌아보며
+	Edward Bellamy	에드워드 벨라미
+	1888	1888년
+	National 'Industrial Army' conscription from ages 21 to 45.	21세부터 45세까지 국가 '산업군' 징집 노동을 시행합니다.
+	Centralizes human labor under state command instead of replacing it with cheap bots.	저가 로봇으로 대체하는 대신 국가 지휘 아래 인간 노동을 중앙집중화합니다.
+	News from Nowhere	유토피아에서 온 소식
+	William Morris	윌리엄 모리스
+	1890	1890년
+	Pastoral artisanal hand-craft rejecting heavy industry.	중공업을 거부하고 목가적인 수공예 장인 문화를 지향합니다.
+	Turns away from industrial productivity rather than harnessing robotic abundance.	로봇 기반 풍요를 활용하기보다 산업 생산성 자체를 외면합니다.
+	A Modern Utopia	근대 유토피아
+	H.G. Wells	H.G. 웰스
+	1905	1905년
+	Early industrial mechanization overseen by a voluntary 'Samurai' administrative elite.	자발적인 '사무라이' 행정 엘리트가 감독하는 초기 산업 기계화 사회입니다.
+	Glimpses machinery easing toil but assumes neither autonomous AI nor universal domestic/industrial bots.	기계가 노동을 덜어주는 모습은 예견했으나, 자율 AI나 보편적 가정/산업용 로봇은 상정하지 못했습니다.
+	Walden Two	월든 투
+	B.F. Skinner	B.F. 스키너
+	1948	1948년
+	Behavioral conditioning to sustain a 4-hour communal workday.	하루 4시간 공동체 노동을 유지하기 위해 행동주의적 조건화를 활용합니다.
+	Optimizes human psychological compliance to keep working instead of deploying capable robots.	유능한 로봇을 배치하는 대신 인간이 계속 일하도록 심리적 순응을 최적화합니다.
+	Star Trek	스타 트렉
+	Gene Roddenberry	진 로든베리
+	Matter replicators plus abundant fusion/antimatter energy.	물질 복제기와 풍부한 핵융합/반물질 에너지가 기반입니다.
+	Reputation and mastery economy: exploration, science, diplomacy, and craft (e.g., Sisko's restaurant).	평판과 숙련의 경제: 탐험, 과학, 외교, 그리고 장인정신 (예: 시스코의 레스토랑).
+	Relies on high civic ethos and idealized institutions that rarely show the messy transition decade.	높은 시민 윤리와 이상화된 제도에 의존하며, 혼란스러운 전환기 10년의 과정은 거의 다루지 않습니다.
+	Design prestige and mastery ladders that reward curiosity, care, and craft once survival is guaranteed.	생존이 보장된 이후 호기심, 돌봄, 장인정신에 보상하는 명예와 숙련의 사다리를 설계해야 합니다.
+	The Culture	더 컬처 (The Culture)
+	Iain M. Banks	이언 M. 뱅크스
+	Benevolent superintelligent Minds managing all production, logistics, and defense.	자애로운 초지능 마인드(Minds)가 모든 생산, 물류, 방어를 관리합니다.
+	Radical autonomy: art, games, hedonism, exploration, or Contact / Special Circumstances for consequence.	근본적 자율성: 예술, 게임, 쾌락, 탐험, 또는 의미 있는 결과를 낳는 '콘택트 / 특수상황국' 활동을 추구합니다.
+	Existential boredom and the temptation to meddle in less-advanced societies to feel consequential.	실존적 권태와, 자신의 중요성을 확인하기 위해 덜 발전된 사회에 개입하려는 유혹이 존재합니다.
+	Keep meaningful agency, games, and real creative stakes open to humans even when bots outperform us.	로봇이 인간을 능가하더라도 의미 있는 주체성, 게임, 진정한 창조적 도전의 장을 인간에게 열어 두어야 합니다.
+	WALL-E	월-E (WALL-E)
+	Pixar (Andrew Stanton)	픽사 (앤드루 스탠턴)
+	Corporate-managed hyper-automation aboard the Axiom.	액시엄호 선상에서 기업이 관리하는 초자동화 체제입니다.
+	Passive consumption mediated by screens and hover-chairs.	스크린과 호버체어가 매개하는 수동적 소비 생활입니다.
+	Physical atrophy, infantilization, and surrender of civic agency to autopilot.	신체 퇴화, 유아화, 그리고 자동 조종 장치에 시민적 주체성을 넘겨주는 결과를 낳습니다.
+	Abundance without physical vitality, education, and democratic governance decays into gilded helplessness.	신체적 활력, 교육, 민주적 거버넌스가 없는 풍요는 화려한 무기력으로 퇴락합니다.
+	The Machine Stops	기계는 멈춘다
+	E.M. Forster (1909)	E.M. 포스터 (1909년)
+	Subterranean automated infrastructure delivering all physical and social needs to isolated cells.	고립된 개인 방으로 모든 물리적, 사회적 필요를 배달하는 지하 자동화 인프라입니다.
+	Second-hand lectures and remote communication without direct physical experience.	직접적인 신체 경험 없이 간접 강의와 원격 통신만으로 살아갑니다.
+	Total loss of maintenance competence and systemic fragility when the infrastructure degrades.	인프라가 노후화될 때 유지보수 역량의 완전한 상실과 시스템적 취약성을 드러냅니다.
+	Preserve human literacy, repair culture, and embodied real-world community alongside automation.	자동화와 더불어 인간의 문해력, 수리 문화, 그리고 물리적 현실 공동체를 보존해야 합니다.
+	Last and First Men	최후의 인간과 최초의 인간
+	Olaf Stapledon (1930)	올라프 스테이플든 (1930년)
+	Successive technological peaks across deep civilizational time.	장구한 문명사적 시간 축에 걸친 연속적인 기술 정점들을 그립니다.
+	Alternating eras of leisure, aesthetic refinement, crisis, and deliberate biological/social redesign.	여가, 미학적 세련화, 위기, 그리고 의도적인 생물학적/사회적 재설계의 시대가 교차합니다.
+	Comfort plateaus repeatedly breed stagnation or resource blind spots over long horizons.	장기적 지평에서 안락의 정체기는 반복적으로 침체나 자원 사각지대를 낳습니다.
+	Treat p(utopia) as an ongoing dynamic project, never a finished static paradise.	p(utopia)를 완성된 정적 낙원이 아니라 끊임없이 진행되는 역동적 프로젝트로 다루어야 합니다.
+	Negative Income Tax (NIT) & Expanded Demogrants	음의 소득세 (NIT) 및 확대된 보편 수당
+	Expand child allowances and earned-income credits into an automatic tax-system floor that tapers smoothly as wages shrink.	아동수당과 근로장려세제를 임금 감소에 따라 완만하게 조정되는 자동 조세 하한선으로 확대합니다.
+	Fits existing Western tax infrastructure; avoids welfare cliffs; politically easier to phase in incrementally.	기존 서구 조세 인프라에 부합하고, 복지 절벽을 피할 수 있으며, 정치적으로 단계적 도입이 용이합니다.
+	Slow legislative coalitions; contested fiscal trade-offs across parties.	입법 연합 형성이 더디고, 정당 간 재정 배분을 둘러싼 갈등이 발생합니다.
+	Sovereign Wealth, Resource & Compute Dividends	국부펀드, 자원 및 연산 배당
+	Model on the Alaska Permanent Fund: channel robot/compute rents and carbon fees into a universal citizen dividend that rises with automation.	알래스카 영구기금을 모델로 하여 로봇/연산 지대와 탄소세를 자동화에 비례해 증가하는 보편적 시민 배당으로 전환합니다.
+	Frames payouts as shared ownership of productivity rather than charity; high public legitimacy.	지급금을 자선이 아니라 생산성에 대한 공동 소유권 배당으로 프레이밍하여 높은 국민적 정당성을 확보합니다.
+	Requires ring-fenced revenue streams and multi-year capital accumulation.	독립적으로 격리된 세입원과 다년간의 자본 축적이 필요합니다.
+	SOE Dividends, Dibao Expansion & Programmable e-CNY	국유기업 배당, 저소득층 생계보장(디바오) 확대 및 프로그래밍 가능 디지털 위안(e-CNY)
+	Combine State-Owned Enterprise (SOE) automation profits, expanded dibao floors, municipal consumption vouchers, and programmable digital yuan (e-CNY) transfers.	국유기업(SOE) 자동화 수익, 확대된 디바오(생계보장) 하한선, 지방정부 소비 쿠폰, 프로그래밍 가능한 디지털 위안(e-CNY) 이체를 결합합니다.
+	Rapid administrative deployment without Western legislative gridlock; programmable vouchers can target excess-capacity sectors to contain inflation.	서구식 입법 교착 없이 신속한 행정 집행이 가능하며, 프로그래밍 가능한 쿠폰으로 과잉 생산 부문을 겨냥해 인플레이션을 억제할 수 있습니다.
+	Official PRC policy has historically resisted unconditional 'welfarism'; programmable money raises autonomy and privacy trade-offs.	중국 공식 정책은 역사적으로 무조건적 '복지주의'를 경계해 왔으며, 프로그래밍 가능한 화폐는 자율성과 프라이버시 상충 문제를 야기합니다.
+	Elon Musk's Universal High Income (UHI)	일론 머스크의 보편적 고소득 (UHI)
+	As cheap, capable robots of all sizes drive marginal production costs near zero, a modest dividend buys an abundant high-living-standard basket.	다양한 크기의 저렴하고 유능한 로봇이 한계 생산 비용을 0에 가깝게 낮추면, 소액의 배당만으로도 풍요롭고 높은 생활 수준의 재화 묶음을 구매할 수 있습니다.
+	Captures the deflationary power of mass robotics -- real purchasing power rises even faster than nominal payouts.	대규모 로봇공학의 디플레이션 효과를 포착하여 -- 명목 지급액보다 실질 구매력이 훨씬 빠르게 상승합니다.
+	Positional and physical-atom bottlenecks (prime housing, land, grid energy) do not hit zero marginal cost automatically; meaning crisis remains.	입지적/물리적 원자 병목(핵심 주거지, 토지, 전력망 에너지)은 자동으로 한계 비용이 0이 되지 않으며, 의미 상실의 위기 역시 남습니다.
+	Inflationary Effects	인플레이션 영향
+	Handing everyone cash will trigger runaway inflation and wipe out the transfer.	모두에게 현금을 지급하면 통제 불능의 인플레이션이 발생해 이전 소득의 가치가 소멸할 것입니다.
+	If UBI replaces displaced wages (funded by automated capital/compute rents rather than deficit top-ups), total demand does not surge -- and cheap robotics is strongly deflationary on manufactured goods.	UBI가 적자성 추가 지급이 아니라 자동화 자본/연산 지대로 조달되어 대체된 임금을 메우는 구조라면 총수요가 폭증하지 않으며 -- 저가 로봇공학은 공산품에 강력한 디플레이션 압력을 가합니다.
+	Deficit-financed top-ups during full employment or inelastic supply bottlenecks (urban housing, energy, healthcare) can still push localized prices up.	완전고용 상태에서의 적자 조달 추가 지급이나 비탄력적 공급 병목(도시 주거, 에너지, 의료) 부문에서는 여전히 국지적 물가 상승이 발생할 수 있습니다.
+	Joe Schmoe Without a Hamster Wheel	쳇바퀴가 사라진 평범한 사람들의 무기력 우려
+	Ordinary people will collapse into apathy, addiction, or despair without mandatory wage employment.	의무적인 임금 노동이 없으면 평범한 사람들은 무기력, 중독, 절망에 빠질 것입니다.
+	Wage labor is historically recent; aristocrats, rentiers, retirees, and civic volunteers built rich status and social lives without a paycheck, and robots free time for craft, care, science, and community.	임금 노동은 역사적으로 최근의 현상입니다. 귀족, 금리생활자, 은퇴자, 시민 봉사자들은 급여 없이도 풍요로운 지위와 사회생활을 영위해 왔으며, 로봇은 장인 활동, 돌봄, 과학, 공동체를 위한 시간을 해방시킵니다.
+	Historical leisure classes enjoyed elite status; society still needs accessible civic, creative, and physical arenas so universal leisure yields agency rather than WALL-E passivity.	과거의 유한계급은 엘리트 지위를 누렸습니다. 보편적 여가가 월-E식 수동성이 아니라 주체성으로 이어지려면 누구나 접근 가능한 시민적, 창조적, 신체적 활동 무대가 필요합니다.
+	Non-Working Aristocracy of Versailles	베르사유의 비노동 귀족 계급
+	17th-18th Century France	17-18세기 프랑스
+	Court diplomacy, patronage of music and theater, architecture, salons, etiquette, and intellectual competition.	궁정 외교, 음악과 연극 후원, 건축, 살롱 문화, 예법, 그리고 지적 경쟁이 이루어졌습니다.
+	Proves non-working humans invent intense status games and culture; caveat: funded by feudal extraction rather than robots.	노동하지 않는 인간도 치열한 지위 게임과 문화를 창조함을 입증하지만, 로봇이 아닌 봉건적 수탈로 유지되었다는 한계가 있습니다.
+	Idle Rich Minority of the Gilded Age	도금 시대의 소수 유한 부유층
+	Late 19th - Early 20th Century	19세기 말 - 20세기 초
+	Analyzed by Thorstein Veblen: conspicuous leisure, art collecting, sport, clubs, travel, and large-scale philanthropy.	소스타인 베블런이 분석한 과시적 여가, 미술품 수집, 스포츠, 사교 클럽, 여행, 대규모 자선 활동이 특징입니다.
+	Remained quite content without wage toil; caveat: exclusivity itself was part of their status signaling.	임금 노동 없이도 상당히 만족스러운 삶을 유지했으나, 배타성 자체가 지위 과시 수단이었다는 점에 유의해야 합니다.
+	Midwestern 'Ladies Who Lunch' & Civic Volunteers	미국 중서부 사교 모임 및 시민 자원봉사자
+	Mid-20th Century USA	20세기 중반 미국
+	Mock and real charitable work, hospital/museum boards, civic clubs, neighborhood organizing, and social hosting.	사교적/실질적 자선 활동, 병원 및 박물관 이사회 참여, 시민 클럽, 지역사회 조직화, 사교 모임 주관 등이 포함됩니다.
+	Demonstrates that unpaid civic and social rituals provide daily structure and community standing outside the labor market.	무급 시민 활동과 사회적 의례만으로도 노동 시장 밖에서 일상의 구조와 지역사회 내 위상을 충분히 제공할 수 있음을 보여줍니다.
+	Mastery, Craft & Hospitality	숙련, 장인정신 및 환대
+	Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).	요리, 목공, 음악, 원예, 복원, 맞춤형 디자인 (스타 트렉 시스코의 레스토랑 모델).
+	Peer respect for skill, taste, and human authenticity rather than hourly billings.	시간당 청구 금액이 아니라 기술, 안목, 인간적 진정성에 대한 동료들의 존경을 얻습니다.
+	Passive consumption where every experience is pre-packaged by corporate autopilots.	모든 경험이 기업의 자동 시스템에 의해 사전 포장되는 수동적 소비에 머뭅니다.
+	Citizen Science, Open Research & Exploration	시민 과학, 오픈 리서치 및 탐험
+	Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.	야외 생물학, 천문학, 지역 생태학, 오픈소스 공학, 우주 및 해양 탐험을 포함합니다.
+	Discoveries, datasets, and mentorship shared in open knowledge commons.	개방형 지식 공유지에 축적된 발견, 데이터셋, 그리고 멘토링을 나눕니다.
+	Outsourcing all curiosity to AIs while humans forget how to ask questions.	모든 호기심을 AI에 외주화하면서 인간이 질문하는 법 자체를 잊어버립니다.
+	Civic Stewardship & Human Care	시민적 돌봄 관리 및 인간 보살핌
+	Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.	청소년 멘토링, 노인 말벗 및 동행, 마을 자치회, 지역 민주주의, 동물 복지를 실천합니다.
+	Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).	공유 공간에 대한 신뢰, 호혜성, 가시적인 관리 책임감(시민 자원봉사 전통의 현대화)을 기릅니다.
+	Atomized isolation in automated pods (The Machine Stops failure mode).	자동화된 개인 공간 속 원자화된 고립('기계는 멈춘다'의 실패 양식)에 빠집니다.
+	Embodied Vitality, Sport & Adventure	신체적 활력, 스포츠 및 모험
+	Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.	지구력 스포츠, 무술, 등산, 무용, 야생 탐험, 신체 경기를 즐깁니다.
+	Health, resilience, teamwork, and physical mastery.	건강, 회복탄력성, 팀워크, 그리고 신체적 숙련도를 얻습니다.
+	Hover-chair physical atrophy (the WALL-E Axiom failure mode).	호버체어 의존으로 인한 신체 퇴화(월-E 액시엄호의 실패 양식)를 겪습니다.
+	Art, Salons, Games & Cultural Patronage	예술, 살롱, 게임 및 문화 후원
+	Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.	인터랙티브 스토리텔링, 연극, 경쟁적 전략 게임, 건축, 살롱, 철학적 토론에 참여합니다.
+	Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).	독창성, 유머, 미학적 대담함, 문화적 기여(봉건적 수탈 없는 '더 컬처' 및 베르사유 모델)를 추구합니다.
+	Existential boredom and cynical detachment once material scarcity ends.	물질적 희소성이 종식된 뒤 실존적 권태와 냉소적 초연함에 빠집니다.
+	India (Rural Villages & Urban Informal Settlements)	인도 (농촌 마을 및 도시 비공식 정착지)
+	Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.	수억 명이 소규모 농업과 도시 비공식 노동에 종사하며 초기 `p(hope)`가 낮고, 전통 제조업 및 BPO 성장 사다리가 AI 파괴적 혁신에 직면해 있습니다.
+	Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.	조기 탈산업화(다니 로드릭)와 콜센터, 코딩, 백오피스 BPO 수출 부문의 AI 자동화가 맞물려 공식 일자리 성장을 압박하고, 도시 비공식 빈민가를 조세 기반 안전망 없이 방치할 위험이 있습니다.
+	Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.	초저가 중국산 태양광 PV, LFP 배터리 팩, 전력전자 부품, 전기 이륜/삼륜차, 1,000달러 미만의 태양광 충전 농업용 초소형 로봇(제초, 관개, 저온 유통)이 오프그리드 환경의 에너지, 용수, 식량 부패 비용을 대폭 절감합니다.
+	India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.	인디아 스택(Aadhaar 생체 ID + UPI 무수수료 즉시 결제 + 잔 단 은행 계좌)은 이미 최소한의 누수로 대규모 직접 복지 급여 이체(DBT)를 처리하고 있어 -- 보편적 배당을 위한 완비된 인프라 역할을 합니다.
+	Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.	저가 중국산 태양광/배터리 마이크로그리드 + 오픈웨이트 오프라인 AI 의료/교육폰 + 견고한 소형 농업/위생 로봇 + 디지털/연산/자원 지대로 조달해 UPI로 지급하는 시민 배당을 결합합니다.
+	Nigeria (Lagos Informal Megacity & Northern Rural Belt)	나이지리아 (라고스 비공식 거대도시 및 북부 농촌 지대)
+	Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).	급격한 청년 인구 증가, 심각한 전력망 불안정(디젤 발전기 과도 의존), 고인플레이션, 그리고 낮은 제도적 `p(hope)`를 수반한 깊은 농촌 및 도시 빈민가 빈곤이 공존합니다.
+	Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.	협소한 비석유 조세 기반, 국가 부채 압박, 통화 불안정, 그리고 기존 산업 수출 사다리의 부재로 인해 부유국/중국 허브만 UHI에 진입하고 자본 빈국은 뒤처지는 이중 격차 지구촌이 될 위험이 있습니다.
+	Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.	저가 중국산 태양광 패널, LFP 인버터 및 전자제품은 이미 값비싼 디젤 발전기를 대체하는 풀뿌리 태양광 도약을 촉발하고 있으며, 정수, 농업, 소규모 건설용 저가 태양광 마이크로 로봇도 동일한 수입 경로를 그대로 따라 보급될 수 있습니다.
+	Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.	폭발적인 모바일 머니 및 핀테크 도입(OPay, PalmPay, Moniepoint, NIN)을 통해 취약한 기존 은행 인프라를 우회해 휴대폰에서 시민에게 직접 현금을 이체할 수 있습니다.
+	Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.	별도 분리 관리되는 에너지/광물 및 글로벌 연산 공유지 배당을 모바일 머니로 지급하고, 무관세 중국산 태양광/배터리/마이크로 로봇 수입 및 오픈웨이트 현지어 AI 튜터와 건강 문진 시스템을 결합합니다.
+	Stealth NIT (West)	점진적 음의 소득세 (서구)
+	Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.	대체된 임금을 보전하는 음의 소득세와 로봇/연산세를 통해 서구에서 점진적으로 도입하는 경로입니다.
+	Musk UHI Abundance	머스크식 UHI 풍요
+	Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).	저가 다중 크기 로봇의 급격한 비용 하락이 실질 풍요도를 200 이상(보편적 고소득)으로 끌어올립니다.
+	PRC SOE + e-CNY	중국 국유기업 배당 + e-CNY
+	State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.	국유기업 자동화 배당과 프로그래밍 가능한 e-CNY 소비 쿠폰을 결합한 모델입니다.
+	Deficit Top-Up Trap	적자 추가 지급 함정
+	Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.	경고성 기준선: 비탄력적인 주거 및 에너지 시장에 적자 재원 현금을 임금 위에 덧얹어 지급하는 경우입니다.
+	Global South Leapfrog (India/Nigeria)	글로벌 사우스 도약 (인도/나이지리아)
+	Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).	낮은 초기 `p(hope)`에도 불구하고 저가 중국산 태양광, LFP 배터리, 마이크로 로봇, 그리고 DPI/모바일 머니 배당이 농촌 및 도시 비공식 빈곤층을 끌어올립니다.
+	Global South Left Behind (Sink Risk)	글로벌 사우스 소외 (하락 위험)
+	Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.	현지 태양광/로봇 접근성이나 지급 인프라 없이 조기 탈산업화와 BPO 위축이 겹쳐 극심한 병목과 미약한 상승만 나타납니다.
+	ubicraft Help	ubicraft 도움말
+	Get Started	시작하기
+	`ubicraft` is a speculative, intrinsically optimistic (`p(utopia)`) workbench for the 15-year transition (2026-2041) to cheap, capable robots of all sizes and Universal Basic / High Income (UBI/UHI). Follow these five steps on your first launch:	`ubicraft`는 다양한 크기의 저렴하고 유능한 로봇과 보편적 기본소득/고소득(UBI/UHI)으로 향하는 15년 전환기(2026-2041)를 탐구하는 사변적이고 본질적으로 낙관적인(`p(utopia)`) 워크벤치입니다. 처음 실행 시 다음 다섯 단계를 따라해 보세요:
+	1. Review the Welcome screen (demo baseline): On startup you see three live readiness pills (15-year simulator, 7 pre-AI utopias / 5 sci-fi equilibria, and policy/Global South dossiers) loaded with the default demo scenario (`Stealth NIT (West)`).	1. 시작 화면(데모 기준선) 살펴보기: 시작 시 기본 데모 시나리오(`Stealth NIT (West)`)가 불러와진 상태로 세 개의 실시간 준비 배지(15년 시뮬레이터, AI 이전 유토피아 7선 / SF 균형점 5선, 정책/글로벌 사우스 보고서)를 확인할 수 있습니다.
+	2. Open the 15-Year Simulator: Click Run 15-Year Simulator (or `Window -> 15-Year Simulator`). Notice the multi-series trajectory chart with the gold `UHI = 200` abundance line.	2. 15년 시뮬레이터 열기: '15년 시뮬레이터 실행'을 클릭하거나 `창 -> 15년 시뮬레이터`를 선택하세요. 금색 `UHI = 200` 풍요 기준선이 포함된 다중 시계열 궤적 차트를 확인할 수 있습니다.
+	3. Compare two contrasting presets: Open the Scenarios menu and click Musk UHI Abundance, then click Deficit Top-Up Trap or Global South Leapfrog (India/Nigeria). Watch how wage-replacement funding keeps inflation near zero while deficit top-ups spike inflation.	3. 대조적인 두 프리셋 비교하기: 시나리오 메뉴를 열어 '머스크식 UHI 풍요'를 클릭한 다음, '적자 추가 지급 함정' 또는 '글로벌 사우스 도약 (인도/나이지리아)'을 클릭해 보세요. 임금 대체형 재원은 인플레이션을 0 근처로 유지하는 반면 적자성 추가 지급은 인플레이션을 급등시키는 모습을 관찰할 수 있습니다.
+	4. Inspect the dossiers and chat advisor: Switch to Global South, Utopias and Sci-Fi, or Post-Work Meaning Lab, and press `Ctrl+J` to toggle the right-docked Advisor Chat. Click the provider pill to open `Edit -> Preferences (Ctrl+,)` and scan local Ollama / LM Studio models.	4. 보고서와 채팅 어드바이저 살펴보기: 글로벌 사우스, 유토피아와 SF, 또는 탈노동 의미 연구실로 전환하고 `Ctrl+J`를 눌러 오른쪽에 도킹된 어드바이저 채팅을 전환하세요. 제공자 배지를 클릭해 `편집 -> 환경설정 (Ctrl+,)`을 열고 로컬 Ollama / LM Studio 모델을 검색할 수 있습니다.
+	5. Export a Policy Brief: In the Simulator view (or `File -> Export Markdown Brief`, `Ctrl+E`), generate a Markdown or JSON policy brief summarizing the 2026-2041 trajectory.	5. 정책 브리프 내보내기: 시뮬레이터 화면(또는 `파일 -> 마크다운 브리프 내보내기`, `Ctrl+E`)에서 2026-2041년 궤적을 요약한 마크다운 또는 JSON 정책 브리프를 생성하세요.
+	Functions	주요 기능
+	15-Year UBI/UHI Transition Simulator (`Window -> 15-Year Simulator`, MCP `ubicraft_simulate`): Models S-curve bot labor displacement, annual robot cost drops, physical supply elasticity (housing, energy, healthcare), wage-replacement vs. wage top-up transfers, and 4 funding models.	15년 UBI/UHI 전환 시뮬레이터 (`창 -> 15년 시뮬레이터`, MCP `ubicraft_simulate`): S-곡선 로봇 노동 대체, 연간 로봇 비용 하락, 물리적 공급 탄력성(주거, 에너지, 의료), 임금 대체형 대 추가 지급형 이전 지출, 그리고 4가지 재원 조달 모델을 모델링합니다.
+	Scenario Presets (`Scenarios` menu, MCP `ubicraft_presets`): Six one-click baselines: *Stealth NIT (West)*, *Musk UHI Abundance*, *PRC SOE + e-CNY*, *Deficit Top-Up Trap*, *Global South Leapfrog (India/Nigeria)*, and *Global South Left Behind (Sink Risk)*.	시나리오 프리셋 (`시나리오` 메뉴, MCP `ubicraft_presets`): 원클릭 기준선 6종: *점진적 음의 소득세 (서구)*, *머스크식 UHI 풍요*, *중국 국유기업 배당 + e-CNY*, *적자 추가 지급 함정*, *글로벌 사우스 도약 (인도/나이지리아)*, *글로벌 사우스 소외 (하락 위험)*.
+	Utopias & Sci-Fi Comparator (`Window -> Utopias and Sci-Fi`, MCP `ubicraft_utopias`): Contrasts 7 pre-AI utopias (Plato, More, Fourier, Bellamy, Morris, Wells, Skinner -- none foresaw cheap robots) against 5 sci-fi post-work equilibria (*Star Trek*, *The Culture*, *WALL-E*, *The Machine Stops*, *Last and First Men*).	유토피아 및 SF 비교기 (`창 -> 유토피아와 SF`, MCP `ubicraft_utopias`): AI 이전 유토피아 7선(플라톤, 모어, 푸리에, 벨라미, 모리스, 웰스, 스키너 -- 모두 저가 로봇을 예견하지 못함)과 SF 탈노동 균형점 5선(*스타 트렉*, *더 컬처*, *월-E*, *기계는 멈춘다*, *최후의 인간과 최초의 인간*)을 대조합니다.
+	West vs. PRC Rollout Atlas (`Window -> West vs. PRC`, MCP `ubicraft_policies`): Compares Western democratic NIT / sovereign-dividend paths with PRC SOE dividends, *dibao* expansion, and programmable `e-CNY`, plus Elon Musk's UHI thesis.	서구 대 중국 도입 경로 아틀라스 (`창 -> 서구 대 중국`, MCP `ubicraft_policies`): 서구 민주주의의 NIT / 국부 배당 경로를 중국 국유기업 배당, *디바오(생계보장)* 확대, 프로그래밍 가능 `e-CNY` 및 일론 머스크의 UHI 테제와 비교합니다.
+	Global South Fork (`Window -> Global South`, MCP `ubicraft_global_south`): Examines India and Nigeria (extreme rural and urban-informal poverty, low baseline `p(hope)`) weighing premature deindustrialization against cheap PRC solar PV, LFP batteries, micro-bots, and DPI/mobile-money rails.	글로벌 사우스 분기점 (`창 -> 글로벌 사우스`, MCP `ubicraft_global_south`): 극심한 농촌 및 도시 비공식 빈곤과 낮은 초기 `p(hope)`를 지닌 인도와 나이지리아를 살펴보며, 조기 탈산업화 위험과 저가 중국산 태양광 PV, LFP 배터리, 마이크로 로봇 및 DPI/모바일 머니 인프라의 가능성을 비교합니다.
+	Objections & Leisure-Class Parallels (`Window -> Objections and Parallels`, MCP `ubicraft_objections`): Pairs inflation and "hamster wheel" objections with Versailles, Gilded Age rentiers (Veblen), and Midwestern civic volunteers.	반론 및 유한계급 역사적 유사 사례 (`창 -> 반론과 역사적 유사 사례`, MCP `ubicraft_objections`): 인플레이션 및 "쳇바퀴 상실" 반론을 베르사유 궁정, 도금 시대 금리생활자(베블런), 미국 중서부 시민 자원봉사자 사례와 짝지어 분석합니다.
+	Post-Work Meaning Lab (`Window -> Post-Work Meaning Lab`, MCP `ubicraft_meaning`): Five concrete arenas for human status and vitality once paid work fades.	탈노동 의미 연구실 (`창 -> 탈노동 의미 연구실`, MCP `ubicraft_meaning`): 임금 노동이 사라진 이후 인간의 지위와 활력을 지탱하는 5가지 구체적 영역을 제시합니다.
+	Advisor Chat & Settings (`Ctrl+J` / `Ctrl+,`): Local-first Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, and bundled `ubicraft-advisor` skill preprompt.	어드바이저 채팅 및 설정 (`Ctrl+J` / `Ctrl+,`): 로컬 우선 Ollama/LM Studio 검색, Gemini/OpenAI 호환/Anthropic BYOK 지원, 번들 `ubicraft-advisor` 스킬 사전 프롬프트를 제공합니다.
+	Usage (GUI, CLI & MCP)	사용법 (GUI, CLI 및 MCP)
+	In the window	창 내부에서
+	1. Use the top menu bar (`File`, `Edit`, `View`, `Scenarios`, `Window`, `Help`) or press `Ctrl+Shift+P` (`Ctrl+K`) to open the Command Palette and jump to any view or preset.	1. 상단 메뉴 표시줄(`파일`, `편집`, `보기`, `시나리오`, `창`, `도움말`)을 사용하거나 `Ctrl+Shift+P` (`Ctrl+K`)를 눌러 명령 팔레트를 열고 원하는 화면이나 프리셋으로 바로 이동하세요.
+	2. Adjust zoom at any time with `Ctrl+Mouse Wheel`, `View -> Zoom In (Ctrl+=)`, `View -> Zoom Out (Ctrl+-)`, or `View -> Reset Zoom 100% (Ctrl+0)`.	2. 언제든 `Ctrl+마우스 휠`, `보기 -> 확대 (Ctrl+=)`, `보기 -> 축소 (Ctrl+-)`, 또는 `보기 -> 확대/축소 100% 초기화 (Ctrl+0)`로 배율을 조절할 수 있습니다.
+	3. Toggle Light/Dark mode via `View -> Interface Theme` or `Edit -> Preferences (Ctrl+,) -> Appearance and Skins`.	3. `보기 -> 인터페이스 테마` 또는 `편집 -> 환경설정 (Ctrl+,) -> 모양 및 스킨`을 통해 라이트/다크 모드를 전환할 수 있습니다.
+	On the command line	명령줄에서
+	Expected smoke-test output:	예상 스모크 테스트 출력:
+	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...`	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...` (스모크 테스트 정상 출력)
+	For agents (MCP)	에이전트용 (MCP)
+	Start the JSON-RPC 2.0 stdio server via `.\start.ps1 -Mcp` (or `cargo run -p ubicraft-mcp`) and send:	`.\start.ps1 -Mcp` (또는 `cargo run -p ubicraft-mcp`)로 JSON-RPC 2.0 stdio 서버를 시작하고 다음을 전송하세요:
+	The server responds with structured JSON containing the India and Nigeria case studies, and also serves `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read`, and `ubicraft_skill_read`.	서버는 인도 및 나이지리아 사례 연구가 포함된 구조화된 JSON으로 응답하며, `resources/list`, `resources/read`, `ubicraft_skill_read`를 통해 `skill://ubicraft-advisor/SKILL.md`도 제공합니다.
+	Tips & Tricks	팁과 요령
+	1. Press `Ctrl+Shift+P` or `Ctrl+K` to open the Command Palette and execute any scenario preset, view switch, theme change, or help tab without touching the mouse.	1. `Ctrl+Shift+P` 또는 `Ctrl+K`를 눌러 명령 팔레트를 열면 마우스 없이도 모든 시나리오 프리셋 실행, 화면 전환, 테마 변경, 도움말 탭 이동을 수행할 수 있습니다.
+	2. Press `F1` or `Ctrl+/` to open the filterable Keyboard Shortcuts reference at any time.	2. 언제든 `F1` 또는 `Ctrl+/`를 눌러 검색 가능한 키보드 단축키 안내를 열 수 있습니다.
+	3. Compare inflation cleanly: Switch between *Stealth NIT (West)* and *Deficit Top-Up Trap* while watching the red `Inflation (x10)` curve to see why wage-replacement UBI behaves differently from stacked top-ups.	3. 인플레이션 명확히 비교하기: 빨간색 `Inflation (x10)` 곡선을 주시하면서 *점진적 음의 소득세 (서구)*와 *적자 추가 지급 함정* 사이를 전환해 임금 대체형 UBI가 누적 추가 지급형과 왜 다르게 작동하는지 확인하세요.
+	4. Use `View Prompt` in the Advisor Chat dock before sending a question to inspect the exact bundled skill and live simulator metrics sent to your model.	4. 질문을 보내기 전에 어드바이저 채팅 도크의 `View Prompt`를 사용하면 모델로 전송되는 정확한 번들 스킬과 실시간 시뮬레이터 지표를 확인할 수 있습니다.
+	5. Run with zero API keys via Agentic DE Coop: Open `Edit -> Preferences -> Agentic DE Coop (MCP)` to wire `ubicraft-mcp` directly into Antigravity, Claude, or Cursor.	5. Agentic DE Coop을 통해 API 키 없이 실행하기: `편집 -> 환경설정 -> Agentic DE Coop (MCP)`을 열어 `ubicraft-mcp`를 Antigravity, Claude 또는 Cursor에 직접 연결하세요.
+	6. Hide the left navigation rail (`Ctrl+B`) when presenting the 15-year chart on smaller screens; every view stays reachable from the `Window` menu.	6. 작은 화면에서 15년 차트를 발표할 때는 왼쪽 탐색 레일을 숨기세요(`Ctrl+B`). 모든 화면은 `창` 메뉴에서 계속 접근할 수 있습니다.
+	Common Pitfalls & Safety	주요 주의사항 및 안전성
+	Speculative model, not financial or legal advice: Every 2026-2041 trajectory in `ubicraft` is an educational macroeconomic thought experiment. Do not use simulator outputs for investment, tax, or policy compliance decisions.	금융 또는 법률 자문이 아닌 사변적 모델: `ubicraft`의 모든 2026-2041년 궤적은 교육용 거시경제 사고 실험입니다. 시뮬레이터 결과를 투자, 세무 또는 정책 준수 결정에 사용하지 마세요.
+	Physical supply bottlenecks still matter: Even when robot-funded wage-replacement UBI adds zero demand-pull inflation, low physical supply elasticity in urban housing, grid energy, or healthcare can still drive localized price spikes. Lower the Physical Supply Elasticity slider to stress-test this.	물리적 공급 병목은 여전히 중요합니다: 로봇 재원 임금 대체형 UBI가 수요 견인 인플레이션을 전혀 유발하지 않더라도, 도시 주거, 전력망 에너지 또는 의료 분야의 낮은 물리적 공급 탄력성은 여전히 국지적 가격 급등을 유발할 수 있습니다. 이를 스트레스 테스트하려면 물리적 공급 탄력성 슬라이더를 낮춰 보세요.
+	Cloud LLM data privacy: Local Ollama and LM Studio chats never leave your machine. Switching to a cloud provider (Gemini, OpenAI-Compat, Anthropic) displays an amber privacy banner because your prompt and simulator summary are sent to that provider. API keys are never written to chat transcripts.	클라우드 LLM 데이터 개인정보 보호: 로컬 Ollama 및 LM Studio 채팅은 기기 밖으로 나가지 않습니다. 클라우드 제공자(Gemini, OpenAI 호환, Anthropic)로 전환하면 프롬프트와 시뮬레이터 요약이 해당 제공자에게 전송되므로 주황색 개인정보 안내 배너가 표시됩니다. API 키는 채팅 기록에 절대 저장되지 않습니다.
+	Unreviewed machine translations: The German (`de`) catalog is currently marked `machine, unreviewed` in `docs/i18n.md` until human review is completed.	검토되지 않은 기계 번역: 독일어(`de`) 번역 카탈로그는 인간 검토가 완료될 때까지 현재 `docs/i18n.md`에 `machine, unreviewed`로 표시되어 있습니다.
+	Planned Extensions	향후 확장 계획
+	Tracked in [PRD.md](PRD.md) section 5 and [docs/gaps.md](docs/gaps.md):	[PRD.md](PRD.md) 섹션 5 및 [docs/gaps.md](docs/gaps.md)에서 추적 중:
+	Tier 2 (Planned): Multi-round native tool calling inside the in-app Advisor Chat with explicit write confirmation cards.	Tier 2 (계획됨): 명시적 쓰기 확인 카드를 포함한 앱 내 어드바이저 채팅의 다중 라운드 네이티브 도구 호출.
+	Tier 2 (Planned): Full 11-palette `craft-biz-ui` skin integration once fleet sibling dependency pinning (S15) is finalized.	Tier 2 (계획됨): 플릿 형제 의존성 고정(S15)이 마무리되는 대로 `craft-biz-ui` 11종 팔레트 전체 스킨 통합.
+	Tier 2 (Planned): Sensitivity heatmaps (2D displacement vs. elasticity grid) and >= 50 workspace tests for release candidate sign-off.	Tier 2 (계획됨): 릴리스 후보 승인을 위한 민감도 히트맵(2D 대체율 대 탄력성 격자) 및 50개 이상의 워크스페이스 테스트.
+	Other Crafts	기타 Craft 앱
+	`ubicraft` is a standalone pure-Rust ArtCraft workbench and does not depend on sibling repos at build time so fresh-clone CI stays green. Complementary crafts in the fleet:	`ubicraft`는 독립 실행형 순수 Rust ArtCraft 워크벤치로서 신규 클론 CI가 항상 통과하도록 빌드 시 형제 저장소에 의존하지 않습니다. 플릿 내 상호 보완적인 Craft 앱들:
+	`buchcraft` / `moneycraft`: Practical present-day accounting and personal finance (whereas `ubicraft` models the speculative 15-year post-work transition).	`buchcraft` / `moneycraft`: 실용적인 현재의 회계 및 개인 재무 관리 (반면 `ubicraft`는 15년 탈노동 전환기를 사변적으로 모델링).
+	`devcraft`: Fleet orchestration and repo status across `*craft*` apps via MCP.	`devcraft`: MCP를 통한 `*craft*` 앱 전반의 플릿 오케스트레이션 및 저장소 상태 관리.
+	`kittycraft` / `puppycraft` / `travelcraft`: Sibling domain-advisor crafts sharing the `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM discovery and skill-preprompt architecture.	`kittycraft` / `puppycraft` / `travelcraft`: `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM 검색 및 스킬 사전 프롬프트 아키텍처를 공유하는 형제 도메인 어드바이저 Craft 앱들.

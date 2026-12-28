@@ -127,3 +127,282 @@
 @id	ui.help.filter_hint	Filter shortcuts...
 @id	ui.help.licenses_title	Licenses and Notices
 @id	ui.help.about_title	About ubicraft
+	UHI = 200	UHI = 200
+	No model configured. Click Settings to select a local or cloud model.	No model configured. Click Settings to select a local or cloud model.
+	{provider}: (unset)	{provider}: (unset)
+	Cloud privacy notice: chat sends app data to {provider}.	Cloud privacy notice: chat sends app data to {provider}.
+	~{tokens} tok / 16k	~{tokens} tok / 16k
+	p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.	p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.
+	This app's HELP.md has no {heading} section yet.	This app's HELP.md has no {heading} section yet.
+	View: Welcome	View: Welcome
+	View: 15-Year Simulator	View: 15-Year Simulator
+	View: Utopias and Sci-Fi	View: Utopias and Sci-Fi
+	View: West vs. PRC Rollouts	View: West vs. PRC Rollouts
+	View: Global South (India & Nigeria)	View: Global South (India & Nigeria)
+	View: Objections and Parallels	View: Objections and Parallels
+	View: Post-Work Meaning Lab	View: Post-Work Meaning Lab
+	Edit: Settings & LLM Discovery (Ctrl+,)	Edit: Settings & LLM Discovery (Ctrl+,)
+	Window: Toggle Advisor Chat (Ctrl+J)	Window: Toggle Advisor Chat (Ctrl+J)
+	View: Toggle Navigation Rail (Ctrl+B)	View: Toggle Navigation Rail (Ctrl+B)
+	View: Toggle Dark / Light Theme	View: Toggle Dark / Light Theme
+	View: Zoom In (Ctrl+=)	View: Zoom In (Ctrl+=)
+	View: Zoom Out (Ctrl+-)	View: Zoom Out (Ctrl+-)
+	View: Reset Zoom 100% (Ctrl+0)	View: Reset Zoom 100% (Ctrl+0)
+	File: Export Markdown Policy Brief (Ctrl+E)	File: Export Markdown Policy Brief (Ctrl+E)
+	File: Export JSON Policy Brief	File: Export JSON Policy Brief
+	Help: Getting Started	Help: Getting Started
+	Help: Bundled Skills	Help: Bundled Skills
+	Help: Keyboard Shortcuts (F1)	Help: Keyboard Shortcuts (F1)
+	Help: About ubicraft	Help: About ubicraft
+	Scenario Preset: {label}	Scenario Preset: {label}
+	ubicraft -- MIT OR Apache-2.0	ubicraft -- MIT OR Apache-2.0
+	Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.	Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.
+	Key Open-Source Dependencies	Key Open-Source Dependencies
+	100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.	100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.
+	Export error: {err}	Export error: {err}
+	15y Simulator: {years}y horizon	15y Simulator: {years}y horizon
+	Utopias: {pre_ai} pre-AI / {scifi} sci-fi	Utopias: {pre_ai} pre-AI / {scifi} sci-fi
+	Policies: {policies} / Global South: {gs} / Parallels: {parallels}	Policies: {policies} / Global South: {gs} / Parallels: {parallels}
+	enters Musk UHI abundance regime	enters Musk UHI abundance regime
+	stabilizes in UBI transition regime	stabilizes in UBI transition regime
+	Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).	Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).
+	disp	disp
+	bot cost	bot cost
+	abundance	abundance
+	infl	infl
+	pp	pp
+	Context: {val}	Context: {val}
+	Sink risk: {val}	Sink risk: {val}
+	PRC hardware factor: {val}	PRC hardware factor: {val}
+	Transfer & DPI rails: {val}	Transfer & DPI rails: {val}
+	Uplift path: {val}	Uplift path: {val}
+	Connection OK ({ms} ms).	Connection OK ({ms} ms).
+	Connection failed: {err}	Connection failed: {err}
+	Run ubicraft tools and the bundled ubicraft-advisor skill directly inside Antigravity, Claude, or Cursor without any separate LLM API key.	Run ubicraft tools and the bundled ubicraft-advisor skill directly inside Antigravity, Claude, or Cursor without any separate LLM API key.
+	Restore default 15-year simulation sliders, clear chat history, and re-enable the Welcome screen.	Restore default 15-year simulation sliders, clear chat history, and re-enable the Welcome screen.
+	Demo state reset to defaults.	Demo state reset to defaults.
+	ONLINE	ONLINE
+	offline	offline
+	Ollama: {ollama} | LM Studio: {lmstudio} | Discovered models: {count}	Ollama: {ollama} | LM Studio: {lmstudio} | Discovered models: {count}
+	SET	SET
+	unset	unset
+	LLM settings saved.	LLM settings saved.
+	Save failed: {err}	Save failed: {err}
+	General	General
+	Open Command Palette	Open Command Palette
+	Open Keyboard Shortcuts	Open Keyboard Shortcuts
+	Open Settings & LLM Discovery	Open Settings & LLM Discovery
+	Quit ubicraft	Quit ubicraft
+	Window	Window
+	Toggle Advisor Chat Sidebar	Toggle Advisor Chat Sidebar
+	Show / Hide Left Navigation Rail	Show / Hide Left Navigation Rail
+	View	View
+	Zoom In / Out	Zoom In / Out
+	Zoom In / Zoom Out	Zoom In / Zoom Out
+	Reset Zoom (100%)	Reset Zoom (100%)
+	File	File
+	Reset Scenario to Defaults	Reset Scenario to Defaults
+	Export Markdown Policy Brief	Export Markdown Policy Brief
+	[WEST]	[WEST]
+	[PRC]	[PRC]
+	[UHI]	[UHI]
+	Pre-Transition	Pre-Transition
+	Stealth UBI	Stealth UBI
+	Full UBI	Full UBI
+	UHI Abundance	UHI Abundance
+	speculative, intrinsically optimistic: p(utopia)	speculative, intrinsically optimistic: p(utopia)
+	The Republic	The Republic
+	Plato	Plato
+	~375 BCE	~375 BCE
+	Rigid caste division with artisans and enslaved labor supporting philosopher-kings.	Rigid caste division with artisans and enslaved labor supporting philosopher-kings.
+	Frees a tiny elite only by binding a permanent human underclass to physical toil.	Frees a tiny elite only by binding a permanent human underclass to physical toil.
+	Utopia	Utopia
+	Thomas More	Thomas More
+	1516	1516
+	Mandatory 6-hour universal manual workday and austere consumption.	Mandatory 6-hour universal manual workday and austere consumption.
+	Assumes material scarcity is permanent; redistributes drudgery rather than automating it.	Assumes material scarcity is permanent; redistributes drudgery rather than automating it.
+	Phalansteries	Phalansteries
+	Charles Fourier	Charles Fourier
+	1829	1829
+	Gamified rotating human chores matched to personal passions.	Gamified rotating human chores matched to personal passions.
+	Still relies on humans doing every dirty and repetitive task, merely rotated faster.	Still relies on humans doing every dirty and repetitive task, merely rotated faster.
+	Looking Backward	Looking Backward
+	Edward Bellamy	Edward Bellamy
+	1888	1888
+	National 'Industrial Army' conscription from ages 21 to 45.	National 'Industrial Army' conscription from ages 21 to 45.
+	Centralizes human labor under state command instead of replacing it with cheap bots.	Centralizes human labor under state command instead of replacing it with cheap bots.
+	News from Nowhere	News from Nowhere
+	William Morris	William Morris
+	1890	1890
+	Pastoral artisanal hand-craft rejecting heavy industry.	Pastoral artisanal hand-craft rejecting heavy industry.
+	Turns away from industrial productivity rather than harnessing robotic abundance.	Turns away from industrial productivity rather than harnessing robotic abundance.
+	A Modern Utopia	A Modern Utopia
+	H.G. Wells	H.G. Wells
+	1905	1905
+	Early industrial mechanization overseen by a voluntary 'Samurai' administrative elite.	Early industrial mechanization overseen by a voluntary 'Samurai' administrative elite.
+	Glimpses machinery easing toil but assumes neither autonomous AI nor universal domestic/industrial bots.	Glimpses machinery easing toil but assumes neither autonomous AI nor universal domestic/industrial bots.
+	Walden Two	Walden Two
+	B.F. Skinner	B.F. Skinner
+	1948	1948
+	Behavioral conditioning to sustain a 4-hour communal workday.	Behavioral conditioning to sustain a 4-hour communal workday.
+	Optimizes human psychological compliance to keep working instead of deploying capable robots.	Optimizes human psychological compliance to keep working instead of deploying capable robots.
+	Star Trek	Star Trek
+	Gene Roddenberry	Gene Roddenberry
+	Matter replicators plus abundant fusion/antimatter energy.	Matter replicators plus abundant fusion/antimatter energy.
+	Reputation and mastery economy: exploration, science, diplomacy, and craft (e.g., Sisko's restaurant).	Reputation and mastery economy: exploration, science, diplomacy, and craft (e.g., Sisko's restaurant).
+	Relies on high civic ethos and idealized institutions that rarely show the messy transition decade.	Relies on high civic ethos and idealized institutions that rarely show the messy transition decade.
+	Design prestige and mastery ladders that reward curiosity, care, and craft once survival is guaranteed.	Design prestige and mastery ladders that reward curiosity, care, and craft once survival is guaranteed.
+	The Culture	The Culture
+	Iain M. Banks	Iain M. Banks
+	Benevolent superintelligent Minds managing all production, logistics, and defense.	Benevolent superintelligent Minds managing all production, logistics, and defense.
+	Radical autonomy: art, games, hedonism, exploration, or Contact / Special Circumstances for consequence.	Radical autonomy: art, games, hedonism, exploration, or Contact / Special Circumstances for consequence.
+	Existential boredom and the temptation to meddle in less-advanced societies to feel consequential.	Existential boredom and the temptation to meddle in less-advanced societies to feel consequential.
+	Keep meaningful agency, games, and real creative stakes open to humans even when bots outperform us.	Keep meaningful agency, games, and real creative stakes open to humans even when bots outperform us.
+	WALL-E	WALL-E
+	Pixar (Andrew Stanton)	Pixar (Andrew Stanton)
+	Corporate-managed hyper-automation aboard the Axiom.	Corporate-managed hyper-automation aboard the Axiom.
+	Passive consumption mediated by screens and hover-chairs.	Passive consumption mediated by screens and hover-chairs.
+	Physical atrophy, infantilization, and surrender of civic agency to autopilot.	Physical atrophy, infantilization, and surrender of civic agency to autopilot.
+	Abundance without physical vitality, education, and democratic governance decays into gilded helplessness.	Abundance without physical vitality, education, and democratic governance decays into gilded helplessness.
+	The Machine Stops	The Machine Stops
+	E.M. Forster (1909)	E.M. Forster (1909)
+	Subterranean automated infrastructure delivering all physical and social needs to isolated cells.	Subterranean automated infrastructure delivering all physical and social needs to isolated cells.
+	Second-hand lectures and remote communication without direct physical experience.	Second-hand lectures and remote communication without direct physical experience.
+	Total loss of maintenance competence and systemic fragility when the infrastructure degrades.	Total loss of maintenance competence and systemic fragility when the infrastructure degrades.
+	Preserve human literacy, repair culture, and embodied real-world community alongside automation.	Preserve human literacy, repair culture, and embodied real-world community alongside automation.
+	Last and First Men	Last and First Men
+	Olaf Stapledon (1930)	Olaf Stapledon (1930)
+	Successive technological peaks across deep civilizational time.	Successive technological peaks across deep civilizational time.
+	Alternating eras of leisure, aesthetic refinement, crisis, and deliberate biological/social redesign.	Alternating eras of leisure, aesthetic refinement, crisis, and deliberate biological/social redesign.
+	Comfort plateaus repeatedly breed stagnation or resource blind spots over long horizons.	Comfort plateaus repeatedly breed stagnation or resource blind spots over long horizons.
+	Treat p(utopia) as an ongoing dynamic project, never a finished static paradise.	Treat p(utopia) as an ongoing dynamic project, never a finished static paradise.
+	Negative Income Tax (NIT) & Expanded Demogrants	Negative Income Tax (NIT) & Expanded Demogrants
+	Expand child allowances and earned-income credits into an automatic tax-system floor that tapers smoothly as wages shrink.	Expand child allowances and earned-income credits into an automatic tax-system floor that tapers smoothly as wages shrink.
+	Fits existing Western tax infrastructure; avoids welfare cliffs; politically easier to phase in incrementally.	Fits existing Western tax infrastructure; avoids welfare cliffs; politically easier to phase in incrementally.
+	Slow legislative coalitions; contested fiscal trade-offs across parties.	Slow legislative coalitions; contested fiscal trade-offs across parties.
+	Sovereign Wealth, Resource & Compute Dividends	Sovereign Wealth, Resource & Compute Dividends
+	Model on the Alaska Permanent Fund: channel robot/compute rents and carbon fees into a universal citizen dividend that rises with automation.	Model on the Alaska Permanent Fund: channel robot/compute rents and carbon fees into a universal citizen dividend that rises with automation.
+	Frames payouts as shared ownership of productivity rather than charity; high public legitimacy.	Frames payouts as shared ownership of productivity rather than charity; high public legitimacy.
+	Requires ring-fenced revenue streams and multi-year capital accumulation.	Requires ring-fenced revenue streams and multi-year capital accumulation.
+	SOE Dividends, Dibao Expansion & Programmable e-CNY	SOE Dividends, Dibao Expansion & Programmable e-CNY
+	Combine State-Owned Enterprise (SOE) automation profits, expanded dibao floors, municipal consumption vouchers, and programmable digital yuan (e-CNY) transfers.	Combine State-Owned Enterprise (SOE) automation profits, expanded dibao floors, municipal consumption vouchers, and programmable digital yuan (e-CNY) transfers.
+	Rapid administrative deployment without Western legislative gridlock; programmable vouchers can target excess-capacity sectors to contain inflation.	Rapid administrative deployment without Western legislative gridlock; programmable vouchers can target excess-capacity sectors to contain inflation.
+	Official PRC policy has historically resisted unconditional 'welfarism'; programmable money raises autonomy and privacy trade-offs.	Official PRC policy has historically resisted unconditional 'welfarism'; programmable money raises autonomy and privacy trade-offs.
+	Elon Musk's Universal High Income (UHI)	Elon Musk's Universal High Income (UHI)
+	As cheap, capable robots of all sizes drive marginal production costs near zero, a modest dividend buys an abundant high-living-standard basket.	As cheap, capable robots of all sizes drive marginal production costs near zero, a modest dividend buys an abundant high-living-standard basket.
+	Captures the deflationary power of mass robotics -- real purchasing power rises even faster than nominal payouts.	Captures the deflationary power of mass robotics -- real purchasing power rises even faster than nominal payouts.
+	Positional and physical-atom bottlenecks (prime housing, land, grid energy) do not hit zero marginal cost automatically; meaning crisis remains.	Positional and physical-atom bottlenecks (prime housing, land, grid energy) do not hit zero marginal cost automatically; meaning crisis remains.
+	Inflationary Effects	Inflationary Effects
+	Handing everyone cash will trigger runaway inflation and wipe out the transfer.	Handing everyone cash will trigger runaway inflation and wipe out the transfer.
+	If UBI replaces displaced wages (funded by automated capital/compute rents rather than deficit top-ups), total demand does not surge -- and cheap robotics is strongly deflationary on manufactured goods.	If UBI replaces displaced wages (funded by automated capital/compute rents rather than deficit top-ups), total demand does not surge -- and cheap robotics is strongly deflationary on manufactured goods.
+	Deficit-financed top-ups during full employment or inelastic supply bottlenecks (urban housing, energy, healthcare) can still push localized prices up.	Deficit-financed top-ups during full employment or inelastic supply bottlenecks (urban housing, energy, healthcare) can still push localized prices up.
+	Joe Schmoe Without a Hamster Wheel	Joe Schmoe Without a Hamster Wheel
+	Ordinary people will collapse into apathy, addiction, or despair without mandatory wage employment.	Ordinary people will collapse into apathy, addiction, or despair without mandatory wage employment.
+	Wage labor is historically recent; aristocrats, rentiers, retirees, and civic volunteers built rich status and social lives without a paycheck, and robots free time for craft, care, science, and community.	Wage labor is historically recent; aristocrats, rentiers, retirees, and civic volunteers built rich status and social lives without a paycheck, and robots free time for craft, care, science, and community.
+	Historical leisure classes enjoyed elite status; society still needs accessible civic, creative, and physical arenas so universal leisure yields agency rather than WALL-E passivity.	Historical leisure classes enjoyed elite status; society still needs accessible civic, creative, and physical arenas so universal leisure yields agency rather than WALL-E passivity.
+	Non-Working Aristocracy of Versailles	Non-Working Aristocracy of Versailles
+	17th-18th Century France	17th-18th Century France
+	Court diplomacy, patronage of music and theater, architecture, salons, etiquette, and intellectual competition.	Court diplomacy, patronage of music and theater, architecture, salons, etiquette, and intellectual competition.
+	Proves non-working humans invent intense status games and culture; caveat: funded by feudal extraction rather than robots.	Proves non-working humans invent intense status games and culture; caveat: funded by feudal extraction rather than robots.
+	Idle Rich Minority of the Gilded Age	Idle Rich Minority of the Gilded Age
+	Late 19th - Early 20th Century	Late 19th - Early 20th Century
+	Analyzed by Thorstein Veblen: conspicuous leisure, art collecting, sport, clubs, travel, and large-scale philanthropy.	Analyzed by Thorstein Veblen: conspicuous leisure, art collecting, sport, clubs, travel, and large-scale philanthropy.
+	Remained quite content without wage toil; caveat: exclusivity itself was part of their status signaling.	Remained quite content without wage toil; caveat: exclusivity itself was part of their status signaling.
+	Midwestern 'Ladies Who Lunch' & Civic Volunteers	Midwestern 'Ladies Who Lunch' & Civic Volunteers
+	Mid-20th Century USA	Mid-20th Century USA
+	Mock and real charitable work, hospital/museum boards, civic clubs, neighborhood organizing, and social hosting.	Mock and real charitable work, hospital/museum boards, civic clubs, neighborhood organizing, and social hosting.
+	Demonstrates that unpaid civic and social rituals provide daily structure and community standing outside the labor market.	Demonstrates that unpaid civic and social rituals provide daily structure and community standing outside the labor market.
+	Mastery, Craft & Hospitality	Mastery, Craft & Hospitality
+	Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).	Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).
+	Peer respect for skill, taste, and human authenticity rather than hourly billings.	Peer respect for skill, taste, and human authenticity rather than hourly billings.
+	Passive consumption where every experience is pre-packaged by corporate autopilots.	Passive consumption where every experience is pre-packaged by corporate autopilots.
+	Citizen Science, Open Research & Exploration	Citizen Science, Open Research & Exploration
+	Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.	Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.
+	Discoveries, datasets, and mentorship shared in open knowledge commons.	Discoveries, datasets, and mentorship shared in open knowledge commons.
+	Outsourcing all curiosity to AIs while humans forget how to ask questions.	Outsourcing all curiosity to AIs while humans forget how to ask questions.
+	Civic Stewardship & Human Care	Civic Stewardship & Human Care
+	Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.	Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.
+	Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).	Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).
+	Atomized isolation in automated pods (The Machine Stops failure mode).	Atomized isolation in automated pods (The Machine Stops failure mode).
+	Embodied Vitality, Sport & Adventure	Embodied Vitality, Sport & Adventure
+	Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.	Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.
+	Health, resilience, teamwork, and physical mastery.	Health, resilience, teamwork, and physical mastery.
+	Hover-chair physical atrophy (the WALL-E Axiom failure mode).	Hover-chair physical atrophy (the WALL-E Axiom failure mode).
+	Art, Salons, Games & Cultural Patronage	Art, Salons, Games & Cultural Patronage
+	Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.	Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.
+	Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).	Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).
+	Existential boredom and cynical detachment once material scarcity ends.	Existential boredom and cynical detachment once material scarcity ends.
+	India (Rural Villages & Urban Informal Settlements)	India (Rural Villages & Urban Informal Settlements)
+	Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.	Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.
+	Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.	Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.
+	Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.	Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.
+	India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.	India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.
+	Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.	Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.
+	Nigeria (Lagos Informal Megacity & Northern Rural Belt)	Nigeria (Lagos Informal Megacity & Northern Rural Belt)
+	Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).	Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).
+	Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.	Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.
+	Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.	Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.
+	Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.	Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.
+	Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.	Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.
+	Stealth NIT (West)	Stealth NIT (West)
+	Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.	Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.
+	Musk UHI Abundance	Musk UHI Abundance
+	Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).	Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).
+	PRC SOE + e-CNY	PRC SOE + e-CNY
+	State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.	State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.
+	Deficit Top-Up Trap	Deficit Top-Up Trap
+	Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.	Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.
+	Global South Leapfrog (India/Nigeria)	Global South Leapfrog (India/Nigeria)
+	Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).	Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).
+	Global South Left Behind (Sink Risk)	Global South Left Behind (Sink Risk)
+	Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.	Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.
+	ubicraft Help	ubicraft Help
+	Get Started	Get Started
+	`ubicraft` is a speculative, intrinsically optimistic (`p(utopia)`) workbench for the 15-year transition (2026-2041) to cheap, capable robots of all sizes and Universal Basic / High Income (UBI/UHI). Follow these five steps on your first launch:	`ubicraft` is a speculative, intrinsically optimistic (`p(utopia)`) workbench for the 15-year transition (2026-2041) to cheap, capable robots of all sizes and Universal Basic / High Income (UBI/UHI). Follow these five steps on your first launch:
+	1. Review the Welcome screen (demo baseline): On startup you see three live readiness pills (15-year simulator, 7 pre-AI utopias / 5 sci-fi equilibria, and policy/Global South dossiers) loaded with the default demo scenario (`Stealth NIT (West)`).	1. Review the Welcome screen (demo baseline): On startup you see three live readiness pills (15-year simulator, 7 pre-AI utopias / 5 sci-fi equilibria, and policy/Global South dossiers) loaded with the default demo scenario (`Stealth NIT (West)`).
+	2. Open the 15-Year Simulator: Click Run 15-Year Simulator (or `Window -> 15-Year Simulator`). Notice the multi-series trajectory chart with the gold `UHI = 200` abundance line.	2. Open the 15-Year Simulator: Click Run 15-Year Simulator (or `Window -> 15-Year Simulator`). Notice the multi-series trajectory chart with the gold `UHI = 200` abundance line.
+	3. Compare two contrasting presets: Open the Scenarios menu and click Musk UHI Abundance, then click Deficit Top-Up Trap or Global South Leapfrog (India/Nigeria). Watch how wage-replacement funding keeps inflation near zero while deficit top-ups spike inflation.	3. Compare two contrasting presets: Open the Scenarios menu and click Musk UHI Abundance, then click Deficit Top-Up Trap or Global South Leapfrog (India/Nigeria). Watch how wage-replacement funding keeps inflation near zero while deficit top-ups spike inflation.
+	4. Inspect the dossiers and chat advisor: Switch to Global South, Utopias and Sci-Fi, or Post-Work Meaning Lab, and press `Ctrl+J` to toggle the right-docked Advisor Chat. Click the provider pill to open `Edit -> Preferences (Ctrl+,)` and scan local Ollama / LM Studio models.	4. Inspect the dossiers and chat advisor: Switch to Global South, Utopias and Sci-Fi, or Post-Work Meaning Lab, and press `Ctrl+J` to toggle the right-docked Advisor Chat. Click the provider pill to open `Edit -> Preferences (Ctrl+,)` and scan local Ollama / LM Studio models.
+	5. Export a Policy Brief: In the Simulator view (or `File -> Export Markdown Brief`, `Ctrl+E`), generate a Markdown or JSON policy brief summarizing the 2026-2041 trajectory.	5. Export a Policy Brief: In the Simulator view (or `File -> Export Markdown Brief`, `Ctrl+E`), generate a Markdown or JSON policy brief summarizing the 2026-2041 trajectory.
+	Functions	Functions
+	15-Year UBI/UHI Transition Simulator (`Window -> 15-Year Simulator`, MCP `ubicraft_simulate`): Models S-curve bot labor displacement, annual robot cost drops, physical supply elasticity (housing, energy, healthcare), wage-replacement vs. wage top-up transfers, and 4 funding models.	15-Year UBI/UHI Transition Simulator (`Window -> 15-Year Simulator`, MCP `ubicraft_simulate`): Models S-curve bot labor displacement, annual robot cost drops, physical supply elasticity (housing, energy, healthcare), wage-replacement vs. wage top-up transfers, and 4 funding models.
+	Scenario Presets (`Scenarios` menu, MCP `ubicraft_presets`): Six one-click baselines: *Stealth NIT (West)*, *Musk UHI Abundance*, *PRC SOE + e-CNY*, *Deficit Top-Up Trap*, *Global South Leapfrog (India/Nigeria)*, and *Global South Left Behind (Sink Risk)*.	Scenario Presets (`Scenarios` menu, MCP `ubicraft_presets`): Six one-click baselines: *Stealth NIT (West)*, *Musk UHI Abundance*, *PRC SOE + e-CNY*, *Deficit Top-Up Trap*, *Global South Leapfrog (India/Nigeria)*, and *Global South Left Behind (Sink Risk)*.
+	Utopias & Sci-Fi Comparator (`Window -> Utopias and Sci-Fi`, MCP `ubicraft_utopias`): Contrasts 7 pre-AI utopias (Plato, More, Fourier, Bellamy, Morris, Wells, Skinner -- none foresaw cheap robots) against 5 sci-fi post-work equilibria (*Star Trek*, *The Culture*, *WALL-E*, *The Machine Stops*, *Last and First Men*).	Utopias & Sci-Fi Comparator (`Window -> Utopias and Sci-Fi`, MCP `ubicraft_utopias`): Contrasts 7 pre-AI utopias (Plato, More, Fourier, Bellamy, Morris, Wells, Skinner -- none foresaw cheap robots) against 5 sci-fi post-work equilibria (*Star Trek*, *The Culture*, *WALL-E*, *The Machine Stops*, *Last and First Men*).
+	West vs. PRC Rollout Atlas (`Window -> West vs. PRC`, MCP `ubicraft_policies`): Compares Western democratic NIT / sovereign-dividend paths with PRC SOE dividends, *dibao* expansion, and programmable `e-CNY`, plus Elon Musk's UHI thesis.	West vs. PRC Rollout Atlas (`Window -> West vs. PRC`, MCP `ubicraft_policies`): Compares Western democratic NIT / sovereign-dividend paths with PRC SOE dividends, *dibao* expansion, and programmable `e-CNY`, plus Elon Musk's UHI thesis.
+	Global South Fork (`Window -> Global South`, MCP `ubicraft_global_south`): Examines India and Nigeria (extreme rural and urban-informal poverty, low baseline `p(hope)`) weighing premature deindustrialization against cheap PRC solar PV, LFP batteries, micro-bots, and DPI/mobile-money rails.	Global South Fork (`Window -> Global South`, MCP `ubicraft_global_south`): Examines India and Nigeria (extreme rural and urban-informal poverty, low baseline `p(hope)`) weighing premature deindustrialization against cheap PRC solar PV, LFP batteries, micro-bots, and DPI/mobile-money rails.
+	Objections & Leisure-Class Parallels (`Window -> Objections and Parallels`, MCP `ubicraft_objections`): Pairs inflation and "hamster wheel" objections with Versailles, Gilded Age rentiers (Veblen), and Midwestern civic volunteers.	Objections & Leisure-Class Parallels (`Window -> Objections and Parallels`, MCP `ubicraft_objections`): Pairs inflation and "hamster wheel" objections with Versailles, Gilded Age rentiers (Veblen), and Midwestern civic volunteers.
+	Post-Work Meaning Lab (`Window -> Post-Work Meaning Lab`, MCP `ubicraft_meaning`): Five concrete arenas for human status and vitality once paid work fades.	Post-Work Meaning Lab (`Window -> Post-Work Meaning Lab`, MCP `ubicraft_meaning`): Five concrete arenas for human status and vitality once paid work fades.
+	Advisor Chat & Settings (`Ctrl+J` / `Ctrl+,`): Local-first Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, and bundled `ubicraft-advisor` skill preprompt.	Advisor Chat & Settings (`Ctrl+J` / `Ctrl+,`): Local-first Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, and bundled `ubicraft-advisor` skill preprompt.
+	Usage (GUI, CLI & MCP)	Usage (GUI, CLI & MCP)
+	In the window	In the window
+	1. Use the top menu bar (`File`, `Edit`, `View`, `Scenarios`, `Window`, `Help`) or press `Ctrl+Shift+P` (`Ctrl+K`) to open the Command Palette and jump to any view or preset.	1. Use the top menu bar (`File`, `Edit`, `View`, `Scenarios`, `Window`, `Help`) or press `Ctrl+Shift+P` (`Ctrl+K`) to open the Command Palette and jump to any view or preset.
+	2. Adjust zoom at any time with `Ctrl+Mouse Wheel`, `View -> Zoom In (Ctrl+=)`, `View -> Zoom Out (Ctrl+-)`, or `View -> Reset Zoom 100% (Ctrl+0)`.	2. Adjust zoom at any time with `Ctrl+Mouse Wheel`, `View -> Zoom In (Ctrl+=)`, `View -> Zoom Out (Ctrl+-)`, or `View -> Reset Zoom 100% (Ctrl+0)`.
+	3. Toggle Light/Dark mode via `View -> Interface Theme` or `Edit -> Preferences (Ctrl+,) -> Appearance and Skins`.	3. Toggle Light/Dark mode via `View -> Interface Theme` or `Edit -> Preferences (Ctrl+,) -> Appearance and Skins`.
+	On the command line	On the command line
+	Expected smoke-test output:	Expected smoke-test output:
+	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...`	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...`
+	For agents (MCP)	For agents (MCP)
+	Start the JSON-RPC 2.0 stdio server via `.\start.ps1 -Mcp` (or `cargo run -p ubicraft-mcp`) and send:	Start the JSON-RPC 2.0 stdio server via `.\start.ps1 -Mcp` (or `cargo run -p ubicraft-mcp`) and send:
+	The server responds with structured JSON containing the India and Nigeria case studies, and also serves `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read`, and `ubicraft_skill_read`.	The server responds with structured JSON containing the India and Nigeria case studies, and also serves `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read`, and `ubicraft_skill_read`.
+	Tips & Tricks	Tips & Tricks
+	1. Press `Ctrl+Shift+P` or `Ctrl+K` to open the Command Palette and execute any scenario preset, view switch, theme change, or help tab without touching the mouse.	1. Press `Ctrl+Shift+P` or `Ctrl+K` to open the Command Palette and execute any scenario preset, view switch, theme change, or help tab without touching the mouse.
+	2. Press `F1` or `Ctrl+/` to open the filterable Keyboard Shortcuts reference at any time.	2. Press `F1` or `Ctrl+/` to open the filterable Keyboard Shortcuts reference at any time.
+	3. Compare inflation cleanly: Switch between *Stealth NIT (West)* and *Deficit Top-Up Trap* while watching the red `Inflation (x10)` curve to see why wage-replacement UBI behaves differently from stacked top-ups.	3. Compare inflation cleanly: Switch between *Stealth NIT (West)* and *Deficit Top-Up Trap* while watching the red `Inflation (x10)` curve to see why wage-replacement UBI behaves differently from stacked top-ups.
+	4. Use `View Prompt` in the Advisor Chat dock before sending a question to inspect the exact bundled skill and live simulator metrics sent to your model.	4. Use `View Prompt` in the Advisor Chat dock before sending a question to inspect the exact bundled skill and live simulator metrics sent to your model.
+	5. Run with zero API keys via Agentic DE Coop: Open `Edit -> Preferences -> Agentic DE Coop (MCP)` to wire `ubicraft-mcp` directly into Antigravity, Claude, or Cursor.	5. Run with zero API keys via Agentic DE Coop: Open `Edit -> Preferences -> Agentic DE Coop (MCP)` to wire `ubicraft-mcp` directly into Antigravity, Claude, or Cursor.
+	6. Hide the left navigation rail (`Ctrl+B`) when presenting the 15-year chart on smaller screens; every view stays reachable from the `Window` menu.	6. Hide the left navigation rail (`Ctrl+B`) when presenting the 15-year chart on smaller screens; every view stays reachable from the `Window` menu.
+	Common Pitfalls & Safety	Common Pitfalls & Safety
+	Speculative model, not financial or legal advice: Every 2026-2041 trajectory in `ubicraft` is an educational macroeconomic thought experiment. Do not use simulator outputs for investment, tax, or policy compliance decisions.	Speculative model, not financial or legal advice: Every 2026-2041 trajectory in `ubicraft` is an educational macroeconomic thought experiment. Do not use simulator outputs for investment, tax, or policy compliance decisions.
+	Physical supply bottlenecks still matter: Even when robot-funded wage-replacement UBI adds zero demand-pull inflation, low physical supply elasticity in urban housing, grid energy, or healthcare can still drive localized price spikes. Lower the Physical Supply Elasticity slider to stress-test this.	Physical supply bottlenecks still matter: Even when robot-funded wage-replacement UBI adds zero demand-pull inflation, low physical supply elasticity in urban housing, grid energy, or healthcare can still drive localized price spikes. Lower the Physical Supply Elasticity slider to stress-test this.
+	Cloud LLM data privacy: Local Ollama and LM Studio chats never leave your machine. Switching to a cloud provider (Gemini, OpenAI-Compat, Anthropic) displays an amber privacy banner because your prompt and simulator summary are sent to that provider. API keys are never written to chat transcripts.	Cloud LLM data privacy: Local Ollama and LM Studio chats never leave your machine. Switching to a cloud provider (Gemini, OpenAI-Compat, Anthropic) displays an amber privacy banner because your prompt and simulator summary are sent to that provider. API keys are never written to chat transcripts.
+	Unreviewed machine translations: The German (`de`) catalog is currently marked `machine, unreviewed` in `docs/i18n.md` until human review is completed.	Unreviewed machine translations: The German (`de`) catalog is currently marked `machine, unreviewed` in `docs/i18n.md` until human review is completed.
+	Planned Extensions	Planned Extensions
+	Tracked in [PRD.md](PRD.md) section 5 and [docs/gaps.md](docs/gaps.md):	Tracked in [PRD.md](PRD.md) section 5 and [docs/gaps.md](docs/gaps.md):
+	Tier 2 (Planned): Multi-round native tool calling inside the in-app Advisor Chat with explicit write confirmation cards.	Tier 2 (Planned): Multi-round native tool calling inside the in-app Advisor Chat with explicit write confirmation cards.
+	Tier 2 (Planned): Full 11-palette `craft-biz-ui` skin integration once fleet sibling dependency pinning (S15) is finalized.	Tier 2 (Planned): Full 11-palette `craft-biz-ui` skin integration once fleet sibling dependency pinning (S15) is finalized.
+	Tier 2 (Planned): Sensitivity heatmaps (2D displacement vs. elasticity grid) and >= 50 workspace tests for release candidate sign-off.	Tier 2 (Planned): Sensitivity heatmaps (2D displacement vs. elasticity grid) and >= 50 workspace tests for release candidate sign-off.
+	Other Crafts	Other Crafts
+	`ubicraft` is a standalone pure-Rust ArtCraft workbench and does not depend on sibling repos at build time so fresh-clone CI stays green. Complementary crafts in the fleet:	`ubicraft` is a standalone pure-Rust ArtCraft workbench and does not depend on sibling repos at build time so fresh-clone CI stays green. Complementary crafts in the fleet:
+	`buchcraft` / `moneycraft`: Practical present-day accounting and personal finance (whereas `ubicraft` models the speculative 15-year post-work transition).	`buchcraft` / `moneycraft`: Practical present-day accounting and personal finance (whereas `ubicraft` models the speculative 15-year post-work transition).
+	`devcraft`: Fleet orchestration and repo status across `*craft*` apps via MCP.	`devcraft`: Fleet orchestration and repo status across `*craft*` apps via MCP.
+	`kittycraft` / `puppycraft` / `travelcraft`: Sibling domain-advisor crafts sharing the `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM discovery and skill-preprompt architecture.	`kittycraft` / `puppycraft` / `travelcraft`: Sibling domain-advisor crafts sharing the `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM discovery and skill-preprompt architecture.

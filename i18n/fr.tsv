@@ -127,3 +127,282 @@
 @id	ui.help.filter_hint	Filtrer les raccourcis...
 @id	ui.help.licenses_title	Licences et mentions
 @id	ui.help.about_title	À propos d'ubicraft
+	UHI = 200	UHI = 200
+	No model configured. Click Settings to select a local or cloud model.	Aucun modèle configuré. Cliquez sur Paramètres pour sélectionner un modèle local ou cloud.
+	{provider}: (unset)	{provider} : (non défini)
+	Cloud privacy notice: chat sends app data to {provider}.	Avis de confidentialité cloud : le chat envoie les données de l'application à {provider}.
+	~{tokens} tok / 16k	~{tokens} jetons / 16k
+	p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.	Conseiller p(utopia) prêt. Posez vos questions sur le remplacement salarial vs l'inflation par ajout, les déploiements Occident vs RPC, l'UHI de Musk ou pourquoi les utopies pré-IA ont manqué la robotique bon marché.
+	This app's HELP.md has no {heading} section yet.	Le fichier HELP.md de cette application ne contient pas encore de section {heading}.
+	View: Welcome	Affichage : Accueil
+	View: 15-Year Simulator	Affichage : Simulateur sur 15 ans
+	View: Utopias and Sci-Fi	Affichage : Utopies et science-fiction
+	View: West vs. PRC Rollouts	Affichage : Déploiements Occident vs RPC
+	View: Global South (India & Nigeria)	Affichage : Sud global (Inde et Nigéria)
+	View: Objections and Parallels	Affichage : Objections et parallèles
+	View: Post-Work Meaning Lab	Affichage : Laboratoire du sens post-travail
+	Edit: Settings & LLM Discovery (Ctrl+,)	Édition : Paramètres et découverte LLM (Ctrl+,)
+	Window: Toggle Advisor Chat (Ctrl+J)	Fenêtre : Afficher/masquer le chat conseiller (Ctrl+J)
+	View: Toggle Navigation Rail (Ctrl+B)	Affichage : Afficher/masquer le panneau de navigation (Ctrl+B)
+	View: Toggle Dark / Light Theme	Affichage : Basculer le thème sombre / clair
+	View: Zoom In (Ctrl+=)	Affichage : Zoom avant (Ctrl+=)
+	View: Zoom Out (Ctrl+-)	Affichage : Zoom arrière (Ctrl+-)
+	View: Reset Zoom 100% (Ctrl+0)	Affichage : Réinitialiser le zoom à 100 % (Ctrl+0)
+	File: Export Markdown Policy Brief (Ctrl+E)	Fichier : Exporter la note d'orientation Markdown (Ctrl+E)
+	File: Export JSON Policy Brief	Fichier : Exporter la note d'orientation JSON
+	Help: Getting Started	Aide : Prise en main
+	Help: Bundled Skills	Aide : Compétences intégrées
+	Help: Keyboard Shortcuts (F1)	Aide : Raccourcis clavier (F1)
+	Help: About ubicraft	Aide : À propos d'ubicraft
+	Scenario Preset: {label}	Préréglage de scénario : {label}
+	ubicraft -- MIT OR Apache-2.0	ubicraft -- MIT OU Apache-2.0
+	Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.	Garantie de sécurité : #![forbid(unsafe_code)] et clippy interdit unwrap_used, expect_used, panic, todo, unimplemented et unreachable dans toutes les crates de l'espace de travail.
+	Key Open-Source Dependencies	Dépendances open source principales
+	100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.	100 % Rust sûr (0 unsafe) -- Atelier bureautique ArtCraft pur Rust pour la transition 2026-2041 vers la robotique multitaille bon marché et l'UBI/UHI.
+	Export error: {err}	Erreur d'exportation : {err}
+	15y Simulator: {years}y horizon	Simulateur 15 ans : horizon {years} ans
+	Utopias: {pre_ai} pre-AI / {scifi} sci-fi	Utopies : {pre_ai} pré-IA / {scifi} sci-fi
+	Policies: {policies} / Global South: {gs} / Parallels: {parallels}	Politiques : {policies} / Sud global : {gs} / Parallèles : {parallels}
+	enters Musk UHI abundance regime	entre dans le régime d'abondance UHI de Musk
+	stabilizes in UBI transition regime	se stabilise dans le régime de transition UBI
+	Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).	Sur {horizon} ans ({start}-{end}), les robots bon marché atteignent un indice de coût de {cost} et {disp} % de remplacement ; pic d'inflation {infl} %, pouvoir d'achat final {pp} ({regime_verdict}).
+	disp	rempl.
+	bot cost	coût robot
+	abundance	abondance
+	infl	infl.
+	pp	p. achat
+	Context: {val}	Contexte : {val}
+	Sink risk: {val}	Risque d'enlisement : {val}
+	PRC hardware factor: {val}	Facteur matériel RPC : {val}
+	Transfer & DPI rails: {val}	Rails de transfert et DPI : {val}
+	Uplift path: {val}	Trajectoire d'élévation : {val}
+	Connection OK ({ms} ms).	Connexion OK ({ms} ms).
+	Connection failed: {err}	Échec de la connexion : {err}
+	Run ubicraft tools and the bundled ubicraft-advisor skill directly inside Antigravity, Claude, or Cursor without any separate LLM API key.	Exécutez les outils ubicraft et la compétence intégrée ubicraft-advisor directement dans Antigravity, Claude ou Cursor sans clé API LLM distincte.
+	Restore default 15-year simulation sliders, clear chat history, and re-enable the Welcome screen.	Restaurer les curseurs par défaut de la simulation sur 15 ans, effacer l'historique de chat et réactiver l'écran d'accueil.
+	Demo state reset to defaults.	État de démonstration réinitialisé aux valeurs par défaut.
+	ONLINE	EN LIGNE
+	offline	hors ligne
+	Ollama: {ollama} | LM Studio: {lmstudio} | Discovered models: {count}	Ollama : {ollama} | LM Studio : {lmstudio} | Modèles découverts : {count}
+	SET	DÉFINI
+	unset	non défini
+	LLM settings saved.	Paramètres LLM enregistrés.
+	Save failed: {err}	Échec de l'enregistrement : {err}
+	General	Général
+	Open Command Palette	Ouvrir la palette de commandes
+	Open Keyboard Shortcuts	Ouvrir les raccourcis clavier
+	Open Settings & LLM Discovery	Ouvrir les paramètres et la découverte LLM
+	Quit ubicraft	Quitter ubicraft
+	Window	Fenêtre
+	Toggle Advisor Chat Sidebar	Afficher/masquer le panneau latéral du chat conseiller
+	Show / Hide Left Navigation Rail	Afficher / masquer le panneau de navigation gauche
+	View	Affichage
+	Zoom In / Out	Zoom avant / arrière
+	Zoom In / Zoom Out	Zoom avant / Zoom arrière
+	Reset Zoom (100%)	Réinitialiser le zoom (100 %)
+	File	Fichier
+	Reset Scenario to Defaults	Réinitialiser le scénario par défaut
+	Export Markdown Policy Brief	Exporter la note d'orientation Markdown
+	[WEST]	[OCCIDENT]
+	[PRC]	[RPC]
+	[UHI]	[UHI]
+	Pre-Transition	Pré-transition
+	Stealth UBI	UBI furtif
+	Full UBI	UBI complet
+	UHI Abundance	Abondance UHI
+	speculative, intrinsically optimistic: p(utopia)	spéculatif, intrinsèquement optimiste : p(utopia)
+	The Republic	La République
+	Plato	Platon
+	~375 BCE	~375 av. J.-C.
+	Rigid caste division with artisans and enslaved labor supporting philosopher-kings.	Division rigide en castes avec artisans et travailleurs asservis soutenant des rois-philosophes.
+	Frees a tiny elite only by binding a permanent human underclass to physical toil.	Ne libère une minuscule élite qu'en condamnant une sous-classe humaine permanente au labeur physique.
+	Utopia	L'Utopie
+	Thomas More	Thomas More
+	1516	1516
+	Mandatory 6-hour universal manual workday and austere consumption.	Journée de travail manuel universelle obligatoire de 6 heures et consommation austère.
+	Assumes material scarcity is permanent; redistributes drudgery rather than automating it.	Suppose la rareté matérielle permanente ; redistribue la corvée plutôt que de l'automatiser.
+	Phalansteries	Les Phalanstères
+	Charles Fourier	Charles Fourier
+	1829	1829
+	Gamified rotating human chores matched to personal passions.	Corvées humaines rotatives ludifiées et adaptées aux passions personnelles.
+	Still relies on humans doing every dirty and repetitive task, merely rotated faster.	Repose toujours sur des humains effectuant chaque tâche ingrate et répétitive, simplement avec une rotation plus rapide.
+	Looking Backward	Cent ans après (Looking Backward)
+	Edward Bellamy	Edward Bellamy
+	1888	1888
+	National 'Industrial Army' conscription from ages 21 to 45.	Conscription nationale dans une 'Armée industrielle' de 21 à 45 ans.
+	Centralizes human labor under state command instead of replacing it with cheap bots.	Centralise le travail humain sous commandement étatique au lieu de le remplacer par des robots bon marché.
+	News from Nowhere	Nouvelles de nulle part
+	William Morris	William Morris
+	1890	1890
+	Pastoral artisanal hand-craft rejecting heavy industry.	Artisanat pastoral fait main rejetant l'industrie lourde.
+	Turns away from industrial productivity rather than harnessing robotic abundance.	Se détourne de la productivité industrielle plutôt que d'exploiter l'abondance robotique.
+	A Modern Utopia	Une utopie moderne
+	H.G. Wells	H.G. Wells
+	1905	1905
+	Early industrial mechanization overseen by a voluntary 'Samurai' administrative elite.	Mécanisation industrielle précoce supervisée par une élite administrative volontaire de 'Samouraïs'.
+	Glimpses machinery easing toil but assumes neither autonomous AI nor universal domestic/industrial bots.	Entrevoit des machines allégeant la peine mais ne suppose ni IA autonome ni robots domestiques/industriels universels.
+	Walden Two	Walden Two
+	B.F. Skinner	B.F. Skinner
+	1948	1948
+	Behavioral conditioning to sustain a 4-hour communal workday.	Conditionnement comportemental pour maintenir une journée communautaire de 4 heures.
+	Optimizes human psychological compliance to keep working instead of deploying capable robots.	Optimise la docilité psychologique humaine pour continuer à travailler au lieu de déployer des robots capables.
+	Star Trek	Star Trek
+	Gene Roddenberry	Gene Roddenberry
+	Matter replicators plus abundant fusion/antimatter energy.	Réplicateurs de matière associés à une énergie abondante de fusion et d'antimatière.
+	Reputation and mastery economy: exploration, science, diplomacy, and craft (e.g., Sisko's restaurant).	Économie de réputation et de maîtrise : exploration, science, diplomatie et artisanat (ex. le restaurant de Sisko).
+	Relies on high civic ethos and idealized institutions that rarely show the messy transition decade.	Repose sur une éthique civique élevée et des institutions idéalisées qui montrent rarement la décennie de transition chaotique.
+	Design prestige and mastery ladders that reward curiosity, care, and craft once survival is guaranteed.	Concevoir des échelles de prestige et de maîtrise récompensant la curiosité, le soin et le savoir-faire une fois la survie garantie.
+	The Culture	La Culture
+	Iain M. Banks	Iain M. Banks
+	Benevolent superintelligent Minds managing all production, logistics, and defense.	Des Mentaux superintelligents bienveillants gérant toute la production, la logistique et la défense.
+	Radical autonomy: art, games, hedonism, exploration, or Contact / Special Circumstances for consequence.	Autonomie radicale : art, jeux, hédonisme, exploration, ou Contact / Circonstances Spéciales pour l'impact réel.
+	Existential boredom and the temptation to meddle in less-advanced societies to feel consequential.	Ennui existentiel et tentation de s'immiscer dans des sociétés moins avancées pour se sentir utile.
+	Keep meaningful agency, games, and real creative stakes open to humans even when bots outperform us.	Préserver une capacité d'agir significative, des jeux et de véritables enjeux créatifs pour les humains même lorsque les robots nous surpassent.
+	WALL-E	WALL-E
+	Pixar (Andrew Stanton)	Pixar (Andrew Stanton)
+	Corporate-managed hyper-automation aboard the Axiom.	Hyper-automatisation gérée par une mégacorporation à bord de l'Axiom.
+	Passive consumption mediated by screens and hover-chairs.	Consommation passive médiatisée par des écrans et des fauteuils flottants.
+	Physical atrophy, infantilization, and surrender of civic agency to autopilot.	Atrophie physique, infantilisation et abandon du pouvoir civique au pilote automatique.
+	Abundance without physical vitality, education, and democratic governance decays into gilded helplessness.	L'abondance sans vitalité physique, éducation et gouvernance démocratique dégénère en impuissance dorée.
+	The Machine Stops	La Machine s'arrête
+	E.M. Forster (1909)	E.M. Forster (1909)
+	Subterranean automated infrastructure delivering all physical and social needs to isolated cells.	Infrastructure automatisée souterraine satisfaisant tous les besoins physiques et sociaux dans des cellules isolées.
+	Second-hand lectures and remote communication without direct physical experience.	Conférences de seconde main et communication à distance sans expérience physique directe.
+	Total loss of maintenance competence and systemic fragility when the infrastructure degrades.	Perte totale des compétences de maintenance et fragilité systémique lorsque l'infrastructure se dégrade.
+	Preserve human literacy, repair culture, and embodied real-world community alongside automation.	Préserver les savoirs humains, la culture de la réparation et les communautés incarnées dans le monde réel aux côtés de l'automatisation.
+	Last and First Men	Les Derniers et les Premiers
+	Olaf Stapledon (1930)	Olaf Stapledon (1930)
+	Successive technological peaks across deep civilizational time.	Sommets technologiques successifs à travers le temps long civilisationnel.
+	Alternating eras of leisure, aesthetic refinement, crisis, and deliberate biological/social redesign.	Alternance d'ères de loisir, de raffinement esthétique, de crise et de refonte biologique/sociale délibérée.
+	Comfort plateaus repeatedly breed stagnation or resource blind spots over long horizons.	Les plateaux de confort engendrent à répétition la stagnation ou des angles morts sur les ressources à long terme.
+	Treat p(utopia) as an ongoing dynamic project, never a finished static paradise.	Traiter p(utopia) comme un projet dynamique continu, jamais comme un paradis statique achevé.
+	Negative Income Tax (NIT) & Expanded Demogrants	Impôt négatif sur le revenu (NIT) et allocations universelles élargies
+	Expand child allowances and earned-income credits into an automatic tax-system floor that tapers smoothly as wages shrink.	Élargir les allocations familiales et crédits d'impôt sur les revenus en un plancher fiscal automatique qui s'ajuste en douceur lorsque les salaires diminuent.
+	Fits existing Western tax infrastructure; avoids welfare cliffs; politically easier to phase in incrementally.	S'intègre aux infrastructures fiscales occidentales existantes ; évite les effets de seuil ; plus facile politiquement à déployer par étapes.
+	Slow legislative coalitions; contested fiscal trade-offs across parties.	Coalitions législatives lentes ; arbitrages budgétaires contestés entre partis.
+	Sovereign Wealth, Resource & Compute Dividends	Fonds souverains et dividendes sur les ressources et le calcul
+	Model on the Alaska Permanent Fund: channel robot/compute rents and carbon fees into a universal citizen dividend that rises with automation.	S'inspirer du Fonds permanent de l'Alaska : canaliser les rentes robotiques/de calcul et les taxes carbone vers un dividende citoyen universel qui augmente avec l'automatisation.
+	Frames payouts as shared ownership of productivity rather than charity; high public legitimacy.	Présente les versements comme une copropriété de la productivité plutôt que de la charité ; forte légitimité publique.
+	Requires ring-fenced revenue streams and multi-year capital accumulation.	Nécessite des flux de revenus sanctuarisés et une accumulation de capital sur plusieurs années.
+	SOE Dividends, Dibao Expansion & Programmable e-CNY	Dividendes des entreprises d'État, extension du Dibao et e-CNY programmable
+	Combine State-Owned Enterprise (SOE) automation profits, expanded dibao floors, municipal consumption vouchers, and programmable digital yuan (e-CNY) transfers.	Combiner les profits d'automatisation des entreprises publiques (SOE), l'élargissement des planchers dibao, les bons de consommation municipaux et les transferts programmables en yuan numérique (e-CNY).
+	Rapid administrative deployment without Western legislative gridlock; programmable vouchers can target excess-capacity sectors to contain inflation.	Déploiement administratif rapide sans blocage législatif occidental ; les bons programmables peuvent cibler les secteurs en surcapacité pour contenir l'inflation.
+	Official PRC policy has historically resisted unconditional 'welfarism'; programmable money raises autonomy and privacy trade-offs.	La politique officielle de la RPC a historiquement résisté à l'assistanat inconditionnel ; la monnaie programmable soulève des compromis sur l'autonomie et la vie privée.
+	Elon Musk's Universal High Income (UHI)	Revenu élevé universel (UHI) d'Elon Musk
+	As cheap, capable robots of all sizes drive marginal production costs near zero, a modest dividend buys an abundant high-living-standard basket.	À mesure que des robots bon marché et performants de toutes tailles ramènent les coûts marginaux de production près de zéro, un dividende modeste achète un panier abondant à haut niveau de vie.
+	Captures the deflationary power of mass robotics -- real purchasing power rises even faster than nominal payouts.	Capte la puissance déflationniste de la robotique de masse -- le pouvoir d'achat réel augmente encore plus vite que les versements nominaux.
+	Positional and physical-atom bottlenecks (prime housing, land, grid energy) do not hit zero marginal cost automatically; meaning crisis remains.	Les goulots d'étranglement positionnels et matériels (logements prisés, foncier, énergie réseau) n'atteignent pas automatiquement un coût marginal nul ; la crise du sens demeure.
+	Inflationary Effects	Effets inflationnistes
+	Handing everyone cash will trigger runaway inflation and wipe out the transfer.	Distribuer de l'argent à tout le monde déclenchera une inflation galopante et annulera le transfert.
+	If UBI replaces displaced wages (funded by automated capital/compute rents rather than deficit top-ups), total demand does not surge -- and cheap robotics is strongly deflationary on manufactured goods.	Si l'UBI remplace les salaires supprimés (financé par les rentes du capital automatisé et du calcul plutôt que par des ajouts déficitaires), la demande totale n'explose pas -- et la robotique bon marché est fortement déflationniste sur les biens manufacturés.
+	Deficit-financed top-ups during full employment or inelastic supply bottlenecks (urban housing, energy, healthcare) can still push localized prices up.	Les ajouts financés par le déficit en plein emploi ou face à des goulots d'offre inélastique (logement urbain, énergie, santé) peuvent tout de même pousser localement les prix à la hausse.
+	Joe Schmoe Without a Hamster Wheel	Monsieur Tout-le-Monde sans sa roue de hamster
+	Ordinary people will collapse into apathy, addiction, or despair without mandatory wage employment.	Les gens ordinaires sombreront dans l'apathie, l'addiction ou le désespoir sans emploi salarié obligatoire.
+	Wage labor is historically recent; aristocrats, rentiers, retirees, and civic volunteers built rich status and social lives without a paycheck, and robots free time for craft, care, science, and community.	Le travail salarié est historiquement récent ; aristocrates, rentiers, retraités et bénévoles civiques ont bâti des statuts et des vies sociales riches sans fiche de paie, et les robots libèrent du temps pour l'artisanat, le soin, la science et la communauté.
+	Historical leisure classes enjoyed elite status; society still needs accessible civic, creative, and physical arenas so universal leisure yields agency rather than WALL-E passivity.	Les classes de loisir historiques jouissaient d'un statut d'élite ; la société a encore besoin d'espaces civiques, créatifs et physiques accessibles pour que le loisir universel produise de l'agentivité plutôt qu'une passivité à la WALL-E.
+	Non-Working Aristocracy of Versailles	Aristocratie oisive de Versailles
+	17th-18th Century France	France des XVIIe-XVIIIe siècles
+	Court diplomacy, patronage of music and theater, architecture, salons, etiquette, and intellectual competition.	Diplomatie de cour, mécénat musical et théâtral, architecture, salons, étiquette et compétition intellectuelle.
+	Proves non-working humans invent intense status games and culture; caveat: funded by feudal extraction rather than robots.	Prouve que des humains qui ne travaillent pas inventent des jeux de statut et une culture intenses ; réserve : financés par l'extraction féodale plutôt que par des robots.
+	Idle Rich Minority of the Gilded Age	Minorité riche et oisive de l'Âge d'or
+	Late 19th - Early 20th Century	Fin XIXe - début XXe siècle
+	Analyzed by Thorstein Veblen: conspicuous leisure, art collecting, sport, clubs, travel, and large-scale philanthropy.	Analysée par Thorstein Veblen : loisir ostentatoire, collection d'art, sport, clubs, voyages et philanthropie à grande échelle.
+	Remained quite content without wage toil; caveat: exclusivity itself was part of their status signaling.	Est restée très satisfaite sans labeur salarié ; réserve : l'exclusivité elle-même faisait partie de sa signalisation statutaire.
+	Midwestern 'Ladies Who Lunch' & Civic Volunteers	'Ladies Who Lunch' et bénévoles civiques du Midwest
+	Mid-20th Century USA	États-Unis du milieu du XXe siècle
+	Mock and real charitable work, hospital/museum boards, civic clubs, neighborhood organizing, and social hosting.	Œuvres caritatives réelles ou mondaines, conseils d'hôpitaux et de musées, clubs civiques, animation de quartier et réceptions sociales.
+	Demonstrates that unpaid civic and social rituals provide daily structure and community standing outside the labor market.	Démontre que les rituels civiques et sociaux non rémunérés offrent une structure quotidienne et un rang communautaire hors du marché du travail.
+	Mastery, Craft & Hospitality	Maîtrise, artisanat et hospitalité
+	Cooking, woodworking, music, gardening, restoration, bespoke design (the Star Trek Sisko's Restaurant model).	Cuisine, menuiserie, musique, jardinage, restauration, design sur mesure (le modèle du restaurant de Sisko dans Star Trek).
+	Peer respect for skill, taste, and human authenticity rather than hourly billings.	Respect des pairs pour le savoir-faire, le goût et l'authenticité humaine plutôt que pour la facturation horaire.
+	Passive consumption where every experience is pre-packaged by corporate autopilots.	Consommation passive où chaque expérience est préemballée par des pilotes automatiques d'entreprise.
+	Citizen Science, Open Research & Exploration	Science citoyenne, recherche ouverte et exploration
+	Field biology, astronomy, local ecology, open-source engineering, space and ocean exploration.	Biologie de terrain, astronomie, écologie locale, ingénierie open source, exploration spatiale et océanique.
+	Discoveries, datasets, and mentorship shared in open knowledge commons.	Découvertes, jeux de données et mentorat partagés dans des communs de connaissance ouverts.
+	Outsourcing all curiosity to AIs while humans forget how to ask questions.	Externaliser toute curiosité aux IA tandis que les humains oublient comment poser des questions.
+	Civic Stewardship & Human Care	Engagement civique et soin humain
+	Mentoring youth, elder companionship, neighborhood councils, local democracy, animal welfare.	Mentorat des jeunes, accompagnement des aînés, conseils de quartier, démocratie locale, bien-être animal.
+	Trust, reciprocity, and visible stewardship of shared places (modernizing the civic volunteer tradition).	Confiance, réciprocité et prise en charge visible des lieux partagés (modernisant la tradition du bénévolat civique).
+	Atomized isolation in automated pods (The Machine Stops failure mode).	Isolement atomisé dans des capsules automatisées (mode de défaillance de La Machine s'arrête).
+	Embodied Vitality, Sport & Adventure	Vitalité incarnée, sport et aventure
+	Endurance sports, martial arts, mountaineering, dance, wilderness expeditions, physical games.	Sports d'endurance, arts martiaux, alpinisme, danse, expéditions en pleine nature, jeux physiques.
+	Health, resilience, teamwork, and physical mastery.	Santé, résilience, esprit d'équipe et maîtrise physique.
+	Hover-chair physical atrophy (the WALL-E Axiom failure mode).	Atrophie physique sur fauteuil flottant (mode de défaillance de l'Axiom dans WALL-E).
+	Art, Salons, Games & Cultural Patronage	Art, salons, jeux et mécénat culturel
+	Interactive storytelling, theater, competitive strategy games, architecture, salons, philosophical debate.	Narration interactive, théâtre, jeux de stratégie compétitifs, architecture, salons, débats philosophiques.
+	Originality, humor, aesthetic daring, and cultural contribution (The Culture & Versailles without feudal extraction).	Originalité, humour, audace esthétique et contribution culturelle (La Culture et Versailles sans extraction féodale).
+	Existential boredom and cynical detachment once material scarcity ends.	Ennui existentiel et détachement cynique une fois la rareté matérielle terminée.
+	India (Rural Villages & Urban Informal Settlements)	Inde (villages ruraux et quartiers informels urbains)
+	Hundreds of millions in smallholder agriculture and urban informal labor where baseline p(hope) is low and traditional manufacturing/BPO ladders face AI disruption.	Des centaines de millions de personnes dans la petite agriculture et le travail informel urbain où le p(hope) initial est faible et où les filières manufacturières/BPO traditionnelles subissent la disruption de l'IA.
+	Premature deindustrialization (Dani Rodrik) plus AI automation of call centers, coding, and back-office BPO exports could squeeze formal job growth while leaving informal urban slums without a tax-funded safety net.	La désindustrialisation prématurée (Dani Rodrik) et l'automatisation par l'IA des centres d'appels, du code et des exportations BPO risquent de comprimer l'emploi formel tout en laissant les bidonvilles sans filet de sécurité financé par l'impôt.
+	Ultra-cheap PRC solar PV, LFP battery packs, power electronics, electric 2/3-wheelers, and sub-$1k solar-charged farm micro-bots (weeding, irrigation, cold-chain storage) slash energy, water, and food-spoilage costs off-grid.	Le solaire PV chinois ultra-abordable, les batteries LFP, l'électronique de puissance, les deux/trois-roues électriques et les micro-robots agricoles solaires à moins de 1 000 $ (désherbage, irrigation, chaîne du froid) réduisent drastiquement les coûts d'énergie, d'eau et de pertes alimentaires hors réseau.
+	India Stack (Aadhaar biometric ID + UPI instant zero-fee payments + Jan Dhan bank accounts) already delivers Direct Benefit Transfers (DBT) at massive scale with minimal leakage -- ready-made plumbing for a universal dividend.	India Stack (identité biométrique Aadhaar + paiements instantanés sans frais UPI + comptes bancaires Jan Dhan) assure déjà des transferts directs (DBT) à grande échelle avec un minimum de déperdition -- une infrastructure prête pour un dividende universel.
+	Combine cheap PRC solar/battery microgrids + open-weight offline AI medical/tutoring phones + small rugged farm/sanitation bots + UPI-delivered citizen dividends funded by digital/compute/resource rents.	Combiner micro-réseaux solaires/batteries RPC bon marché + téléphones IA hors ligne à poids ouverts pour la santé et le tutorat + petits robots robustes agricoles/sanitaires + dividendes citoyens versés via UPI et financés par les rentes numériques, de calcul et de ressources.
+	Nigeria (Lagos Informal Megacity & Northern Rural Belt)	Nigéria (mégapole informelle de Lagos et ceinture rurale du Nord)
+	Rapid youth population growth, severe grid unreliability (heavy diesel-generator dependence), high inflation, and deep rural and urban-slum poverty with low institutional p(hope).	Croissance rapide de la population jeune, forte instabilité du réseau électrique (dépendance lourde aux générateurs diesel), inflation élevée et pauvreté rurale et urbaine profonde avec un p(hope) institutionnel faible.
+	Narrow non-oil tax base, sovereign debt pressure, currency instability, and zero legacy industrial export ladder risk a two-tier planet where rich/PRC hubs enter UHI while capital-poor states are left behind.	Une assiette fiscale non pétrolière étroite, la pression de la dette souveraine, l'instabilité monétaire et l'absence d'échelle d'exportation industrielle risquent de créer une planète à deux vitesses où les pôles riches et la RPC entrent dans l'UHI tandis que les États pauvres en capital restent à la traîne.
+	Cheap PRC solar panels, LFP inverters, and Chinese electronics are already triggering a grassroots solar leapfrog replacing expensive diesel generators; rugged low-cost solar micro-bots for water purification, agriculture, and micro-construction can follow the exact same import channel.	Les panneaux solaires RPC bon marché, les onduleurs LFP et l'électronique chinoise déclenchent déjà un saut technologique solaire populaire remplaçant les coûteux générateurs diesel ; des micro-robots solaires robustes et peu coûteux pour la purification de l'eau, l'agriculture et la micro-construction peuvent suivre exactement le même canal d'importation.
+	Explosive mobile-money and fintech adoption (OPay, PalmPay, Moniepoint, NIN) enables direct phone-to-citizen cash transfers bypassing weak legacy banking infrastructure.	L'adoption explosive du paiement mobile et des fintechs (OPay, PalmPay, Moniepoint, NIN) permet des transferts directs de téléphone à citoyen en contournant des infrastructures bancaires traditionnelles fragiles.
+	Ring-fenced energy/mineral + global compute-commons dividends delivered over mobile money, paired with tariff-free PRC solar/battery/micro-bot imports and open-weight local-language AI tutors and health triage.	Des dividendes sanctuarisés issus de l'énergie, des minerais et des communs mondiaux de calcul versés via paiement mobile, associés à des importations sans droits de douane de solaire/batteries/micro-robots RPC et à des tuteurs IA et outils de triage médical hors ligne en langues locales.
+	Stealth NIT (West)	NIT furtif (Occident)
+	Gradual Western phase-in via Negative Income Tax and robot/compute taxes replacing displaced wages.	Déploiement occidental progressif via l'impôt négatif sur le revenu et les taxes robot/calcul remplaçant les salaires supprimés.
+	Musk UHI Abundance	Abondance UHI de Musk
+	Rapid cost collapse of cheap multi-size bots pushes real abundance past 200 (Universal High Income).	L'effondrement rapide du coût des robots multitaille bon marché propulse l'abondance réelle au-delà de 200 (Revenu élevé universel).
+	PRC SOE + e-CNY	SOE RPC + e-CNY
+	State-owned enterprise automation dividends paired with programmable e-CNY consumption vouchers.	Dividendes d'automatisation des entreprises publiques associés à des bons de consommation programmables en e-CNY.
+	Deficit Top-Up Trap	Piège de l'ajout déficitaire
+	Cautionary baseline: stacking deficit-funded cash on top of wages into inelastic housing and energy.	Scénario d'alerte : empiler des versements financés par le déficit au-dessus des salaires face à un logement et une énergie inélastiques.
+	Global South Leapfrog (India/Nigeria)	Saut technologique du Sud global (Inde/Nigéria)
+	Cheap PRC solar, LFP batteries, micro-bots, and DPI/mobile-money dividends lift rural and urban-informal poor despite low starting p(hope).	Le solaire RPC bon marché, les batteries LFP, les micro-robots et les dividendes via DPI/paiement mobile élèvent les populations pauvres rurales et urbaines informelles malgré un p(hope) initial faible.
+	Global South Left Behind (Sink Risk)	Sud global laissé pour compte (risque d'enlisement)
+	Premature deindustrialization and BPO erosion without local solar/bot access or transfer rails: high bottlenecks and weak uplift.	Désindustrialisation prématurée et érosion du BPO sans accès local au solaire/robots ni rails de transfert : goulots d'étranglement élevés et faible élévation.
+	ubicraft Help	Aide ubicraft
+	Get Started	Prise en main
+	`ubicraft` is a speculative, intrinsically optimistic (`p(utopia)`) workbench for the 15-year transition (2026-2041) to cheap, capable robots of all sizes and Universal Basic / High Income (UBI/UHI). Follow these five steps on your first launch:	`ubicraft` est un atelier spéculatif et intrinsèquement optimiste (`p(utopia)`) pour la transition sur 15 ans (2026-2041) vers des robots bon marché et performants de toutes tailles et le Revenu de base / élevé universel (UBI/UHI). Suivez ces cinq étapes lors de votre premier lancement :
+	1. Review the Welcome screen (demo baseline): On startup you see three live readiness pills (15-year simulator, 7 pre-AI utopias / 5 sci-fi equilibria, and policy/Global South dossiers) loaded with the default demo scenario (`Stealth NIT (West)`).	1. Examiner l'écran d'accueil (base de démo) : au démarrage, vous voyez trois pastilles d'état en direct (simulateur 15 ans, 7 utopies pré-IA / 5 équilibres sci-fi, et dossiers politiques/Sud global) chargées avec le scénario de démonstration par défaut (`NIT furtif (Occident)`).
+	2. Open the 15-Year Simulator: Click Run 15-Year Simulator (or `Window -> 15-Year Simulator`). Notice the multi-series trajectory chart with the gold `UHI = 200` abundance line.	2. Ouvrir le simulateur sur 15 ans : cliquez sur Lancer le simulateur sur 15 ans (ou `Fenêtre -> Simulateur sur 15 ans`). Observez le graphique de trajectoire multi-séries avec la ligne dorée d'abondance `UHI = 200`.
+	3. Compare two contrasting presets: Open the Scenarios menu and click Musk UHI Abundance, then click Deficit Top-Up Trap or Global South Leapfrog (India/Nigeria). Watch how wage-replacement funding keeps inflation near zero while deficit top-ups spike inflation.	3. Comparer deux préréglages contrastés : ouvrez le menu Scénarios et cliquez sur Abondance UHI de Musk, puis sur Piège de l'ajout déficitaire ou Saut technologique du Sud global (Inde/Nigéria). Observez comment le financement en remplacement salarial maintient l'inflation près de zéro alors que les ajouts déficitaires la font grimper.
+	4. Inspect the dossiers and chat advisor: Switch to Global South, Utopias and Sci-Fi, or Post-Work Meaning Lab, and press `Ctrl+J` to toggle the right-docked Advisor Chat. Click the provider pill to open `Edit -> Preferences (Ctrl+,)` and scan local Ollama / LM Studio models.	4. Consulter les dossiers et le chat conseiller : passez à Sud global, Utopies et science-fiction ou Laboratoire du sens post-travail, et appuyez sur `Ctrl+J` pour afficher le chat conseiller ancré à droite. Cliquez sur la pastille fournisseur pour ouvrir `Édition -> Préférences (Ctrl+,)` et analyser les modèles locaux Ollama / LM Studio.
+	5. Export a Policy Brief: In the Simulator view (or `File -> Export Markdown Brief`, `Ctrl+E`), generate a Markdown or JSON policy brief summarizing the 2026-2041 trajectory.	5. Exporter une note d'orientation : dans la vue Simulateur (ou `Fichier -> Exporter la note Markdown`, `Ctrl+E`), générez une note d'orientation Markdown ou JSON résumant la trajectoire 2026-2041.
+	Functions	Fonctions
+	15-Year UBI/UHI Transition Simulator (`Window -> 15-Year Simulator`, MCP `ubicraft_simulate`): Models S-curve bot labor displacement, annual robot cost drops, physical supply elasticity (housing, energy, healthcare), wage-replacement vs. wage top-up transfers, and 4 funding models.	Simulateur de transition UBI/UHI sur 15 ans (`Fenêtre -> Simulateur sur 15 ans`, MCP `ubicraft_simulate`) : modélise la courbe en S du remplacement par les robots, la baisse annuelle du coût robotique, l'élasticité physique de l'offre (logement, énergie, santé), les transferts de remplacement salarial vs ajout, et 4 modèles de financement.
+	Scenario Presets (`Scenarios` menu, MCP `ubicraft_presets`): Six one-click baselines: *Stealth NIT (West)*, *Musk UHI Abundance*, *PRC SOE + e-CNY*, *Deficit Top-Up Trap*, *Global South Leapfrog (India/Nigeria)*, and *Global South Left Behind (Sink Risk)*.	Préréglages de scénarios (menu `Scénarios`, MCP `ubicraft_presets`) : six bases en un clic : *NIT furtif (Occident)*, *Abondance UHI de Musk*, *SOE RPC + e-CNY*, *Piège de l'ajout déficitaire*, *Saut technologique du Sud global (Inde/Nigéria)* et *Sud global laissé pour compte (risque d'enlisement)*.
+	Utopias & Sci-Fi Comparator (`Window -> Utopias and Sci-Fi`, MCP `ubicraft_utopias`): Contrasts 7 pre-AI utopias (Plato, More, Fourier, Bellamy, Morris, Wells, Skinner -- none foresaw cheap robots) against 5 sci-fi post-work equilibria (*Star Trek*, *The Culture*, *WALL-E*, *The Machine Stops*, *Last and First Men*).	Comparateur Utopies et sci-fi (`Fenêtre -> Utopies et science-fiction`, MCP `ubicraft_utopias`) : confronte 7 utopies pré-IA (Platon, More, Fourier, Bellamy, Morris, Wells, Skinner -- aucune n'avait prévu les robots bon marché) à 5 équilibres post-travail de science-fiction (*Star Trek*, *La Culture*, *WALL-E*, *La Machine s'arrête*, *Les Derniers et les Premiers*).
+	West vs. PRC Rollout Atlas (`Window -> West vs. PRC`, MCP `ubicraft_policies`): Compares Western democratic NIT / sovereign-dividend paths with PRC SOE dividends, *dibao* expansion, and programmable `e-CNY`, plus Elon Musk's UHI thesis.	Atlas des déploiements Occident vs RPC (`Fenêtre -> Occident vs RPC`, MCP `ubicraft_policies`) : compare les trajectoires démocratiques occidentales (NIT / dividende souverain) aux dividendes des SOE chinoises, à l'extension du *dibao* et à l'`e-CNY` programmable, ainsi qu'à la thèse UHI d'Elon Musk.
+	Global South Fork (`Window -> Global South`, MCP `ubicraft_global_south`): Examines India and Nigeria (extreme rural and urban-informal poverty, low baseline `p(hope)`) weighing premature deindustrialization against cheap PRC solar PV, LFP batteries, micro-bots, and DPI/mobile-money rails.	Bifurcation du Sud global (`Fenêtre -> Sud global`, MCP `ubicraft_global_south`) : examine l'Inde et le Nigéria (pauvreté rurale et urbaine informelle extrême, `p(hope)` initial faible) en mettant en balance désindustrialisation prématurée et solaire PV RPC bon marché, batteries LFP, micro-robots et rails DPI/paiement mobile.
+	Objections & Leisure-Class Parallels (`Window -> Objections and Parallels`, MCP `ubicraft_objections`): Pairs inflation and "hamster wheel" objections with Versailles, Gilded Age rentiers (Veblen), and Midwestern civic volunteers.	Objections et parallèles des classes de loisir (`Fenêtre -> Objections et parallèles`, MCP `ubicraft_objections`) : associe les objections sur l'inflation et la "roue de hamster" à Versailles, aux rentiers de l'Âge d'or (Veblen) et aux bénévoles civiques du Midwest.
+	Post-Work Meaning Lab (`Window -> Post-Work Meaning Lab`, MCP `ubicraft_meaning`): Five concrete arenas for human status and vitality once paid work fades.	Laboratoire du sens post-travail (`Fenêtre -> Laboratoire du sens post-travail`, MCP `ubicraft_meaning`) : cinq domaines concrets pour le statut humain et la vitalité lorsque le travail rémunéré s'efface.
+	Advisor Chat & Settings (`Ctrl+J` / `Ctrl+,`): Local-first Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, and bundled `ubicraft-advisor` skill preprompt.	Chat conseiller et paramètres (`Ctrl+J` / `Ctrl+,`) : découverte locale prioritaire Ollama/LM Studio, BYOK Gemini/OpenAI-Compat/Anthropic et pré-invite intégrée de la compétence `ubicraft-advisor`.
+	Usage (GUI, CLI & MCP)	Utilisation (interface graphique, CLI et MCP)
+	In the window	Dans la fenêtre
+	1. Use the top menu bar (`File`, `Edit`, `View`, `Scenarios`, `Window`, `Help`) or press `Ctrl+Shift+P` (`Ctrl+K`) to open the Command Palette and jump to any view or preset.	1. Utilisez la barre de menus supérieure (`Fichier`, `Édition`, `Affichage`, `Scénarios`, `Fenêtre`, `Aide`) ou appuyez sur `Ctrl+Shift+P` (`Ctrl+K`) pour ouvrir la palette de commandes et accéder à n'importe quelle vue ou préréglage.
+	2. Adjust zoom at any time with `Ctrl+Mouse Wheel`, `View -> Zoom In (Ctrl+=)`, `View -> Zoom Out (Ctrl+-)`, or `View -> Reset Zoom 100% (Ctrl+0)`.	2. Ajustez le zoom à tout moment avec `Ctrl+Molette`, `Affichage -> Zoom avant (Ctrl+=)`, `Affichage -> Zoom arrière (Ctrl+-)` ou `Affichage -> Réinitialiser le zoom à 100 % (Ctrl+0)`.
+	3. Toggle Light/Dark mode via `View -> Interface Theme` or `Edit -> Preferences (Ctrl+,) -> Appearance and Skins`.	3. Basculez entre le mode clair et sombre via `Affichage -> Thème de l'interface` ou `Édition -> Préférences (Ctrl+,) -> Apparence et thèmes`.
+	On the command line	En ligne de commande
+	Expected smoke-test output:	Sortie attendue du test de fumée :
+	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...`	`ubicraft smoke-test OK: v0.1.0 | 7 pre-AI utopias | 5 sci-fi | 5 meaning pillars | 6 presets | ...` (sortie console attendue)
+	For agents (MCP)	Pour les agents (MCP)
+	Start the JSON-RPC 2.0 stdio server via `.\start.ps1 -Mcp` (or `cargo run -p ubicraft-mcp`) and send:	Démarrez le serveur stdio JSON-RPC 2.0 via `.\start.ps1 -Mcp` (ou `cargo run -p ubicraft-mcp`) et envoyez :
+	The server responds with structured JSON containing the India and Nigeria case studies, and also serves `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read`, and `ubicraft_skill_read`.	Le serveur répond avec un JSON structuré contenant les études de cas de l'Inde et du Nigéria, et expose également `skill://ubicraft-advisor/SKILL.md` via `resources/list`, `resources/read` et `ubicraft_skill_read`.
+	Tips & Tricks	Trucs et astuces
+	1. Press `Ctrl+Shift+P` or `Ctrl+K` to open the Command Palette and execute any scenario preset, view switch, theme change, or help tab without touching the mouse.	1. Appuyez sur `Ctrl+Shift+P` ou `Ctrl+K` pour ouvrir la palette de commandes et exécuter tout préréglage, changement de vue, de thème ou d'onglet d'aide sans toucher la souris.
+	2. Press `F1` or `Ctrl+/` to open the filterable Keyboard Shortcuts reference at any time.	2. Appuyez sur `F1` ou `Ctrl+/` pour ouvrir à tout moment l'aide-mémoire filtrable des raccourcis clavier.
+	3. Compare inflation cleanly: Switch between *Stealth NIT (West)* and *Deficit Top-Up Trap* while watching the red `Inflation (x10)` curve to see why wage-replacement UBI behaves differently from stacked top-ups.	3. Comparez proprement l'inflation : basculez entre *NIT furtif (Occident)* et *Piège de l'ajout déficitaire* en observant la courbe rouge `Inflation (x10)` pour voir pourquoi l'UBI de remplacement salarial se comporte différemment des ajouts cumulés.
+	4. Use `View Prompt` in the Advisor Chat dock before sending a question to inspect the exact bundled skill and live simulator metrics sent to your model.	4. Utilisez `View Prompt` dans le panneau du chat conseiller avant d'envoyer une question pour inspecter la compétence intégrée exacte et les métriques en direct du simulateur transmises à votre modèle.
+	5. Run with zero API keys via Agentic DE Coop: Open `Edit -> Preferences -> Agentic DE Coop (MCP)` to wire `ubicraft-mcp` directly into Antigravity, Claude, or Cursor.	5. Exécutez sans aucune clé API via Agentic DE Coop : ouvrez `Édition -> Préférences -> Agentic DE Coop (MCP)` pour connecter `ubicraft-mcp` directement à Antigravity, Claude ou Cursor.
+	6. Hide the left navigation rail (`Ctrl+B`) when presenting the 15-year chart on smaller screens; every view stays reachable from the `Window` menu.	6. Masquez le panneau de navigation gauche (`Ctrl+B`) lors de la présentation du graphique sur 15 ans sur de petits écrans ; chaque vue reste accessible depuis le menu `Fenêtre`.
+	Common Pitfalls & Safety	Pièges courants et sécurité
+	Speculative model, not financial or legal advice: Every 2026-2041 trajectory in `ubicraft` is an educational macroeconomic thought experiment. Do not use simulator outputs for investment, tax, or policy compliance decisions.	Modèle spéculatif, pas un conseil financier ou juridique : chaque trajectoire 2026-2041 dans `ubicraft` est une expérience de pensée macroéconomique pédagogique. N'utilisez pas les sorties du simulateur pour des décisions d'investissement, fiscales ou de conformité réglementaire.
+	Physical supply bottlenecks still matter: Even when robot-funded wage-replacement UBI adds zero demand-pull inflation, low physical supply elasticity in urban housing, grid energy, or healthcare can still drive localized price spikes. Lower the Physical Supply Elasticity slider to stress-test this.	Les goulots d'étranglement physiques restent décisifs : même lorsque l'UBI de remplacement salarial financé par la robotique n'ajoute aucune inflation par la demande, une faible élasticité de l'offre physique en logement urbain, énergie réseau ou santé peut encore provoquer des pics de prix localisés. Abaissez le curseur Élasticité de l'offre physique pour tester ce scénario.
+	Cloud LLM data privacy: Local Ollama and LM Studio chats never leave your machine. Switching to a cloud provider (Gemini, OpenAI-Compat, Anthropic) displays an amber privacy banner because your prompt and simulator summary are sent to that provider. API keys are never written to chat transcripts.	Confidentialité des données LLM cloud : les échanges locaux avec Ollama et LM Studio ne quittent jamais votre machine. Passer à un fournisseur cloud (Gemini, OpenAI-Compat, Anthropic) affiche un bandeau d'avertissement ambre car votre requête et le résumé du simulateur sont envoyés à ce fournisseur. Les clés API ne sont jamais enregistrées dans les transcriptions de chat.
+	Unreviewed machine translations: The German (`de`) catalog is currently marked `machine, unreviewed` in `docs/i18n.md` until human review is completed.	Traductions automatiques non relues : le catalogue allemand (`de`) est actuellement marqué `machine, unreviewed` dans `docs/i18n.md` en attendant une relecture humaine.
+	Planned Extensions	Extensions prévues
+	Tracked in [PRD.md](PRD.md) section 5 and [docs/gaps.md](docs/gaps.md):	Suivi dans [PRD.md](PRD.md) section 5 et [docs/gaps.md](docs/gaps.md) :
+	Tier 2 (Planned): Multi-round native tool calling inside the in-app Advisor Chat with explicit write confirmation cards.	Niveau 2 (prévu) : appels d'outils natifs multi-tours dans le chat conseiller intégré avec cartes explicites de confirmation d'écriture.
+	Tier 2 (Planned): Full 11-palette `craft-biz-ui` skin integration once fleet sibling dependency pinning (S15) is finalized.	Niveau 2 (prévu) : intégration complète des 11 palettes `craft-biz-ui` une fois l'épinglage des dépendances sœurs de la flotte (S15) finalisé.
+	Tier 2 (Planned): Sensitivity heatmaps (2D displacement vs. elasticity grid) and >= 50 workspace tests for release candidate sign-off.	Niveau 2 (prévu) : cartes thermiques de sensibilité (grille 2D remplacement vs élasticité) et >= 50 tests d'espace de travail pour la validation de la version candidate.
+	Other Crafts	Autres ateliers Craft
+	`ubicraft` is a standalone pure-Rust ArtCraft workbench and does not depend on sibling repos at build time so fresh-clone CI stays green. Complementary crafts in the fleet:	`ubicraft` est un atelier bureautique ArtCraft autonome en pur Rust et ne dépend pas de dépôts frères à la compilation afin que la CI sur clone vierge reste verte. Ateliers complémentaires de la flotte :
+	`buchcraft` / `moneycraft`: Practical present-day accounting and personal finance (whereas `ubicraft` models the speculative 15-year post-work transition).	`buchcraft` / `moneycraft` : comptabilité pratique actuelle et finances personnelles (tandis qu'`ubicraft` modélise la transition spéculative post-travail sur 15 ans).
+	`devcraft`: Fleet orchestration and repo status across `*craft*` apps via MCP.	`devcraft` : orchestration de la flotte et statut des dépôts sur les applications `*craft*` via MCP.
+	`kittycraft` / `puppycraft` / `travelcraft`: Sibling domain-advisor crafts sharing the `CRAFT_SKILLS_AND_CHAT_STANDARD` LLM discovery and skill-preprompt architecture.	`kittycraft` / `puppycraft` / `travelcraft` : ateliers frères conseillers de domaine partageant la découverte LLM et l'architecture de pré-invite par compétence `CRAFT_SKILLS_AND_CHAT_STANDARD`.
