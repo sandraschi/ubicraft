@@ -1,0 +1,129 @@
+@id	language.name	한국어
+@id	ubicraft.simulate	15년 UBI/UHI 시뮬레이터 실행
+@id	ubicraft.utopias	유토피아와 SF 비교
+@id	ubicraft.policies	서구 vs. 중국(PRC) 도입 비교
+@id	ubicraft.objections	반론과 역사적 사례 분석
+@id	ubicraft.meaning	탈노동 의미 기둥 탐색
+@id	ubicraft.presets	15년 시나리오 프리셋 목록
+@id	ubicraft.global_south	글로벌 사우스 분석 (인도·나이지리아)
+@id	ubicraft.skill_read	내장 어드바이저 스킬 읽기
+@id	ubicraft.status	ubicraft 상태 표시
+@id	ui.app.title	ubicraft -- p(utopia) 워크벤치
+@id	ui.app.tagline	저렴한 로봇 풍요, UBI/UHI, 탈노동 사회를 탐구하는 15년 예측 워크벤치.
+@id	ui.nav.welcome	시작하기
+@id	ui.nav.simulator	15년 시뮬레이터
+@id	ui.nav.utopias	유토피아와 SF
+@id	ui.nav.policies	서구 vs. 중국
+@id	ui.nav.global_south	글로벌 사우스
+@id	ui.nav.objections	반론과 역사적 사례
+@id	ui.nav.meaning	탈노동 의미 연구실
+@id	ui.nav.settings	설정
+@id	ui.nav.help	도움말
+@id	ui.theme.light	라이트 테마
+@id	ui.theme.dark	다크 테마
+@id	ui.welcome.card1	15년 시뮬레이터 실행
+@id	ui.welcome.card2	유토피아와 SF 비교
+@id	ui.welcome.card3	글로벌 사우스 탐색
+@id	ui.welcome.show_startup	시작 시 환영 화면 표시
+@id	ui.sim.heading	15년 UBI 및 UHI 전환 시뮬레이터 (2026-2041)
+@id	ui.sim.presets	프리셋:
+@id	ui.sim.displacement	로봇·AI 노동 대체율 (%)
+@id	ui.sim.bot_cost_drop	연간 로봇 비용 하락률 (%)
+@id	ui.sim.elasticity	물리적 공급 탄력성 (%)
+@id	ui.sim.mode_replace	임금 대체형
+@id	ui.sim.mode_topup	임금 추가형
+@id	ui.sim.funding_robot	로봇·연산세
+@id	ui.sim.funding_vat	광범위 부가가치세
+@id	ui.sim.funding_soe	국부펀드·공기업 배당
+@id	ui.sim.funding_deficit	적자 재정
+@id	ui.sim.export_md	Markdown 브리프 내보내기
+@id	ui.sim.export_json	JSON 브리프 내보내기
+@id	ui.sim.hide_export	내보내기 숨기기
+@id	ui.chart.abundance	풍요 지수
+@id	ui.chart.pp	구매력 지수
+@id	ui.chart.displacement	대체율 (%)
+@id	ui.chart.inflation	인플레이션 (x10)
+@id	ui.utopias.heading	AI 이전 유토피아 vs. SF 탈노동 균형
+@id	ui.utopias.pre_ai	AI 이전 유토피아 (로봇 미예측)
+@id	ui.utopias.scifi	SF 탈노동 균형
+@id	ui.policies.heading	도입 메커니즘: 서구 vs. 중국 & 머스크 UHI
+@id	ui.gs.heading	글로벌 사우스: 도약인가 소외인가? (인도·나이지리아)
+@id	ui.gs.subtitle	극심한 빈곤, 낮은 초기 p(hope), 저렴한 중국산 태양광·배터리·전자기기 요인.
+@id	ui.objections.heading	반론과 역사적 유한계급 사례
+@id	ui.meaning.heading	탈노동 의미 및 시민 설계 연구실
+@id	ui.help.heading	ubicraft 도움말
+@id	ui.help.tab_overview	개요
+@id	ui.help.tab_skills	내장 스킬
+@id	ui.help.tab_about	정보
+@id	ui.chat.toggle	채팅 (Ctrl+J)
+@id	ui.chat.title	어드바이저 채팅
+@id	ui.chat.view_prompt	프롬프트 보기
+@id	ui.chat.clear	지우기
+@id	ui.chat.retry	다시 시도
+@id	ui.chat.you	나
+@id	ui.chat.advisor	ubicraft 어드바이저
+@id	ui.chat.thinking	생각 중...
+@id	ui.chat.send	전송
+@id	ui.chat.placeholder	UBI, UHI, 중국 vs 서구, 유토피아에 대해 질문하세요...
+@id	ui.settings.heading	설정 (Ctrl+,)
+@id	ui.settings.appearance	외관 및 스킨
+@id	ui.settings.llm	LLM 및 설정
+@id	ui.settings.mcp	Agentic DE 연동 (MCP)
+@id	ui.settings.reset	데이터 및 초기화
+@id	ui.settings.zoom	UI 확대/축소
+@id	ui.settings.clear_demo	데모 데이터 초기화
+@id	ui.settings.discovery	로컬 LLM 실시간 탐색
+@id	ui.settings.scan	지금 스캔
+@id	ui.settings.base_url	기본 URL:
+@id	ui.settings.model	모델:
+@id	ui.settings.api_key	API 키 (BYOK):
+@id	ui.settings.tools	어드바이저 도구 활성화
+@id	ui.settings.transcripts	JSONL 대화 기록 저장
+@id	ui.settings.test_conn	연결 테스트
+@id	ui.settings.save	설정 저장
+@id	menu.file	파일
+@id	menu.file.new	새 시나리오 / 초기화 (Ctrl+N)
+@id	menu.file.export_md	Markdown 브리프 내보내기 (Ctrl+E)
+@id	menu.file.export_json	JSON 브리프 내보내기
+@id	menu.file.quit	종료 (Ctrl+Q)
+@id	menu.edit	편집
+@id	menu.edit.llm	LLM 및 채팅 설정...
+@id	menu.edit.prefs	환경설정... (Ctrl+,)
+@id	menu.view	보기
+@id	menu.view.zoom_in	확대 (Ctrl+=)
+@id	menu.view.zoom_out	축소 (Ctrl+-)
+@id	menu.view.zoom_reset	100%로 초기화 (Ctrl+0)
+@id	menu.view.nav_rail	탐색 패널 표시 (Ctrl+B)
+@id	menu.view.theme	인터페이스 테마
+@id	menu.scenarios	시나리오
+@id	menu.window	창
+@id	menu.window.reset	레이아웃 초기화
+@id	menu.help	도움말
+@id	menu.help.palette	명령 팔레트... (Ctrl+Shift+P)
+@id	menu.help.shortcuts	키보드 단축키... (F1)
+@id	menu.help.getting_started	시작 안내...
+@id	menu.help.usage	사용법 (GUI, CLI 및 MCP)...
+@id	menu.help.tips	팁과 요령...
+@id	menu.help.pitfalls	주의사항 및 안전...
+@id	menu.help.planned	향후 계획...
+@id	menu.help.skills	내장 스킬...
+@id	menu.help.docs	프로젝트 문서...
+@id	menu.help.licenses	라이선스 및 고지...
+@id	menu.help.about	ubicraft 정보
+@id	ui.badge.safe_rust	Safe Rust (0 unsafe)
+@id	ui.help.center_title	ubicraft 도움말 센터
+@id	ui.help.copy	복사
+@id	ui.help.tab_get_started	시작 안내
+@id	ui.help.tab_functions	기능
+@id	ui.help.tab_usage	사용법 (GUI, CLI & MCP)
+@id	ui.help.tab_tips	팁과 요령
+@id	ui.help.tab_pitfalls	주의사항 및 안전
+@id	ui.help.tab_planned	향후 계획
+@id	ui.help.tab_other_crafts	다른 Craft 앱
+@id	ui.help.tab_docs	문서 및 파일
+@id	ui.help.palette_title	명령 팔레트
+@id	ui.help.palette_hint	화면, 프리셋 또는 동작 입력...
+@id	ui.help.shortcuts_title	키보드 단축키
+@id	ui.help.filter_hint	단축키 필터...
+@id	ui.help.licenses_title	라이선스 및 고지
+@id	ui.help.about_title	ubicraft 정보

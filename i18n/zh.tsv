@@ -1,0 +1,129 @@
+@id	language.name	中文
+@id	ubicraft.simulate	运行15年UBI/UHI模拟器
+@id	ubicraft.utopias	对比乌托邦与科幻作品
+@id	ubicraft.policies	对比西方与中国(PRC)推行机制
+@id	ubicraft.objections	检视反对意见与历史类比
+@id	ubicraft.meaning	探索后工作时代意义支柱
+@id	ubicraft.presets	列出15年情景预设
+@id	ubicraft.global_south	分析全球南方 (印度与尼日利亚)
+@id	ubicraft.skill_read	读取内置顾问技能
+@id	ubicraft.status	显示 ubicraft 状态
+@id	ui.app.title	ubicraft -- p(utopia) 工作台
+@id	ui.app.tagline	面向廉价机器人普及、UBI/UHI 与后工作时代的前瞻性15年工作台。
+@id	ui.nav.welcome	欢迎
+@id	ui.nav.simulator	15年模拟器
+@id	ui.nav.utopias	乌托邦与科幻
+@id	ui.nav.policies	西方 vs. 中国
+@id	ui.nav.global_south	全球南方
+@id	ui.nav.objections	反对意见与类比
+@id	ui.nav.meaning	后工作意义实验室
+@id	ui.nav.settings	设置
+@id	ui.nav.help	帮助
+@id	ui.theme.light	浅色主题
+@id	ui.theme.dark	深色主题
+@id	ui.welcome.card1	运行15年模拟器
+@id	ui.welcome.card2	对比乌托邦与科幻
+@id	ui.welcome.card3	探索全球南方
+@id	ui.welcome.show_startup	启动时显示欢迎页
+@id	ui.sim.heading	15年UBI与UHI转型模拟器 (2026-2041)
+@id	ui.sim.presets	预设:
+@id	ui.sim.displacement	机器人与AI劳动替代率 (%)
+@id	ui.sim.bot_cost_drop	机器人年成本下降率 (%)
+@id	ui.sim.elasticity	实体供给弹性 (%)
+@id	ui.sim.mode_replace	工资替代模式
+@id	ui.sim.mode_topup	工资叠加模式
+@id	ui.sim.funding_robot	机器人与算力税
+@id	ui.sim.funding_vat	广义增值税 (VAT)
+@id	ui.sim.funding_soe	主权基金或国企分红
+@id	ui.sim.funding_deficit	赤字融资
+@id	ui.sim.export_md	导出 Markdown 简报
+@id	ui.sim.export_json	导出 JSON 简报
+@id	ui.sim.hide_export	隐藏导出
+@id	ui.chart.abundance	丰裕指数
+@id	ui.chart.pp	购买力指数
+@id	ui.chart.displacement	替代率 (%)
+@id	ui.chart.inflation	通胀 (x10)
+@id	ui.utopias.heading	前AI乌托邦 vs. 科幻后工作均衡
+@id	ui.utopias.pre_ai	前AI乌托邦 (未预见机器人)
+@id	ui.utopias.scifi	科幻后工作均衡
+@id	ui.policies.heading	西方 vs. 中国推行机制与马斯克UHI
+@id	ui.gs.heading	全球南方: 跨越发展还是掉队? (印度与尼日利亚)
+@id	ui.gs.subtitle	极端贫困、较低的初始p(hope)与中国廉价光伏、电池和电子产品因素。
+@id	ui.objections.heading	反对意见与历史有闲阶级类比
+@id	ui.meaning.heading	后工作意义与公民设计实验室
+@id	ui.help.heading	ubicraft 帮助
+@id	ui.help.tab_overview	概览
+@id	ui.help.tab_skills	内置技能
+@id	ui.help.tab_about	关于
+@id	ui.chat.toggle	聊天 (Ctrl+J)
+@id	ui.chat.title	顾问聊天
+@id	ui.chat.view_prompt	查看提示词
+@id	ui.chat.clear	清空
+@id	ui.chat.retry	重试
+@id	ui.chat.you	你
+@id	ui.chat.advisor	ubicraft 顾问
+@id	ui.chat.thinking	思考中...
+@id	ui.chat.send	发送
+@id	ui.chat.placeholder	询问 UBI、UHI、中国vs西方或乌托邦...
+@id	ui.settings.heading	设置 (Ctrl+,)
+@id	ui.settings.appearance	外观与皮肤
+@id	ui.settings.llm	LLM 与设置
+@id	ui.settings.mcp	Agentic DE 协作 (MCP)
+@id	ui.settings.reset	数据与重置
+@id	ui.settings.zoom	界面缩放
+@id	ui.settings.clear_demo	清除演示数据 / 重新开始
+@id	ui.settings.discovery	本地实时模型发现
+@id	ui.settings.scan	立即扫描
+@id	ui.settings.base_url	基础 URL:
+@id	ui.settings.model	模型:
+@id	ui.settings.api_key	API 密钥 (BYOK):
+@id	ui.settings.tools	启用顾问工具
+@id	ui.settings.transcripts	保存 JSONL 对话记录
+@id	ui.settings.test_conn	测试连接
+@id	ui.settings.save	保存设置
+@id	menu.file	文件
+@id	menu.file.new	新建 / 重置情景 (Ctrl+N)
+@id	menu.file.export_md	导出 Markdown 简报 (Ctrl+E)
+@id	menu.file.export_json	导出 JSON 简报
+@id	menu.file.quit	退出 (Ctrl+Q)
+@id	menu.edit	编辑
+@id	menu.edit.llm	LLM 与聊天设置...
+@id	menu.edit.prefs	首选项... (Ctrl+,)
+@id	menu.view	视图
+@id	menu.view.zoom_in	放大 (Ctrl+=)
+@id	menu.view.zoom_out	缩小 (Ctrl+-)
+@id	menu.view.zoom_reset	重置缩放 100% (Ctrl+0)
+@id	menu.view.nav_rail	显示导航栏 (Ctrl+B)
+@id	menu.view.theme	界面主题
+@id	menu.scenarios	情景预设
+@id	menu.window	窗口
+@id	menu.window.reset	重置面板布局
+@id	menu.help	帮助
+@id	menu.help.palette	命令面板... (Ctrl+Shift+P)
+@id	menu.help.shortcuts	快捷键... (F1)
+@id	menu.help.getting_started	快速入门...
+@id	menu.help.usage	使用说明 (GUI, CLI & MCP)...
+@id	menu.help.tips	技巧与窍门...
+@id	menu.help.pitfalls	常见陷阱与安全...
+@id	menu.help.planned	后续扩展计划...
+@id	menu.help.skills	内置技能...
+@id	menu.help.docs	项目文档...
+@id	menu.help.licenses	许可证与声明...
+@id	menu.help.about	关于 ubicraft
+@id	ui.badge.safe_rust	Safe Rust (0 unsafe)
+@id	ui.help.center_title	ubicraft 帮助中心
+@id	ui.help.copy	复制
+@id	ui.help.tab_get_started	快速入门
+@id	ui.help.tab_functions	功能
+@id	ui.help.tab_usage	使用说明 (GUI, CLI & MCP)
+@id	ui.help.tab_tips	技巧与窍门
+@id	ui.help.tab_pitfalls	陷阱与安全
+@id	ui.help.tab_planned	扩展计划
+@id	ui.help.tab_other_crafts	其他 Craft 应用
+@id	ui.help.tab_docs	文档与文件
+@id	ui.help.palette_title	命令面板
+@id	ui.help.palette_hint	输入视图、预设或操作...
+@id	ui.help.shortcuts_title	快捷键
+@id	ui.help.filter_hint	筛选快捷键...
+@id	ui.help.licenses_title	许可证与声明
+@id	ui.help.about_title	关于 ubicraft

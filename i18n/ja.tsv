@@ -1,0 +1,129 @@
+@id	language.name	日本語
+@id	ubicraft.simulate	15年UBI/UHIシミュレーターを実行
+@id	ubicraft.utopias	ユートピアとSFを比較
+@id	ubicraft.policies	西側と中国(PRC)の導入方式を比較
+@id	ubicraft.objections	反論と歴史的類例を検証
+@id	ubicraft.meaning	ポスト労働の意味の柱を探索
+@id	ubicraft.presets	15年シナリオプリセット一覧
+@id	ubicraft.global_south	グローバルサウス分析 (インド・ナイジェリア)
+@id	ubicraft.skill_read	内蔵アドバイザースキルを読む
+@id	ubicraft.status	ubicraftステータスを表示
+@id	ui.app.title	ubicraft -- p(utopia) ワークベンチ
+@id	ui.app.tagline	安価なロボットの普及、UBI/UHI、ポスト労働社会を探る15年予測ワークベンチ。
+@id	ui.nav.welcome	ようこそ
+@id	ui.nav.simulator	15年シミュレーター
+@id	ui.nav.utopias	ユートピアとSF
+@id	ui.nav.policies	西側 vs. 中国
+@id	ui.nav.global_south	グローバルサウス
+@id	ui.nav.objections	反論と歴史的類例
+@id	ui.nav.meaning	ポスト労働の意味ラボ
+@id	ui.nav.settings	設定
+@id	ui.nav.help	ヘルプ
+@id	ui.theme.light	ライトテーマ
+@id	ui.theme.dark	ダークテーマ
+@id	ui.welcome.card1	15年シミュレーターを開く
+@id	ui.welcome.card2	ユートピアとSFを比較
+@id	ui.welcome.card3	グローバルサウスを探索
+@id	ui.welcome.show_startup	起動時にようこそ画面を表示
+@id	ui.sim.heading	15年UBI・UHI移行シミュレーター (2026-2041)
+@id	ui.sim.presets	プリセット:
+@id	ui.sim.displacement	ロボット・AIによる労働代替率 (%)
+@id	ui.sim.bot_cost_drop	ロボット年間コスト低下率 (%)
+@id	ui.sim.elasticity	物理的供給弾力性 (%)
+@id	ui.sim.mode_replace	賃金代替型
+@id	ui.sim.mode_topup	賃金上乗せ型
+@id	ui.sim.funding_robot	ロボット・計算資源税
+@id	ui.sim.funding_vat	広範な消費税 (VAT)
+@id	ui.sim.funding_soe	ソブリン・国営企業配当
+@id	ui.sim.funding_deficit	赤字財政
+@id	ui.sim.export_md	Markdownブリーフ出力
+@id	ui.sim.export_json	JSONブリーフ出力
+@id	ui.sim.hide_export	出力を隠す
+@id	ui.chart.abundance	豊かさ指数
+@id	ui.chart.pp	購買力指数
+@id	ui.chart.displacement	代替率 (%)
+@id	ui.chart.inflation	インフレ (x10)
+@id	ui.utopias.heading	AI以前のユートピア vs. SFポスト労働均衡
+@id	ui.utopias.pre_ai	AI以前のユートピア (ロボット未想定)
+@id	ui.utopias.scifi	SFポスト労働均衡
+@id	ui.policies.heading	導入メカニズム: 西側 vs. 中国 & マスクUHI
+@id	ui.gs.heading	グローバルサウス: 飛躍か取り残されか (インド・ナイジェリア)
+@id	ui.gs.subtitle	極度の貧困、低い初期p(hope)、安価な中国製太陽光・蓄電池・電子機器の要因。
+@id	ui.objections.heading	主な反論と歴史的余暇階級の類例
+@id	ui.meaning.heading	ポスト労働の意味・市民デザインラボ
+@id	ui.help.heading	ubicraft ヘルプ
+@id	ui.help.tab_overview	概要
+@id	ui.help.tab_skills	内蔵スキル
+@id	ui.help.tab_about	このアプリについて
+@id	ui.chat.toggle	チャット (Ctrl+J)
+@id	ui.chat.title	アドバイザーチャット
+@id	ui.chat.view_prompt	プロンプト表示
+@id	ui.chat.clear	クリア
+@id	ui.chat.retry	再試行
+@id	ui.chat.you	あなた
+@id	ui.chat.advisor	ubicraft アドバイザー
+@id	ui.chat.thinking	思考中...
+@id	ui.chat.send	送信
+@id	ui.chat.placeholder	UBI、UHI、中国vs西側、ユートピアについて質問...
+@id	ui.settings.heading	設定 (Ctrl+,)
+@id	ui.settings.appearance	外観とスキン
+@id	ui.settings.llm	LLMと設定
+@id	ui.settings.mcp	Agentic DE 連携 (MCP)
+@id	ui.settings.reset	データとリセット
+@id	ui.settings.zoom	UIズーム
+@id	ui.settings.clear_demo	デモデータをリセット
+@id	ui.settings.discovery	ローカルLLM自動検出
+@id	ui.settings.scan	今すぐスキャン
+@id	ui.settings.base_url	ベースURL:
+@id	ui.settings.model	モデル:
+@id	ui.settings.api_key	APIキー (BYOK):
+@id	ui.settings.tools	アドバイザーツールを有効化
+@id	ui.settings.transcripts	JSONL履歴を保存
+@id	ui.settings.test_conn	接続テスト
+@id	ui.settings.save	設定を保存
+@id	menu.file	ファイル
+@id	menu.file.new	新規 / シナリオリセット (Ctrl+N)
+@id	menu.file.export_md	Markdownブリーフ出力 (Ctrl+E)
+@id	menu.file.export_json	JSONブリーフ出力
+@id	menu.file.quit	終了 (Ctrl+Q)
+@id	menu.edit	編集
+@id	menu.edit.llm	LLM・チャット設定...
+@id	menu.edit.prefs	環境設定... (Ctrl+,)
+@id	menu.view	表示
+@id	menu.view.zoom_in	拡大 (Ctrl+=)
+@id	menu.view.zoom_out	縮小 (Ctrl+-)
+@id	menu.view.zoom_reset	ズームを100%に戻す (Ctrl+0)
+@id	menu.view.nav_rail	ナビゲーションバーを表示 (Ctrl+B)
+@id	menu.view.theme	インターフェーステーマ
+@id	menu.scenarios	シナリオ
+@id	menu.window	ウィンドウ
+@id	menu.window.reset	レイアウトをリセット
+@id	menu.help	ヘルプ
+@id	menu.help.palette	コマンドパレット... (Ctrl+Shift+P)
+@id	menu.help.shortcuts	キーボードショートカット... (F1)
+@id	menu.help.getting_started	はじめに...
+@id	menu.help.usage	使い方 (GUI, CLI & MCP)...
+@id	menu.help.tips	ヒントとコツ...
+@id	menu.help.pitfalls	注意点と安全性...
+@id	menu.help.planned	今後の拡張計画...
+@id	menu.help.skills	内蔵スキル...
+@id	menu.help.docs	プロジェクト文書...
+@id	menu.help.licenses	ライセンスと通知...
+@id	menu.help.about	ubicraft について
+@id	ui.badge.safe_rust	Safe Rust (0 unsafe)
+@id	ui.help.center_title	ubicraft ヘルプセンター
+@id	ui.help.copy	コピー
+@id	ui.help.tab_get_started	はじめに
+@id	ui.help.tab_functions	機能一覧
+@id	ui.help.tab_usage	使い方 (GUI, CLI & MCP)
+@id	ui.help.tab_tips	ヒントとコツ
+@id	ui.help.tab_pitfalls	注意点と安全性
+@id	ui.help.tab_planned	今後の計画
+@id	ui.help.tab_other_crafts	他のCraftアプリ
+@id	ui.help.tab_docs	文書・ドキュメント
+@id	ui.help.palette_title	コマンドパレット
+@id	ui.help.palette_hint	画面、プリセット、操作を検索...
+@id	ui.help.shortcuts_title	キーボードショートカット
+@id	ui.help.filter_hint	ショートカットを絞り込み...
+@id	ui.help.licenses_title	ライセンスと通知
+@id	ui.help.about_title	ubicraft について

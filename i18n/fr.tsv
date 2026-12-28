@@ -1,0 +1,129 @@
+@id	language.name	Français
+@id	ubicraft.simulate	Lancer le simulateur UBI/UHI 15 ans
+@id	ubicraft.utopias	Comparer utopies et science-fiction
+@id	ubicraft.policies	Comparer Occident et RPC
+@id	ubicraft.objections	Examiner objections et parallèles
+@id	ubicraft.meaning	Explorer le sens post-travail
+@id	ubicraft.presets	Lister les scénarios 15 ans
+@id	ubicraft.global_south	Analyser le Sud global (Inde et Nigeria)
+@id	ubicraft.skill_read	Lire les compétences intégrées
+@id	ubicraft.status	Afficher le statut ubicraft
+@id	ui.app.title	ubicraft -- Atelier p(utopia)
+@id	ui.app.tagline	Atelier spéculatif sur 15 ans pour l'abondance robotique, le RBU/UHI et la vie post-travail.
+@id	ui.nav.welcome	Accueil
+@id	ui.nav.simulator	Simulateur 15 ans
+@id	ui.nav.utopias	Utopies et Sci-Fi
+@id	ui.nav.policies	Occident vs. RPC
+@id	ui.nav.global_south	Sud global
+@id	ui.nav.objections	Objections et parallèles
+@id	ui.nav.meaning	Sens post-travail
+@id	ui.nav.settings	Paramètres
+@id	ui.nav.help	Aide
+@id	ui.theme.light	Thème clair
+@id	ui.theme.dark	Thème sombre
+@id	ui.welcome.card1	Lancer le simulateur 15 ans
+@id	ui.welcome.card2	Comparer utopies et Sci-Fi
+@id	ui.welcome.card3	Explorer le Sud global
+@id	ui.welcome.show_startup	Afficher l'accueil au démarrage
+@id	ui.sim.heading	Simulateur de transition RBU et UHI sur 15 ans (2026-2041)
+@id	ui.sim.presets	Préréglages :
+@id	ui.sim.displacement	Déplacement du travail par robots/IA (%)
+@id	ui.sim.bot_cost_drop	Baisse annuelle du coût des robots (%)
+@id	ui.sim.elasticity	Élasticité de l'offre physique (%)
+@id	ui.sim.mode_replace	Remplacement de salaire
+@id	ui.sim.mode_topup	Complément de salaire
+@id	ui.sim.funding_robot	Taxe robots et calcul
+@id	ui.sim.funding_vat	TVA élargie
+@id	ui.sim.funding_soe	Dividende souverain / SOE
+@id	ui.sim.funding_deficit	Financé par déficit
+@id	ui.sim.export_md	Exporter brief Markdown
+@id	ui.sim.export_json	Exporter brief JSON
+@id	ui.sim.hide_export	Masquer l'export
+@id	ui.chart.abundance	Indice d'abondance
+@id	ui.chart.pp	Pouvoir d'achat
+@id	ui.chart.displacement	Déplacement (%)
+@id	ui.chart.inflation	Inflation (x10)
+@id	ui.utopias.heading	Utopies pré-IA vs. équilibres post-travail Sci-Fi
+@id	ui.utopias.pre_ai	Utopies pré-IA (aucun robot prévu)
+@id	ui.utopias.scifi	Équilibres post-travail Sci-Fi
+@id	ui.policies.heading	Mécanismes Occident vs. RPC et UHI de Musk
+@id	ui.gs.heading	Sud global : essor ou décrochage ? (Inde et Nigeria)
+@id	ui.gs.subtitle	Pauvreté extrême, faible p(hope) initial et levier solaire/batteries/électronique de la RPC.
+@id	ui.objections.heading	Objections et parallèles historiques de classes de loisir
+@id	ui.meaning.heading	Laboratoire de sens post-travail et design civique
+@id	ui.help.heading	Aide ubicraft
+@id	ui.help.tab_overview	Aperçu
+@id	ui.help.tab_skills	Compétences intégrées
+@id	ui.help.tab_about	À propos
+@id	ui.chat.toggle	Chat (Ctrl+J)
+@id	ui.chat.title	Chat Conseiller
+@id	ui.chat.view_prompt	Voir le prompt
+@id	ui.chat.clear	Effacer
+@id	ui.chat.retry	Réessayer
+@id	ui.chat.you	Vous
+@id	ui.chat.advisor	Conseiller ubicraft
+@id	ui.chat.thinking	Réflexion...
+@id	ui.chat.send	Envoyer
+@id	ui.chat.placeholder	Posez une question sur RBU, UHI, RPC vs. Occident ou utopies...
+@id	ui.settings.heading	Paramètres (Ctrl+,)
+@id	ui.settings.appearance	Apparence et thèmes
+@id	ui.settings.llm	LLM et paramètres
+@id	ui.settings.mcp	Coop Agentic DE (MCP)
+@id	ui.settings.reset	Données et réinitialisation
+@id	ui.settings.zoom	Zoom UI
+@id	ui.settings.clear_demo	Effacer les données démo / Redémarrer
+@id	ui.settings.discovery	Découverte locale en direct
+@id	ui.settings.scan	Scanner maintenant
+@id	ui.settings.base_url	URL de base :
+@id	ui.settings.model	Modèle :
+@id	ui.settings.api_key	Clé API (BYOK) :
+@id	ui.settings.tools	Activer les outils du conseiller
+@id	ui.settings.transcripts	Enregistrer les transcriptions JSONL
+@id	ui.settings.test_conn	Tester la connexion
+@id	ui.settings.save	Enregistrer les paramètres
+@id	menu.file	Fichier
+@id	menu.file.new	Nouveau / Réinitialiser scénario (Ctrl+N)
+@id	menu.file.export_md	Exporter brief Markdown (Ctrl+E)
+@id	menu.file.export_json	Exporter brief JSON
+@id	menu.file.quit	Quitter (Ctrl+Q)
+@id	menu.edit	Édition
+@id	menu.edit.llm	Paramètres LLM et Chat...
+@id	menu.edit.prefs	Préférences... (Ctrl+,)
+@id	menu.view	Affichage
+@id	menu.view.zoom_in	Zoom avant (Ctrl+=)
+@id	menu.view.zoom_out	Zoom arrière (Ctrl+-)
+@id	menu.view.zoom_reset	Réinitialiser le zoom 100% (Ctrl+0)
+@id	menu.view.nav_rail	Afficher le panneau de navigation (Ctrl+B)
+@id	menu.view.theme	Thème d'interface
+@id	menu.scenarios	Scénarios
+@id	menu.window	Fenêtre
+@id	menu.window.reset	Réinitialiser la disposition
+@id	menu.help	Aide
+@id	menu.help.palette	Palette de commandes... (Ctrl+Shift+P)
+@id	menu.help.shortcuts	Raccourcis clavier... (F1)
+@id	menu.help.getting_started	Prise en main...
+@id	menu.help.usage	Utilisation (GUI, CLI et MCP)...
+@id	menu.help.tips	Conseils et astuces...
+@id	menu.help.pitfalls	Pièges courants et sécurité...
+@id	menu.help.planned	Extensions prévues...
+@id	menu.help.skills	Compétences intégrées...
+@id	menu.help.docs	Fichiers et documentation...
+@id	menu.help.licenses	Licences et mentions...
+@id	menu.help.about	À propos d'ubicraft
+@id	ui.badge.safe_rust	Safe Rust (0 unsafe)
+@id	ui.help.center_title	Centre d'aide ubicraft
+@id	ui.help.copy	Copier
+@id	ui.help.tab_get_started	Prise en main
+@id	ui.help.tab_functions	Fonctions
+@id	ui.help.tab_usage	Utilisation (GUI, CLI & MCP)
+@id	ui.help.tab_tips	Conseils & Astuces
+@id	ui.help.tab_pitfalls	Pièges & Sécurité
+@id	ui.help.tab_planned	Extensions prévues
+@id	ui.help.tab_other_crafts	Autres Crafts
+@id	ui.help.tab_docs	Fichiers & Docs
+@id	ui.help.palette_title	Palette de commandes
+@id	ui.help.palette_hint	Tapez une vue, un scénario ou une action...
+@id	ui.help.shortcuts_title	Raccourcis clavier
+@id	ui.help.filter_hint	Filtrer les raccourcis...
+@id	ui.help.licenses_title	Licences et mentions
+@id	ui.help.about_title	À propos d'ubicraft
