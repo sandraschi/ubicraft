@@ -8,6 +8,7 @@ authors.workspace = true
 [dependencies]
 ubicraft-core = { path = "../ubicraft-core" }
 craft-i18n.workspace = true
+craft-biz-ui.workspace = true
 eframe.workspace = true
 egui.workspace = true
 clap.workspace = true

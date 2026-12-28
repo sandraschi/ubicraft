@@ -9,6 +9,8 @@ mod settings_view;
 
 use chat_dock::ChatDockState;
 use clap::Parser;
+use craft_biz_ui::i18n::{locale_selector, LocaleState};
+use craft_biz_ui::skins::{self, SkinId, SkinState};
 use craft_i18n::Lang;
 use eframe::egui::{self, FontFamily, FontId, TextStyle};
 use help_center::{HelpCenterTab, HelpModalsState, PaletteAction};
@@ -61,8 +63,9 @@ impl ActiveView {
 
 struct UbiCraftApp {
     view: ActiveView,
+    locale: LocaleState,
     lang: Lang,
-    dark_mode: bool,
+    skin: SkinState,
     show_nav_rail: bool,
     zoom_factor: f32,
     show_welcome_on_startup: bool,
@@ -75,10 +78,13 @@ struct UbiCraftApp {
 
 impl Default for UbiCraftApp {
     fn default() -> Self {
+        let locale = LocaleState::load("ubicraft");
+        let lang = i18n::lang_for_code(locale.locale.code());
         Self {
             view: ActiveView::Welcome,
-            lang: i18n::lang_for_code("en"),
-            dark_mode: true,
+            locale,
+            lang,
+            skin: SkinState::load("ubicraft"),
             show_nav_rail: true,
             zoom_factor: 1.0,
             show_welcome_on_startup: true,
@@ -156,16 +162,8 @@ impl UbiCraftApp {
         // Preserve OS native HiDPI scaling by using set_zoom_factor (NEVER set_pixels_per_point).
         ctx.set_zoom_factor(self.zoom_factor);
 
-        let mut visuals = if self.dark_mode {
-            egui::Visuals::dark()
-        } else {
-            egui::Visuals::light()
-        };
-        if !self.dark_mode {
-            // High-contrast dark ink on light paper (never light grey on white)
-            visuals.override_text_color = Some(egui::Color32::from_rgb(20, 24, 32));
-        }
-        ctx.set_visuals(visuals);
+        // Apply full 11-palette craft-biz-ui cockpit skin
+        self.skin.apply_to_ctx(ctx);
 
         ctx.all_styles_mut(|style| {
             style.text_styles.insert(
@@ -210,7 +208,14 @@ impl UbiCraftApp {
                 }
             }
             PaletteAction::ToggleChat => self.chat.open = !self.chat.open,
-            PaletteAction::ToggleTheme => self.dark_mode = !self.dark_mode,
+            PaletteAction::ToggleTheme => {
+                if !self.skin.palette().is_light {
+                    self.skin.skin = SkinId::DaylightStudio;
+                } else {
+                    self.skin.skin = self.skin.last_dark;
+                }
+                self.skin.save();
+            }
             PaletteAction::ToggleNavRail => self.show_nav_rail = !self.show_nav_rail,
             PaletteAction::ZoomIn => self.zoom_factor = (self.zoom_factor * 1.1).clamp(0.80, 2.25),
             PaletteAction::ZoomOut => self.zoom_factor = (self.zoom_factor / 1.1).clamp(0.80, 2.25),
@@ -306,11 +311,13 @@ impl UbiCraftApp {
                 }
                 ui.menu_button(i18n::tr(lang, "menu.view.theme"), |ui| {
                     if ui.button(i18n::tr(lang, "ui.theme.dark")).clicked() {
-                        self.dark_mode = true;
+                        self.skin.skin = self.skin.last_dark;
+                        self.skin.save();
                         ui.close();
                     }
                     if ui.button(i18n::tr(lang, "ui.theme.light")).clicked() {
-                        self.dark_mode = false;
+                        self.skin.skin = SkinId::DaylightStudio;
+                        self.skin.save();
                         ui.close();
                     }
                 });
@@ -400,22 +407,13 @@ impl UbiCraftApp {
                 }
             });
 
-            // Right-aligned status + quick toggles
+            // Right-aligned status + 11-palette skin toolbar + 7-locale selector
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.small_button("DE").clicked() {
-                    self.lang = i18n::lang_for_code("de");
+                if locale_selector(ui, "ubicraft_top_lang", &mut self.locale.locale) {
+                    self.locale.save();
+                    self.lang = i18n::lang_for_code(self.locale.locale.code());
                 }
-                if ui.small_button("EN").clicked() {
-                    self.lang = i18n::lang_for_code("en");
-                }
-                let theme_key = if self.dark_mode {
-                    "ui.theme.light"
-                } else {
-                    "ui.theme.dark"
-                };
-                if ui.small_button(i18n::tr(lang, theme_key)).clicked() {
-                    self.dark_mode = !self.dark_mode;
-                }
+                skins::skin_toolbar_controls(ui, &mut self.skin);
                 ui.small(format!(
                     "{} | {:.0}%",
                     i18n::tr(lang, "ui.badge.safe_rust"),
@@ -548,7 +546,7 @@ impl UbiCraftApp {
         ui.label(&report.summary);
         ui.add_space(6.0);
 
-        charts::render_transition_chart(ui, &report, lang, self.dark_mode);
+        charts::render_transition_chart(ui, &report, lang, !self.skin.palette().is_light);
         ui.add_space(6.0);
 
         ui.horizontal(|ui| {
@@ -783,23 +781,45 @@ impl eframe::App for UbiCraftApp {
         }
 
         let mut reset_requested = false;
-        egui::CentralPanel::default().show(ui, |ui| match self.view {
-            ActiveView::Welcome => self.render_welcome(ui),
-            ActiveView::Simulator => self.render_simulator(ui),
-            ActiveView::Utopias => self.render_utopias(ui),
-            ActiveView::Policies => self.render_policies(ui),
-            ActiveView::GlobalSouth => self.render_global_south(ui),
-            ActiveView::Objections => self.render_objections(ui),
-            ActiveView::Meaning => self.render_meaning(ui),
-            ActiveView::Settings => self.settings.render(
-                ui,
-                &mut self.chat.cfg,
-                &mut self.dark_mode,
-                &mut self.zoom_factor,
-                &mut self.lang,
-                &mut reset_requested,
-            ),
-        });
+        let skin_palette = self.skin.palette();
+        let backdrop_style = self.skin.backdrop;
+        let backdrop_intensity = self.skin.backdrop_intensity;
+        let backdrop_time = if self.skin.animate_backdrop && backdrop_style.animated() {
+            ctx.request_repaint();
+            ctx.input(|i| i.time as f32)
+        } else {
+            skins::FROZEN_BACKDROP_TIME
+        };
+        egui::CentralPanel::default()
+            .frame(egui::Frame::NONE.inner_margin(12.0))
+            .show(ui, |ui| {
+                skins::paint_backdrop(
+                    ui,
+                    &skin_palette,
+                    backdrop_style,
+                    backdrop_time,
+                    0.5,
+                    backdrop_intensity,
+                );
+                match self.view {
+                    ActiveView::Welcome => self.render_welcome(ui),
+                    ActiveView::Simulator => self.render_simulator(ui),
+                    ActiveView::Utopias => self.render_utopias(ui),
+                    ActiveView::Policies => self.render_policies(ui),
+                    ActiveView::GlobalSouth => self.render_global_south(ui),
+                    ActiveView::Objections => self.render_objections(ui),
+                    ActiveView::Meaning => self.render_meaning(ui),
+                    ActiveView::Settings => self.settings.render(
+                        ui,
+                        &mut self.chat.cfg,
+                        &mut self.skin,
+                        &mut self.zoom_factor,
+                        &mut self.locale,
+                        &mut self.lang,
+                        &mut reset_requested,
+                    ),
+                }
+            });
 
         if reset_requested {
             self.sim_config = SimulationConfig::default();
@@ -871,6 +891,9 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "ubicraft -- p(utopia) Workbench",
         options,
-        Box::new(|_cc| Ok(Box::new(UbiCraftApp::default()))),
+        Box::new(|cc| {
+            craft_biz_ui::theme::install_fonts(&cc.egui_ctx);
+            Ok(Box::new(UbiCraftApp::default()))
+        }),
     )
 }

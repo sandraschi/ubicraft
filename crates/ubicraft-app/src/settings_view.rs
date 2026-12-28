@@ -2,6 +2,8 @@
 //! `PRD.md` section 4.5 and `CRAFT_SKILLS_AND_CHAT_STANDARD.md` section 3.9.
 
 use crate::i18n;
+use craft_biz_ui::i18n::{locale_selector, LocaleState};
+use craft_biz_ui::skins::{self, SkinState};
 use craft_i18n::Lang;
 use eframe::egui::{self, Color32, ScrollArea, TextEdit};
 use std::sync::mpsc::{self, Receiver};
@@ -18,41 +20,8 @@ pub enum SettingsSection {
     DataReset,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum SkinPreset {
-    PUtopiaDawn,
-    SolarpunkSlate,
-    ArchivePaper,
-    MidnightOrbit,
-}
-
-impl SkinPreset {
-    pub const ALL: [Self; 4] = [
-        Self::PUtopiaDawn,
-        Self::SolarpunkSlate,
-        Self::ArchivePaper,
-        Self::MidnightOrbit,
-    ];
-
-    #[must_use]
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::PUtopiaDawn => "p(utopia) Dawn",
-            Self::SolarpunkSlate => "Solarpunk Slate",
-            Self::ArchivePaper => "Archive Paper (Light)",
-            Self::MidnightOrbit => "Midnight Orbit (Dark)",
-        }
-    }
-
-    #[must_use]
-    pub fn is_dark(self) -> bool {
-        !matches!(self, Self::ArchivePaper)
-    }
-}
-
 pub struct SettingsState {
     pub section: SettingsSection,
-    pub skin: SkinPreset,
     pub discovery: Option<LocalDiscoveryReport>,
     pub discovering: bool,
     pub testing: bool,
@@ -65,7 +34,6 @@ impl Default for SettingsState {
     fn default() -> Self {
         let mut s = Self {
             section: SettingsSection::Appearance,
-            skin: SkinPreset::PUtopiaDawn,
             discovery: None,
             discovering: false,
             testing: false,
@@ -124,8 +92,9 @@ impl SettingsState {
         &mut self,
         ui: &mut egui::Ui,
         llm_cfg: &mut LlmConfig,
-        dark_mode: &mut bool,
+        skin: &mut SkinState,
         zoom_factor: &mut f32,
+        locale: &mut LocaleState,
         lang: &mut Lang,
         reset_requested: &mut bool,
     ) {
@@ -163,31 +132,17 @@ impl SettingsState {
             // Right detail pane
             ScrollArea::vertical().show(&mut cols[1], |ui| match self.section {
                 SettingsSection::Appearance => {
-                    ui.strong(i18n::tr(cur_lang, "ui.settings.appearance"));
-                    ui.add_space(6.0);
-                    for preset in SkinPreset::ALL {
-                        if ui
-                            .selectable_value(&mut self.skin, preset, preset.label())
-                            .clicked()
-                        {
-                            *dark_mode = preset.is_dark();
-                        }
-                    }
-                    ui.add_space(8.0);
+                    skins::skin_settings_card(ui, skin);
+                    ui.add_space(10.0);
                     ui.add(
-                        egui::Slider::new(zoom_factor, 0.75..=2.0)
+                        egui::Slider::new(zoom_factor, 0.80..=2.25)
                             .text(i18n::tr(cur_lang, "ui.settings.zoom")),
                     );
-                    ui.horizontal(|ui| {
-                        let en_lang = i18n::lang_for_code("en");
-                        let de_lang = i18n::lang_for_code("de");
-                        if ui.button(i18n::tr(en_lang, "language.name")).clicked() {
-                            *lang = en_lang;
-                        }
-                        if ui.button(i18n::tr(de_lang, "language.name")).clicked() {
-                            *lang = de_lang;
-                        }
-                    });
+                    ui.add_space(8.0);
+                    if locale_selector(ui, "ubicraft_settings_lang", &mut locale.locale) {
+                        locale.save();
+                        *lang = i18n::lang_for_code(locale.locale.code());
+                    }
                 }
                 SettingsSection::Llm => {
                     self.render_llm_section(ui, llm_cfg, cur_lang);
