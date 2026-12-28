@@ -10,7 +10,7 @@ mod settings_view;
 use chat_dock::ChatDockState;
 use clap::Parser;
 use craft_biz_ui::i18n::{locale_selector, LocaleState};
-use craft_biz_ui::skins::{self, SkinId, SkinState};
+use craft_biz_ui::skins::{self, SkinId, SkinPalette, SkinState};
 use craft_i18n::Lang;
 use eframe::egui::{self, FontFamily, FontId, TextStyle};
 use help_center::{HelpCenterTab, HelpModalsState, PaletteAction};
@@ -80,6 +80,7 @@ impl Default for UbiCraftApp {
     fn default() -> Self {
         let locale = LocaleState::load("ubicraft");
         let lang = i18n::lang_for_code(locale.locale.code());
+        i18n::set_active(locale.locale.code());
         Self {
             view: ActiveView::Welcome,
             locale,
@@ -228,7 +229,8 @@ impl UbiCraftApp {
             PaletteAction::ExportJson => {
                 let report = simulate_transition(&self.sim_config);
                 self.export_preview = Some(
-                    export_json_brief(&report).unwrap_or_else(|e| format!("Export error: {e}")),
+                    export_json_brief(&report)
+                        .unwrap_or_else(|e| i18n::t("Export error: {err}").replace("{err}", &e)),
                 );
                 self.view = ActiveView::Simulator;
             }
@@ -258,9 +260,10 @@ impl UbiCraftApp {
                 }
                 if ui.button(i18n::tr(lang, "menu.file.export_json")).clicked() {
                     let report = simulate_transition(&self.sim_config);
-                    self.export_preview = Some(
-                        export_json_brief(&report).unwrap_or_else(|e| format!("Export error: {e}")),
-                    );
+                    self.export_preview =
+                        Some(export_json_brief(&report).unwrap_or_else(|e| {
+                            i18n::t("Export error: {err}").replace("{err}", &e)
+                        }));
                     self.view = ActiveView::Simulator;
                     ui.close();
                 }
@@ -327,8 +330,8 @@ impl UbiCraftApp {
             ui.menu_button(i18n::tr(lang, "menu.scenarios"), |ui| {
                 for preset in scenario_presets() {
                     if ui
-                        .button(&preset.label)
-                        .on_hover_text(&preset.thesis)
+                        .button(i18n::t(&preset.label))
+                        .on_hover_text(i18n::t(&preset.thesis))
                         .clicked()
                     {
                         self.sim_config = preset.config;
@@ -412,6 +415,7 @@ impl UbiCraftApp {
                 if locale_selector(ui, "ubicraft_top_lang", &mut self.locale.locale) {
                     self.locale.save();
                     self.lang = i18n::lang_for_code(self.locale.locale.code());
+                    i18n::set_active(self.locale.locale.code());
                 }
                 skins::skin_toolbar_controls(ui, &mut self.skin);
                 ui.small(format!(
@@ -423,150 +427,207 @@ impl UbiCraftApp {
         });
     }
 
-    fn render_welcome(&mut self, ui: &mut egui::Ui) {
+    fn render_welcome(&mut self, ui: &mut egui::Ui, palette: &SkinPalette) {
         let lang = self.lang;
-        ui.heading(i18n::tr(lang, "ui.app.title"));
-        ui.label(i18n::tr(lang, "ui.app.tagline"));
-        ui.add_space(12.0);
+        skins::skin_card(ui, palette, |ui| {
+            ui.heading(i18n::tr(lang, "ui.app.title"));
+            ui.label(i18n::tr(lang, "ui.app.tagline"));
+            ui.add_space(10.0);
 
-        let st = status();
-        ui.horizontal_wrapped(|ui| {
-            ui.label(format!("15y Simulator: {}y horizon", st.horizon_years));
-            ui.separator();
-            ui.label(format!(
-                "Utopias: {} pre-AI / {} sci-fi",
-                st.pre_ai_utopias_count, st.scifi_equilibria_count
-            ));
-            ui.separator();
-            ui.label(format!(
-                "Policies: {} / Global South: {} / Parallels: {}",
-                st.rollout_mechanisms_count,
-                st.global_south_cases_count,
-                st.historical_parallels_count
-            ));
+            let st = status();
+            ui.horizontal_wrapped(|ui| {
+                skins::status_led(ui, palette.accent_ok);
+                ui.label(
+                    i18n::t("15y Simulator: {years}y horizon")
+                        .replace("{years}", &st.horizon_years.to_string()),
+                );
+                ui.separator();
+                skins::status_led(ui, palette.accent_a);
+                ui.label(
+                    i18n::t("Utopias: {pre_ai} pre-AI / {scifi} sci-fi")
+                        .replace("{pre_ai}", &st.pre_ai_utopias_count.to_string())
+                        .replace("{scifi}", &st.scifi_equilibria_count.to_string()),
+                );
+                ui.separator();
+                skins::status_led(ui, palette.accent_b);
+                ui.label(
+                    i18n::t("Policies: {policies} / Global South: {gs} / Parallels: {parallels}")
+                        .replace("{policies}", &st.rollout_mechanisms_count.to_string())
+                        .replace("{gs}", &st.global_south_cases_count.to_string())
+                        .replace("{parallels}", &st.historical_parallels_count.to_string()),
+                );
+            });
         });
 
         ui.add_space(12.0);
-        ui.horizontal_wrapped(|ui| {
-            if ui.button(i18n::tr(lang, "ui.welcome.card1")).clicked() {
-                self.view = ActiveView::Simulator;
-            }
-            if ui.button(i18n::tr(lang, "ui.welcome.card2")).clicked() {
-                self.view = ActiveView::Utopias;
-            }
-            if ui.button(i18n::tr(lang, "ui.welcome.card3")).clicked() {
-                self.view = ActiveView::GlobalSouth;
-            }
-        });
+        skins::skin_card(ui, palette, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(i18n::tr(lang, "ui.welcome.card1")).clicked() {
+                    self.view = ActiveView::Simulator;
+                }
+                if ui.button(i18n::tr(lang, "ui.welcome.card2")).clicked() {
+                    self.view = ActiveView::Utopias;
+                }
+                if ui.button(i18n::tr(lang, "ui.welcome.card3")).clicked() {
+                    self.view = ActiveView::GlobalSouth;
+                }
+            });
 
-        ui.add_space(12.0);
-        ui.checkbox(
-            &mut self.show_welcome_on_startup,
-            i18n::tr(lang, "ui.welcome.show_startup"),
-        );
+            ui.add_space(10.0);
+            ui.checkbox(
+                &mut self.show_welcome_on_startup,
+                i18n::tr(lang, "ui.welcome.show_startup"),
+            );
+        });
     }
 
-    fn render_simulator(&mut self, ui: &mut egui::Ui) {
+    fn render_simulator(&mut self, ui: &mut egui::Ui, palette: &SkinPalette) {
         let lang = self.lang;
         ui.heading(i18n::tr(lang, "ui.sim.heading"));
         ui.add_space(6.0);
 
-        ui.horizontal_wrapped(|ui| {
-            ui.strong(i18n::tr(lang, "ui.sim.presets"));
-            for preset in scenario_presets() {
-                if ui
-                    .button(&preset.label)
-                    .on_hover_text(&preset.thesis)
-                    .clicked()
+        skins::skin_card(ui, palette, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                ui.strong(i18n::tr(lang, "ui.sim.presets"));
+                for preset in scenario_presets() {
+                    if ui
+                        .button(i18n::t(&preset.label))
+                        .on_hover_text(i18n::t(&preset.thesis))
+                        .clicked()
+                    {
+                        self.sim_config = preset.config;
+                        self.export_preview = None;
+                    }
+                }
+            });
+
+            ui.add_space(6.0);
+            ui.add(
+                egui::Slider::new(&mut self.sim_config.target_displacement_pct, 5.0..=95.0)
+                    .text(i18n::tr(lang, "ui.sim.displacement")),
+            );
+            ui.add(
+                egui::Slider::new(&mut self.sim_config.annual_bot_cost_drop_pct, 0.0..=35.0)
+                    .text(i18n::tr(lang, "ui.sim.bot_cost_drop")),
+            );
+            let mut elasticity_pct = self.sim_config.physical_supply_elasticity * 100.0;
+            if ui
+                .add(
+                    egui::Slider::new(&mut elasticity_pct, 10.0..=100.0)
+                        .text(i18n::tr(lang, "ui.sim.elasticity")),
+                )
+                .changed()
+            {
+                self.sim_config.physical_supply_elasticity = elasticity_pct / 100.0;
+            }
+
+            ui.horizontal(|ui| {
+                ui.selectable_value(
+                    &mut self.sim_config.transfer_mode,
+                    TransferMode::WageReplacement,
+                    i18n::tr(lang, "ui.sim.mode_replace"),
+                );
+                ui.selectable_value(
+                    &mut self.sim_config.transfer_mode,
+                    TransferMode::WageTopUp,
+                    i18n::tr(lang, "ui.sim.mode_topup"),
+                );
+            });
+
+            ui.horizontal_wrapped(|ui| {
+                ui.selectable_value(
+                    &mut self.sim_config.funding_model,
+                    FundingModel::RobotComputeTax,
+                    i18n::tr(lang, "ui.sim.funding_robot"),
+                );
+                ui.selectable_value(
+                    &mut self.sim_config.funding_model,
+                    FundingModel::BroadVat,
+                    i18n::tr(lang, "ui.sim.funding_vat"),
+                );
+                ui.selectable_value(
+                    &mut self.sim_config.funding_model,
+                    FundingModel::SovereignOrSoeDividend,
+                    i18n::tr(lang, "ui.sim.funding_soe"),
+                );
+                ui.selectable_value(
+                    &mut self.sim_config.funding_model,
+                    FundingModel::DeficitFinanced,
+                    i18n::tr(lang, "ui.sim.funding_deficit"),
+                );
+            });
+        });
+
+        ui.add_space(6.0);
+        let report = simulate_transition(&self.sim_config);
+        let final_row = report.years.last();
+        let horizon = report.config.horizon_years.clamp(1, 30);
+        let regime_verdict = if report.reaches_uhi {
+            i18n::t("enters Musk UHI abundance regime")
+        } else {
+            i18n::t("stabilizes in UBI transition regime")
+        };
+        let localized_summary = i18n::t(
+            "Over {horizon} years ({start}-{end}), cheap bots reach cost index {cost} and {disp}% displacement; peak inflation {infl}%, final purchasing power {pp} ({regime_verdict}).",
+        )
+        .replace("{horizon}", &horizon.to_string())
+        .replace("{start}", &report.config.start_year.to_string())
+        .replace("{end}", &(report.config.start_year + horizon).to_string())
+        .replace(
+            "{cost}",
+            &format!("{:.1}", final_row.map_or(100.0, |r| r.bot_cost_index)),
+        )
+        .replace(
+            "{disp}",
+            &format!("{:.1}", final_row.map_or(0.0, |r| r.displacement_pct)),
+        )
+        .replace("{infl}", &format!("{:.2}", report.peak_inflation_pct))
+        .replace(
+            "{pp}",
+            &format!("{:.1}", report.final_purchasing_power_index),
+        )
+        .replace("{regime_verdict}", &regime_verdict);
+
+        skins::skin_card(ui, palette, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                skins::status_led(
+                    ui,
+                    if report.reaches_uhi {
+                        palette.accent_ok
+                    } else if report.peak_inflation_pct > 4.0 {
+                        palette.accent_warn
+                    } else {
+                        palette.accent_a
+                    },
+                );
+                ui.label(&localized_summary);
+            });
+            ui.add_space(6.0);
+
+            charts::render_transition_chart(ui, &report, lang, palette);
+            ui.add_space(6.0);
+
+            ui.horizontal(|ui| {
+                if ui.button(i18n::tr(lang, "ui.sim.export_md")).clicked() {
+                    self.export_preview = Some(export_markdown_brief(&report));
+                }
+                if ui.button(i18n::tr(lang, "ui.sim.export_json")).clicked() {
+                    self.export_preview =
+                        Some(export_json_brief(&report).unwrap_or_else(|e| {
+                            i18n::t("Export error: {err}").replace("{err}", &e)
+                        }));
+                }
+                if self.export_preview.is_some()
+                    && ui.button(i18n::tr(lang, "ui.sim.hide_export")).clicked()
                 {
-                    self.sim_config = preset.config;
                     self.export_preview = None;
                 }
-            }
-        });
-
-        ui.add_space(6.0);
-        ui.add(
-            egui::Slider::new(&mut self.sim_config.target_displacement_pct, 5.0..=95.0)
-                .text(i18n::tr(lang, "ui.sim.displacement")),
-        );
-        ui.add(
-            egui::Slider::new(&mut self.sim_config.annual_bot_cost_drop_pct, 0.0..=35.0)
-                .text(i18n::tr(lang, "ui.sim.bot_cost_drop")),
-        );
-        let mut elasticity_pct = self.sim_config.physical_supply_elasticity * 100.0;
-        if ui
-            .add(
-                egui::Slider::new(&mut elasticity_pct, 10.0..=100.0)
-                    .text(i18n::tr(lang, "ui.sim.elasticity")),
-            )
-            .changed()
-        {
-            self.sim_config.physical_supply_elasticity = elasticity_pct / 100.0;
-        }
-
-        ui.horizontal(|ui| {
-            ui.selectable_value(
-                &mut self.sim_config.transfer_mode,
-                TransferMode::WageReplacement,
-                i18n::tr(lang, "ui.sim.mode_replace"),
-            );
-            ui.selectable_value(
-                &mut self.sim_config.transfer_mode,
-                TransferMode::WageTopUp,
-                i18n::tr(lang, "ui.sim.mode_topup"),
-            );
-        });
-
-        ui.horizontal_wrapped(|ui| {
-            ui.selectable_value(
-                &mut self.sim_config.funding_model,
-                FundingModel::RobotComputeTax,
-                i18n::tr(lang, "ui.sim.funding_robot"),
-            );
-            ui.selectable_value(
-                &mut self.sim_config.funding_model,
-                FundingModel::BroadVat,
-                i18n::tr(lang, "ui.sim.funding_vat"),
-            );
-            ui.selectable_value(
-                &mut self.sim_config.funding_model,
-                FundingModel::SovereignOrSoeDividend,
-                i18n::tr(lang, "ui.sim.funding_soe"),
-            );
-            ui.selectable_value(
-                &mut self.sim_config.funding_model,
-                FundingModel::DeficitFinanced,
-                i18n::tr(lang, "ui.sim.funding_deficit"),
-            );
-        });
-
-        ui.separator();
-        let report = simulate_transition(&self.sim_config);
-        ui.label(&report.summary);
-        ui.add_space(6.0);
-
-        charts::render_transition_chart(ui, &report, lang, !self.skin.palette().is_light);
-        ui.add_space(6.0);
-
-        ui.horizontal(|ui| {
-            if ui.button(i18n::tr(lang, "ui.sim.export_md")).clicked() {
-                self.export_preview = Some(export_markdown_brief(&report));
-            }
-            if ui.button(i18n::tr(lang, "ui.sim.export_json")).clicked() {
-                self.export_preview = Some(
-                    export_json_brief(&report).unwrap_or_else(|e| format!("Export error: {e}")),
-                );
-            }
-            if self.export_preview.is_some()
-                && ui.button(i18n::tr(lang, "ui.sim.hide_export")).clicked()
-            {
-                self.export_preview = None;
-            }
+            });
         });
 
         if let Some(preview) = &self.export_preview {
-            ui.group(|ui| {
+            ui.add_space(6.0);
+            skins::skin_card(ui, palette, |ui| {
                 egui::ScrollArea::vertical()
                     .max_height(140.0)
                     .show(ui, |ui| {
@@ -575,125 +636,154 @@ impl UbiCraftApp {
             });
         }
 
-        ui.add_space(4.0);
-        egui::ScrollArea::vertical().show(ui, |ui| {
-            for row in &report.years {
-                ui.monospace(format!(
-                    "{} | disp {:>5.1}% | bot cost {:>5.1} | abundance {:>5.1} | infl {:>5.2}% | pp {:>5.1} | {}",
-                    row.year,
-                    row.displacement_pct,
-                    row.bot_cost_index,
-                    row.abundance_index,
-                    row.inflation_pressure_pct,
-                    row.purchasing_power_index,
-                    row.regime
-                ));
-            }
+        ui.add_space(6.0);
+        let col_disp = i18n::t("disp");
+        let col_bot_cost = i18n::t("bot cost");
+        let col_abundance = i18n::t("abundance");
+        let col_infl = i18n::t("infl");
+        let col_pp = i18n::t("pp");
+        skins::skin_card(ui, palette, |ui| {
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                for row in &report.years {
+                    ui.monospace(format!(
+                        "{} | {} {:>5.1}% | {} {:>5.1} | {} {:>5.1} | {} {:>5.2}% | {} {:>5.1} | {}",
+                        row.year,
+                        col_disp,
+                        row.displacement_pct,
+                        col_bot_cost,
+                        row.bot_cost_index,
+                        col_abundance,
+                        row.abundance_index,
+                        col_infl,
+                        row.inflation_pressure_pct,
+                        col_pp,
+                        row.purchasing_power_index,
+                        i18n::t(&row.regime)
+                    ));
+                }
+            });
         });
     }
 
-    fn render_utopias(&self, ui: &mut egui::Ui) {
+    fn render_utopias(&self, ui: &mut egui::Ui, palette: &SkinPalette) {
         ui.heading(self.t("ui.utopias.heading"));
         ui.add_space(8.0);
         egui::ScrollArea::vertical().show(ui, |ui| {
             ui.strong(self.t("ui.utopias.pre_ai"));
             for u in utopia_comparisons() {
-                ui.group(|ui| {
-                    ui.strong(format!("{} -- {} ({})", u.title, u.author, u.year));
-                    ui.label(&u.labor_assumption);
-                    ui.label(&u.why_weak_parallel);
+                skins::skin_card(ui, palette, |ui| {
+                    ui.strong(format!(
+                        "{} -- {} ({})",
+                        i18n::t(&u.title),
+                        i18n::t(&u.author),
+                        i18n::t(&u.year)
+                    ));
+                    ui.label(i18n::t(&u.labor_assumption));
+                    ui.label(i18n::t(&u.why_weak_parallel));
                 });
             }
             ui.add_space(10.0);
             ui.strong(self.t("ui.utopias.scifi"));
             for s in scifi_equilibria() {
-                ui.group(|ui| {
-                    ui.strong(format!("{} ({})", s.title, s.creator));
-                    ui.label(&s.abundance_engine);
-                    ui.label(&s.human_purpose_model);
-                    ui.label(&s.p_utopia_lesson);
+                skins::skin_card(ui, palette, |ui| {
+                    ui.strong(format!("{} ({})", i18n::t(&s.title), i18n::t(&s.creator)));
+                    ui.label(i18n::t(&s.abundance_engine));
+                    ui.label(i18n::t(&s.human_purpose_model));
+                    ui.colored_label(palette.accent_warn, i18n::t(&s.risk_or_failure_mode));
+                    ui.label(i18n::t(&s.p_utopia_lesson));
                 });
             }
         });
     }
 
-    fn render_policies(&self, ui: &mut egui::Ui) {
+    fn render_policies(&self, ui: &mut egui::Ui, palette: &SkinPalette) {
         ui.heading(self.t("ui.policies.heading"));
         ui.add_space(8.0);
         egui::ScrollArea::vertical().show(ui, |ui| {
             for m in rollout_mechanisms() {
-                let tag = match m.region {
-                    RolloutRegion::West => "[WEST]",
-                    RolloutRegion::Prc => "[PRC]",
-                    RolloutRegion::GlobalConcept => "[UHI]",
+                let (tag_key, led_col) = match m.region {
+                    RolloutRegion::West => ("[WEST]", palette.accent_a),
+                    RolloutRegion::Prc => ("[PRC]", palette.accent_b),
+                    RolloutRegion::GlobalConcept => ("[UHI]", palette.accent_ok),
                 };
-                ui.group(|ui| {
-                    ui.strong(format!("{tag} {}", m.name));
-                    ui.label(&m.stealth_gradual_path);
-                    ui.label(&m.strengths);
-                    ui.label(&m.constraints);
+                skins::skin_card(ui, palette, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        skins::status_led(ui, led_col);
+                        ui.strong(format!("{} {}", i18n::t(tag_key), i18n::t(&m.name)));
+                    });
+                    ui.label(i18n::t(&m.stealth_gradual_path));
+                    ui.label(i18n::t(&m.strengths));
+                    ui.colored_label(palette.text_secondary, i18n::t(&m.constraints));
                 });
             }
         });
     }
 
-    fn render_global_south(&self, ui: &mut egui::Ui) {
+    fn render_global_south(&self, ui: &mut egui::Ui, palette: &SkinPalette) {
         ui.heading(self.t("ui.gs.heading"));
         ui.label(self.t("ui.gs.subtitle"));
         ui.add_space(8.0);
         egui::ScrollArea::vertical().show(ui, |ui| {
             for case in global_south_cases() {
-                ui.group(|ui| {
-                    ui.strong(&case.country);
-                    ui.label(format!("Context: {}", case.poverty_context));
-                    ui.label(format!("Sink risk: {}", case.sink_risk));
-                    ui.label(format!(
-                        "PRC hardware factor: {}",
-                        case.prc_hardware_leapfrog
-                    ));
-                    ui.label(format!(
-                        "Transfer & DPI rails: {}",
-                        case.transfer_and_dpi_rails
-                    ));
-                    ui.label(format!("Uplift path: {}", case.uplift_path));
+                skins::skin_card(ui, palette, |ui| {
+                    ui.strong(i18n::t(&case.country));
+                    ui.label(
+                        i18n::t("Context: {val}").replace("{val}", &i18n::t(&case.poverty_context)),
+                    );
+                    ui.colored_label(
+                        palette.accent_warn,
+                        i18n::t("Sink risk: {val}").replace("{val}", &i18n::t(&case.sink_risk)),
+                    );
+                    ui.label(
+                        i18n::t("PRC hardware factor: {val}")
+                            .replace("{val}", &i18n::t(&case.prc_hardware_leapfrog)),
+                    );
+                    ui.label(
+                        i18n::t("Transfer & DPI rails: {val}")
+                            .replace("{val}", &i18n::t(&case.transfer_and_dpi_rails)),
+                    );
+                    ui.colored_label(
+                        palette.accent_ok,
+                        i18n::t("Uplift path: {val}").replace("{val}", &i18n::t(&case.uplift_path)),
+                    );
                 });
             }
         });
     }
 
-    fn render_objections(&self, ui: &mut egui::Ui) {
+    fn render_objections(&self, ui: &mut egui::Ui, palette: &SkinPalette) {
         ui.heading(self.t("ui.objections.heading"));
         ui.add_space(8.0);
         egui::ScrollArea::vertical().show(ui, |ui| {
             for o in objections() {
-                ui.group(|ui| {
-                    ui.strong(&o.topic);
-                    ui.label(&o.objection);
-                    ui.label(&o.counter_argument);
-                    ui.label(&o.remaining_nuance);
+                skins::skin_card(ui, palette, |ui| {
+                    ui.strong(i18n::t(&o.topic));
+                    ui.colored_label(palette.accent_warn, i18n::t(&o.objection));
+                    ui.label(i18n::t(&o.counter_argument));
+                    ui.colored_label(palette.text_secondary, i18n::t(&o.remaining_nuance));
                 });
             }
             ui.separator();
             for p in historical_parallels() {
-                ui.group(|ui| {
-                    ui.strong(format!("{} ({})", p.group, p.era));
-                    ui.label(&p.what_they_did_instead_of_wages);
-                    ui.label(&p.takeaway_and_caveat);
+                skins::skin_card(ui, palette, |ui| {
+                    ui.strong(format!("{} ({})", i18n::t(&p.group), i18n::t(&p.era)));
+                    ui.label(i18n::t(&p.what_they_did_instead_of_wages));
+                    ui.colored_label(palette.text_secondary, i18n::t(&p.takeaway_and_caveat));
                 });
             }
         });
     }
 
-    fn render_meaning(&self, ui: &mut egui::Ui) {
+    fn render_meaning(&self, ui: &mut egui::Ui, palette: &SkinPalette) {
         ui.heading(self.t("ui.meaning.heading"));
         ui.add_space(8.0);
         egui::ScrollArea::vertical().show(ui, |ui| {
             for pillar in meaning_pillars() {
-                ui.group(|ui| {
-                    ui.strong(&pillar.arena);
-                    ui.label(&pillar.activities);
-                    ui.label(&pillar.status_signal);
-                    ui.label(&pillar.guard_against);
+                skins::skin_card(ui, palette, |ui| {
+                    ui.strong(i18n::t(&pillar.arena));
+                    ui.label(i18n::t(&pillar.activities));
+                    ui.colored_label(palette.accent_ok, i18n::t(&pillar.status_signal));
+                    ui.colored_label(palette.accent_warn, i18n::t(&pillar.guard_against));
                 });
             }
         });
@@ -703,11 +793,14 @@ impl UbiCraftApp {
 impl eframe::App for UbiCraftApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        i18n::set_active(self.locale.locale.code());
         self.apply_theme_typography_zoom_and_shortcuts(&ctx);
 
         egui::Panel::top("menu_bar").show(ui, |ui| {
             self.render_menu_bar(ui, &ctx);
         });
+
+        let skin_palette = self.skin.palette();
 
         if self.show_nav_rail {
             let nav_lang = self.lang;
@@ -771,7 +864,7 @@ impl eframe::App for UbiCraftApp {
                 .resizable(true)
                 .show(ui, |ui| {
                     self.chat
-                        .render(ui, &self.sim_config, active_label, chat_lang);
+                        .render(ui, &self.sim_config, active_label, chat_lang, &skin_palette);
                 });
             if self.chat.open_settings_requested {
                 self.chat.open_settings_requested = false;
@@ -781,7 +874,6 @@ impl eframe::App for UbiCraftApp {
         }
 
         let mut reset_requested = false;
-        let skin_palette = self.skin.palette();
         let backdrop_style = self.skin.backdrop;
         let backdrop_intensity = self.skin.backdrop_intensity;
         let backdrop_time = if self.skin.animate_backdrop && backdrop_style.animated() {
@@ -791,34 +883,36 @@ impl eframe::App for UbiCraftApp {
             skins::FROZEN_BACKDROP_TIME
         };
         egui::CentralPanel::default()
-            .frame(egui::Frame::NONE.inner_margin(12.0))
+            .frame(egui::Frame::NONE)
             .show(ui, |ui| {
                 skins::paint_backdrop(
                     ui,
                     &skin_palette,
                     backdrop_style,
                     backdrop_time,
-                    0.5,
+                    0.35,
                     backdrop_intensity,
                 );
-                match self.view {
-                    ActiveView::Welcome => self.render_welcome(ui),
-                    ActiveView::Simulator => self.render_simulator(ui),
-                    ActiveView::Utopias => self.render_utopias(ui),
-                    ActiveView::Policies => self.render_policies(ui),
-                    ActiveView::GlobalSouth => self.render_global_south(ui),
-                    ActiveView::Objections => self.render_objections(ui),
-                    ActiveView::Meaning => self.render_meaning(ui),
-                    ActiveView::Settings => self.settings.render(
-                        ui,
-                        &mut self.chat.cfg,
-                        &mut self.skin,
-                        &mut self.zoom_factor,
-                        &mut self.locale,
-                        &mut self.lang,
-                        &mut reset_requested,
-                    ),
-                }
+                egui::Frame::NONE
+                    .inner_margin(12.0)
+                    .show(ui, |ui| match self.view {
+                        ActiveView::Welcome => self.render_welcome(ui, &skin_palette),
+                        ActiveView::Simulator => self.render_simulator(ui, &skin_palette),
+                        ActiveView::Utopias => self.render_utopias(ui, &skin_palette),
+                        ActiveView::Policies => self.render_policies(ui, &skin_palette),
+                        ActiveView::GlobalSouth => self.render_global_south(ui, &skin_palette),
+                        ActiveView::Objections => self.render_objections(ui, &skin_palette),
+                        ActiveView::Meaning => self.render_meaning(ui, &skin_palette),
+                        ActiveView::Settings => self.settings.render(
+                            ui,
+                            &mut self.chat.cfg,
+                            &mut self.skin,
+                            &mut self.zoom_factor,
+                            &mut self.locale,
+                            &mut self.lang,
+                            &mut reset_requested,
+                        ),
+                    });
             });
 
         if reset_requested {
@@ -832,7 +926,10 @@ impl eframe::App for UbiCraftApp {
             .into_iter()
             .map(|p| (p.id, p.label))
             .collect();
-        if let Some(action) = self.help.render_modals(&ctx, self.lang, &presets_meta) {
+        if let Some(action) = self
+            .help
+            .render_modals(&ctx, self.lang, &skin_palette, &presets_meta)
+        {
             self.apply_palette_action(action);
         }
     }

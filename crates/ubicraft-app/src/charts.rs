@@ -1,6 +1,7 @@
 //! Native `egui::Painter` multi-series chart for the 15-year UBI/UHI simulator.
 
 use crate::i18n;
+use craft_biz_ui::skins::SkinPalette;
 use craft_i18n::Lang;
 use eframe::egui::{self, Color32, Pos2, Rect, Stroke, Vec2};
 use ubicraft_core::SimulationReport;
@@ -10,7 +11,7 @@ pub fn render_transition_chart(
     ui: &mut egui::Ui,
     report: &SimulationReport,
     lang: Lang,
-    dark_mode: bool,
+    palette: &SkinPalette,
 ) {
     if report.years.len() < 2 {
         return;
@@ -20,21 +21,9 @@ pub fn render_transition_chart(
     let (rect, _resp) = ui.allocate_exact_size(desired, egui::Sense::hover());
     let painter = ui.painter_at(rect);
 
-    let bg = if dark_mode {
-        Color32::from_rgb(24, 28, 36)
-    } else {
-        Color32::from_rgb(245, 247, 250)
-    };
-    let grid_col = if dark_mode {
-        Color32::from_rgb(50, 56, 68)
-    } else {
-        Color32::from_rgb(210, 216, 224)
-    };
-    let text_col = if dark_mode {
-        Color32::from_rgb(215, 222, 232)
-    } else {
-        Color32::from_rgb(35, 42, 54)
-    };
+    let bg = palette.chassis;
+    let grid_col = palette.card_border;
+    let text_col = palette.text_primary;
 
     painter.rect_filled(rect, 6.0, bg);
     painter.rect_stroke(
@@ -79,11 +68,7 @@ pub fn render_transition_chart(
 
     let uhi_frac = (200.0 / max_y).clamp(0.0, 1.0) as f32;
     let uhi_y = plot.bottom() - uhi_frac * plot.height();
-    let uhi_col = if dark_mode {
-        Color32::from_rgb(245, 196, 81)
-    } else {
-        Color32::from_rgb(176, 118, 0)
-    };
+    let uhi_col = palette.text_secondary;
     painter.line_segment(
         [
             Pos2::new(plot.left(), uhi_y),
@@ -94,7 +79,7 @@ pub fn render_transition_chart(
     painter.text(
         Pos2::new(plot.right() - 4.0, uhi_y - 8.0),
         egui::Align2::RIGHT_BOTTOM,
-        "UHI = 200",
+        i18n::t("UHI = 200"),
         egui::FontId::monospace(10.0),
         uhi_col,
     );
@@ -106,26 +91,10 @@ pub fn render_transition_chart(
         Pos2::new(x, y)
     };
 
-    let abundance_col = if dark_mode {
-        Color32::from_rgb(80, 220, 160)
-    } else {
-        Color32::from_rgb(16, 138, 92)
-    };
-    let pp_col = if dark_mode {
-        Color32::from_rgb(96, 178, 255)
-    } else {
-        Color32::from_rgb(22, 98, 190)
-    };
-    let disp_col = if dark_mode {
-        Color32::from_rgb(210, 145, 255)
-    } else {
-        Color32::from_rgb(122, 54, 178)
-    };
-    let infl_col = if dark_mode {
-        Color32::from_rgb(255, 112, 112)
-    } else {
-        Color32::from_rgb(196, 38, 38)
-    };
+    let abundance_col = palette.accent_ok;
+    let pp_col = palette.accent_a;
+    let disp_col = palette.accent_b;
+    let infl_col = palette.accent_warn;
 
     let draw_series = |pts: Vec<Pos2>, col: Color32, width: f32| {
         for pair in pts.windows(2) {

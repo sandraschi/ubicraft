@@ -1,6 +1,7 @@
 [app]
 name = "ubicraft"
 crate_ui = "ubicraft-app"
+key_model = "english"
 locales_offered = ["en", "de", "fr", "es", "ja", "ko", "zh"]
 coverage_floor = 80
 

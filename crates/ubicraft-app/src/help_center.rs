@@ -3,8 +3,9 @@
 //! Licenses & Notices, and About dialogs per `CRAFT_MENU_BAR_STANDARD.md` section 2.3.
 
 use crate::i18n;
+use craft_biz_ui::skins::{self, SkinPalette};
 use craft_i18n::Lang;
-use eframe::egui::{self, Color32, RichText, ScrollArea, Vec2};
+use eframe::egui::{self, RichText, ScrollArea, Vec2};
 use ubicraft_core::{
     parse_help_sections, status, ADVISOR_SKILL_MD, COMMANDS_MD, HELP_MD, PRD_MD, README_MD,
 };
@@ -130,12 +131,13 @@ impl HelpModalsState {
         &mut self,
         ctx: &egui::Context,
         lang: Lang,
+        palette: &SkinPalette,
         preset_ids_and_labels: &[(String, String)],
     ) -> Option<PaletteAction> {
         let mut action = None;
 
         if self.help_open {
-            self.render_help_center(ctx, lang);
+            self.render_help_center(ctx, lang, palette);
         }
         if self.palette_open {
             action = self.render_command_palette(ctx, lang, preset_ids_and_labels);
@@ -153,7 +155,7 @@ impl HelpModalsState {
         action
     }
 
-    fn render_help_center(&mut self, ctx: &egui::Context, lang: Lang) {
+    fn render_help_center(&mut self, ctx: &egui::Context, lang: Lang, palette: &SkinPalette) {
         let mut open = self.help_open;
         egui::Window::new(i18n::tr(lang, "ui.help.center_title"))
             .open(&mut open)
@@ -220,7 +222,7 @@ impl HelpModalsState {
                         ui.separator();
                         ScrollArea::vertical().show(ui, |ui| {
                             ui.set_max_width(680.0);
-                            render_readable_markdown(ui, &content);
+                            render_readable_markdown(ui, &content, palette);
                         });
                     });
                 });
@@ -235,7 +237,10 @@ impl HelpModalsState {
                 .into_iter()
                 .find(|s| s.title == heading)
                 .map_or_else(
-                    || format!("This app's HELP.md has no {heading} section yet."),
+                    || {
+                        i18n::t("This app's HELP.md has no {heading} section yet.")
+                            .replace("{heading}", heading)
+                    },
                     |s| s.body,
                 );
         }
@@ -261,92 +266,87 @@ impl HelpModalsState {
         let mut chosen: Option<PaletteAction> = None;
 
         let mut items: Vec<(String, PaletteAction)> = vec![
+            (i18n::t("View: Welcome"), PaletteAction::OpenView("welcome")),
             (
-                "View: Welcome".to_string(),
-                PaletteAction::OpenView("welcome"),
-            ),
-            (
-                "View: 15-Year Simulator".to_string(),
+                i18n::t("View: 15-Year Simulator"),
                 PaletteAction::OpenView("simulator"),
             ),
             (
-                "View: Utopias and Sci-Fi".to_string(),
+                i18n::t("View: Utopias and Sci-Fi"),
                 PaletteAction::OpenView("utopias"),
             ),
             (
-                "View: West vs. PRC Rollouts".to_string(),
+                i18n::t("View: West vs. PRC Rollouts"),
                 PaletteAction::OpenView("policies"),
             ),
             (
-                "View: Global South (India & Nigeria)".to_string(),
+                i18n::t("View: Global South (India & Nigeria)"),
                 PaletteAction::OpenView("global_south"),
             ),
             (
-                "View: Objections and Parallels".to_string(),
+                i18n::t("View: Objections and Parallels"),
                 PaletteAction::OpenView("objections"),
             ),
             (
-                "View: Post-Work Meaning Lab".to_string(),
+                i18n::t("View: Post-Work Meaning Lab"),
                 PaletteAction::OpenView("meaning"),
             ),
             (
-                "Edit: Settings & LLM Discovery (Ctrl+,)".to_string(),
+                i18n::t("Edit: Settings & LLM Discovery (Ctrl+,)"),
                 PaletteAction::OpenView("settings"),
             ),
             (
-                "Window: Toggle Advisor Chat (Ctrl+J)".to_string(),
+                i18n::t("Window: Toggle Advisor Chat (Ctrl+J)"),
                 PaletteAction::ToggleChat,
             ),
             (
-                "View: Toggle Navigation Rail (Ctrl+B)".to_string(),
+                i18n::t("View: Toggle Navigation Rail (Ctrl+B)"),
                 PaletteAction::ToggleNavRail,
             ),
             (
-                "View: Toggle Dark / Light Theme".to_string(),
+                i18n::t("View: Toggle Dark / Light Theme"),
                 PaletteAction::ToggleTheme,
             ),
-            ("View: Zoom In (Ctrl+=)".to_string(), PaletteAction::ZoomIn),
+            (i18n::t("View: Zoom In (Ctrl+=)"), PaletteAction::ZoomIn),
+            (i18n::t("View: Zoom Out (Ctrl+-)"), PaletteAction::ZoomOut),
             (
-                "View: Zoom Out (Ctrl+-)".to_string(),
-                PaletteAction::ZoomOut,
-            ),
-            (
-                "View: Reset Zoom 100% (Ctrl+0)".to_string(),
+                i18n::t("View: Reset Zoom 100% (Ctrl+0)"),
                 PaletteAction::ZoomReset,
             ),
             (
-                "File: Export Markdown Policy Brief (Ctrl+E)".to_string(),
+                i18n::t("File: Export Markdown Policy Brief (Ctrl+E)"),
                 PaletteAction::ExportMarkdown,
             ),
             (
-                "File: Export JSON Policy Brief".to_string(),
+                i18n::t("File: Export JSON Policy Brief"),
                 PaletteAction::ExportJson,
             ),
             (
-                "Help: Getting Started".to_string(),
+                i18n::t("Help: Getting Started"),
                 PaletteAction::OpenHelp(HelpCenterTab::GetStarted),
             ),
             (
-                "Help: Bundled Skills".to_string(),
+                i18n::t("Help: Bundled Skills"),
                 PaletteAction::OpenHelp(HelpCenterTab::BundledSkills),
             ),
             (
-                "Help: Keyboard Shortcuts (F1)".to_string(),
+                i18n::t("Help: Keyboard Shortcuts (F1)"),
                 PaletteAction::OpenShortcuts,
             ),
-            ("Help: About ubicraft".to_string(), PaletteAction::OpenAbout),
+            (i18n::t("Help: About ubicraft"), PaletteAction::OpenAbout),
         ];
         for (id, label) in preset_ids_and_labels {
+            let localized_label = i18n::t(label);
             items.push((
-                format!("Scenario Preset: {label}"),
+                i18n::t("Scenario Preset: {label}").replace("{label}", &localized_label),
                 PaletteAction::ApplyPreset(id.clone()),
             ));
         }
 
-        let query = self.palette_query.to_ascii_lowercase();
+        let query = self.palette_query.to_lowercase();
         let filtered: Vec<(String, PaletteAction)> = items
             .into_iter()
-            .filter(|(label, _)| query.is_empty() || label.to_ascii_lowercase().contains(&query))
+            .filter(|(label, _)| query.is_empty() || label.to_lowercase().contains(&query))
             .collect();
 
         egui::Window::new(i18n::tr(lang, "ui.help.palette_title"))
@@ -412,20 +412,22 @@ impl HelpModalsState {
                         .hint_text(i18n::tr(lang, "ui.help.filter_hint")),
                 );
                 ui.separator();
-                let q = self.shortcuts_filter.to_ascii_lowercase();
+                let q = self.shortcuts_filter.to_lowercase();
                 ScrollArea::vertical().show(ui, |ui| {
                     for (group, keys, desc) in shortcuts {
+                        let group_t = i18n::t(group);
+                        let desc_t = i18n::t(desc);
                         if !q.is_empty()
-                            && !group.to_ascii_lowercase().contains(&q)
-                            && !keys.to_ascii_lowercase().contains(&q)
-                            && !desc.to_ascii_lowercase().contains(&q)
+                            && !group_t.to_lowercase().contains(&q)
+                            && !keys.to_lowercase().contains(&q)
+                            && !desc_t.to_lowercase().contains(&q)
                         {
                             continue;
                         }
                         ui.horizontal(|ui| {
-                            ui.strong(format!("[{group}]"));
+                            ui.strong(format!("[{group_t}]"));
                             ui.monospace(*keys);
-                            ui.label(*desc);
+                            ui.label(desc_t);
                         });
                     }
                 });
@@ -442,10 +444,12 @@ impl HelpModalsState {
             .default_size(Vec2::new(600.0, 420.0))
             .show(ctx, |ui| {
                 ScrollArea::vertical().show(ui, |ui| {
-                    ui.strong("ubicraft -- MIT OR Apache-2.0");
-                    ui.label("Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.");
+                    ui.strong(i18n::t("ubicraft -- MIT OR Apache-2.0"));
+                    ui.label(i18n::t(
+                        "Safety guarantee: #![forbid(unsafe_code)] and clippy denies unwrap_used, expect_used, panic, todo, unimplemented, and unreachable across all workspace crates.",
+                    ));
                     ui.separator();
-                    ui.strong("Key Open-Source Dependencies");
+                    ui.strong(i18n::t("Key Open-Source Dependencies"));
                     ui.monospace("- egui / eframe (MIT OR Apache-2.0)");
                     ui.monospace("- craft-i18n (storytold/craft-libs, MIT OR Apache-2.0)");
                     ui.monospace("- serde / serde_json (MIT OR Apache-2.0)");
@@ -465,9 +469,11 @@ impl HelpModalsState {
             .default_size(Vec2::new(480.0, 280.0))
             .show(ctx, |ui| {
                 ui.heading(format!("{} v{}", st.app, st.version));
-                ui.label(&st.stance);
+                ui.label(i18n::t(&st.stance));
                 ui.add_space(6.0);
-                ui.label("100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.");
+                ui.label(i18n::t(
+                    "100% Safe Rust (0 unsafe) -- Pure-Rust ArtCraft desktop workbench for the 2026-2041 transition to cheap multi-size robotics and UBI/UHI.",
+                ));
                 ui.add_space(6.0);
                 ui.monospace("https://github.com/sandraschi/ubicraft");
             });
@@ -476,14 +482,14 @@ impl HelpModalsState {
 }
 
 /// Render Markdown headings, bullets, code fences, and prose cleanly at 16px body size.
-fn render_readable_markdown(ui: &mut egui::Ui, md: &str) {
+fn render_readable_markdown(ui: &mut egui::Ui, md: &str, palette: &SkinPalette) {
     let mut in_code = false;
     let mut code_buf = String::new();
 
     for line in md.lines() {
         if line.trim_start().starts_with("```") {
             if in_code {
-                ui.group(|ui| {
+                skins::skin_card(ui, palette, |ui| {
                     ui.monospace(code_buf.trim_end());
                 });
                 code_buf.clear();
@@ -504,21 +510,23 @@ fn render_readable_markdown(ui: &mut egui::Ui, md: &str) {
             ui.add_space(6.0);
         } else if let Some(h3) = trimmed.strip_prefix("### ") {
             ui.add_space(8.0);
-            ui.label(RichText::new(h3).strong().size(18.0));
+            ui.label(RichText::new(i18n::t(h3)).strong().size(18.0));
         } else if let Some(h2) = trimmed.strip_prefix("## ") {
             ui.add_space(10.0);
-            ui.label(RichText::new(h2).strong().size(20.0));
+            ui.label(RichText::new(i18n::t(h2)).strong().size(20.0));
         } else if let Some(h1) = trimmed.strip_prefix("# ") {
-            ui.heading(h1);
+            ui.heading(i18n::t(h1));
         } else if trimmed.starts_with('|') {
             ui.monospace(trimmed);
         } else if let Some(rest) = trimmed.strip_prefix("- ") {
+            let clean = rest.replace("**", "");
             ui.horizontal_wrapped(|ui| {
-                ui.colored_label(Color32::from_rgb(100, 175, 240), "*");
-                ui.label(rest.replace("**", ""));
+                ui.colored_label(palette.accent_a, "*");
+                ui.label(i18n::t(&clean));
             });
         } else {
-            ui.label(trimmed.replace("**", ""));
+            let clean = trimmed.replace("**", "");
+            ui.label(i18n::t(&clean));
         }
     }
 }

@@ -2,13 +2,16 @@
 //! `CRAFT_SKILLS_AND_CHAT_STANDARD.md` sections 3.1-3.9.
 
 use crate::i18n;
+use craft_biz_ui::skins::{self, SkinPalette};
 use craft_i18n::Lang;
-use eframe::egui::{self, Color32, Layout, ScrollArea, TextEdit, TextWrapMode};
+use eframe::egui::{self, Layout, ScrollArea, TextEdit, TextWrapMode};
 use std::sync::mpsc::{self, Receiver};
 use ubicraft_core::llm::{
     append_chat_transcript, build_preprompt, call_llm_turn, load_llm_config, ChatMessage, LlmConfig,
 };
 use ubicraft_core::SimulationConfig;
+
+const DEFAULT_WELCOME_KEY: &str = "p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.";
 
 pub struct ChatDockState {
     pub open: bool,
@@ -32,7 +35,7 @@ impl Default for ChatDockState {
             input: String::new(),
             messages: vec![ChatMessage {
                 role: "assistant".to_string(),
-                content: "p(utopia) advisor ready. Ask about wage-replacement vs. top-up inflation, West vs. PRC rollouts, Musk UHI, or why pre-AI utopias missed cheap robotics.".to_string(),
+                content: DEFAULT_WELCOME_KEY.to_string(),
             }],
             last_error: None,
             show_prompt_modal: false,
@@ -82,9 +85,9 @@ impl ChatDockState {
             return;
         }
         if self.cfg.model.trim().is_empty() {
-            self.last_error = Some(
-                "No model configured. Click Settings to select a local or cloud model.".to_string(),
-            );
+            self.last_error = Some(i18n::t(
+                "No model configured. Click Settings to select a local or cloud model.",
+            ));
             return;
         }
         self.input.clear();
@@ -120,6 +123,7 @@ impl ChatDockState {
         sim_cfg: &SimulationConfig,
         active_view: &str,
         lang: Lang,
+        palette: &SkinPalette,
     ) {
         self.poll();
 
@@ -127,9 +131,17 @@ impl ChatDockState {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
 
         ui.horizontal_wrapped(|ui| {
+            let led_col = if self.busy {
+                palette.accent_a
+            } else if self.last_error.is_some() || self.cfg.model.trim().is_empty() {
+                palette.accent_warn
+            } else {
+                palette.accent_ok
+            };
+            skins::status_led(ui, led_col);
             ui.strong(i18n::tr(lang, "ui.chat.title"));
             let pill = if self.cfg.model.trim().is_empty() {
-                format!("{}: (unset)", self.cfg.provider.label())
+                i18n::t("{provider}: (unset)").replace("{provider}", self.cfg.provider.label())
             } else {
                 format!("{}: {}", self.cfg.provider.label(), self.cfg.model)
             };
@@ -139,15 +151,14 @@ impl ChatDockState {
         });
 
         if !self.cfg.provider.is_local(&self.cfg.base_url) {
-            let notice = format!(
-                "Cloud privacy notice: chat sends app data to {}.",
-                self.cfg.provider.label()
-            );
-            ui.colored_label(Color32::from_rgb(230, 165, 40), notice);
+            let notice = i18n::t("Cloud privacy notice: chat sends app data to {provider}.")
+                .replace("{provider}", self.cfg.provider.label());
+            ui.colored_label(palette.accent_warn, notice);
         }
 
         ui.horizontal_wrapped(|ui| {
-            let tokens = format!("~{} tok / 16k", self.last_tokens);
+            let tokens =
+                i18n::t("~{tokens} tok / 16k").replace("{tokens}", &self.last_tokens.to_string());
             ui.small(tokens);
             if ui
                 .small_button(i18n::tr(lang, "ui.chat.view_prompt"))
@@ -164,7 +175,7 @@ impl ChatDockState {
         });
 
         if self.show_prompt_modal {
-            ui.group(|ui| {
+            skins::skin_card(ui, palette, |ui| {
                 ScrollArea::vertical().max_height(140.0).show(ui, |ui| {
                     ui.monospace(&self.last_preprompt);
                 });
@@ -174,8 +185,8 @@ impl ChatDockState {
         ui.separator();
 
         if let Some(err) = self.last_error.clone() {
-            ui.group(|ui| {
-                ui.colored_label(Color32::from_rgb(225, 85, 85), err);
+            skins::skin_card(ui, palette, |ui| {
+                ui.colored_label(palette.accent_warn, err);
                 ui.horizontal(|ui| {
                     if ui.small_button(i18n::tr(lang, "ui.chat.retry")).clicked() && !self.busy {
                         self.spawn_turn(sim_cfg, active_view);
@@ -194,14 +205,18 @@ impl ChatDockState {
             .stick_to_bottom(true)
             .show(ui, |ui| {
                 for msg in &self.messages {
-                    ui.group(|ui| {
+                    skins::skin_card(ui, palette, |ui| {
                         let role_tag = if msg.role == "user" {
                             i18n::tr(lang, "ui.chat.you")
                         } else {
                             i18n::tr(lang, "ui.chat.advisor")
                         };
                         ui.strong(role_tag);
-                        ui.label(&msg.content);
+                        if msg.content == DEFAULT_WELCOME_KEY {
+                            ui.label(i18n::t(DEFAULT_WELCOME_KEY));
+                        } else {
+                            ui.label(&msg.content);
+                        }
                     });
                 }
                 if self.busy {
